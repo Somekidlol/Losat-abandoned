@@ -331,6 +331,9 @@ class _LosatRail extends StatelessWidget {
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
       child: SizedBox(
         width: _losatRailWidth,
+        // Fill the window's height: left to its own height the rail floats
+        // in the middle of the row.
+        height: double.infinity,
         child: SingleChildScrollView(
           child: Column(
             children: [
