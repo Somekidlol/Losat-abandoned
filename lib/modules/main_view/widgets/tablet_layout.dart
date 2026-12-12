@@ -215,6 +215,7 @@ class _TabletLayoutState extends State<MainTabletLayout> {
             ? widget.currentIndex
             : 0,
         onSelected: (index) => _onDestinationTapped(context, index),
+        moreIndex: widget.dest.indexOf('/more'),
       );
     }
 
@@ -319,11 +320,16 @@ class _LosatRail extends StatelessWidget {
     required this.destinations,
     required this.selectedIndex,
     required this.onSelected,
+    required this.moreIndex,
   });
 
   final List<NavigationRailDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
+
+  /// Where "More" sits in [destinations], or -1 when it is hidden. It is
+  /// left out of the list and drawn as the button at the foot of the rail.
+  final int moreIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -343,6 +349,7 @@ class _LosatRail extends StatelessWidget {
                 child: Column(
                   children: [
               for (var i = 0; i < destinations.length; i++)
+                if (i != moreIndex)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Material(
@@ -375,24 +382,37 @@ class _LosatRail extends StatelessWidget {
                 ),
               ),
             ),
-            // Settings, pinned to the foot of the rail.
+            // More (settings, downloads, backups, about), pinned to the foot
+            // of the rail. With "More" hidden it opens Settings directly.
             Padding(
               padding: const EdgeInsets.only(top: 8, bottom: 12),
               child: Tooltip(
-                message: context.l10n.settings,
+                message: moreIndex >= 0
+                    ? context.l10n.more
+                    : context.l10n.settings,
                 child: Material(
-                  color: Colors.transparent,
+                  color: moreIndex >= 0 && selectedIndex == moreIndex
+                      ? c.accent
+                      : Colors.transparent,
                   borderRadius: BorderRadius.circular(12),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(12),
-                    onTap: () => context.push('/settings'),
+                    onTap: () {
+                      if (moreIndex >= 0) {
+                        onSelected(moreIndex);
+                      } else {
+                        context.push('/settings');
+                      }
+                    },
                     child: SizedBox(
                       width: 44,
                       height: 44,
                       child: Icon(
                         Symbols.tune_rounded,
                         size: 22,
-                        color: c.fgMuted,
+                        color: moreIndex >= 0 && selectedIndex == moreIndex
+                            ? c.onAccent
+                            : c.fgMuted,
                       ),
                     ),
                   ),

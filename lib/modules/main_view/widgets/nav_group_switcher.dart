@@ -11,7 +11,8 @@ import 'package:shiori/shiori.dart';
 bool isGroupedNavRoute(WidgetRef ref, String route) {
   if (isTv || !ref.watch(navGroupingProvider)) return false;
   final group = NavGroup.of(route);
-  if (group == null) return false;
+  // Losat: Updates and History are separate destinations, never a group.
+  if (group != NavGroup.library) return false;
   final visible = ref.watch(visibleNavDestinationsProvider);
   return NavGroup.members[group]!.where(visible.contains).length >= 2;
 }

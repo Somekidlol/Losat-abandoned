@@ -150,8 +150,7 @@ class LibrarySidePanel extends ConsumerWidget {
                   ),
                 ),
               ],
-              // One tab is no choice: the library shows it without tabs too.
-              if (rows.length >= 2) ...[
+              ...[
                 const SizedBox(height: 22),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
@@ -160,13 +159,38 @@ class LibrarySidePanel extends ConsumerWidget {
                     style: tokens.text.overline.copyWith(color: c.fgMuted),
                   ),
                 ),
-                for (var i = 0; i < rows.length; i++)
+                // One tab is no choice, and the library shows it without tabs:
+                // then a single "All" row stands for the whole library.
+                if (rows.length < 2)
                   _CategoryRow(
-                    name: rows[i].$1,
-                    count: rows[i].$2,
-                    selected: i == selectedIndex,
-                    onTap: () => onCategorySelected(i),
+                    name: 'All',
+                    count: all.length,
+                    selected: true,
+                    onTap: () {},
+                  )
+                else
+                  for (var i = 0; i < rows.length; i++)
+                    _CategoryRow(
+                      name: rows[i].$1,
+                      count: rows[i].$2,
+                      selected: i == selectedIndex,
+                      onTap: () => onCategorySelected(i),
+                    ),
+                _PanelLink(
+                  icon: Symbols.edit_rounded,
+                  label: l10n.edit_categories,
+                  onTap: () => context.push(
+                    '/categories',
+                    extra: (
+                      true,
+                      switch (itemType) {
+                        ItemType.manga => 0,
+                        ItemType.anime => 1,
+                        ItemType.novel => 2,
+                      },
+                    ),
                   ),
+                ),
               ],
               if (settings != null && sort != null) ...[
                 const SizedBox(height: 22),
@@ -354,6 +378,57 @@ class _SortRow extends StatelessWidget {
                     ),
                 ],
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A quiet action at the end of a panel section, such as "Edit categories".
+class _PanelLink extends StatelessWidget {
+  const _PanelLink({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.shiori.color;
+    final radius = BorderRadius.circular(8);
+    return Material(
+      color: Colors.transparent,
+      borderRadius: radius,
+      child: InkWell(
+        borderRadius: radius,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: SizedBox(
+            height: 40,
+            child: Row(
+              children: [
+                Icon(icon, size: 16, color: c.fgMuted),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: c.fgMuted,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

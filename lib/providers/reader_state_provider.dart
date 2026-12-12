@@ -190,8 +190,8 @@ class NavigationOrderState extends _$NavigationOrderState {
     '/updates',
     '/history',
     '/browse',
-    '/more',
     '/trackerLibrary',
+    '/more',
   ];
 
   @override
@@ -218,7 +218,8 @@ class NavigationOrderState extends _$NavigationOrderState {
 class HideItemsState extends _$HideItemsState {
   @override
   List<String> build() {
-    return settingsRepository.current.hideItems ?? ['/trackerLibrary'];
+    // Losat: Tracking is on the rail by default.
+    return settingsRepository.current.hideItems ?? <String>[];
   }
 
   void set(List<String> values) {
