@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:losat/modules/main_view/widgets/nav_group_switcher.dart';
 import 'package:losat/modules/widgets/collapsing_header.dart';
+import 'package:losat/modules/widgets/losat_side_panel.dart';
+import 'package:losat/modules/library/widgets/library_side_panel.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:losat/models/manga.dart';
@@ -39,6 +41,99 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
 
   /// Optional extra actions (refresh, delete, etc.)
   List<Widget> buildExtraActions(BuildContext context) => [];
+
+  /// Losat, wide window: this screen's own sections of the side panel, under
+  /// the media switch.
+  List<Widget> buildPanelSections(BuildContext context) => const [];
+
+  /// Losat, wide window: the actions after the search box. The panel may
+  /// take over some of [buildExtraActions], so a screen can give fewer here.
+  List<Widget> buildWideActions(BuildContext context) =>
+      buildExtraActions(context);
+
+  /// Losat, wide window: the panel with the media switch and the screen's
+  /// sections, then the lists under a count line and a search box.
+  Widget _buildWide(BuildContext context) {
+    final tokens = context.shiori;
+    final c = tokens.color;
+    final l10n = l10nLocalizations(context)!;
+    final type = visibleTabTypes[tabController.index];
+    OutlineInputBorder border(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: color),
+    );
+    return Row(
+      children: [
+        LosatSidePanel(
+          title: title,
+          children: [
+            if (visibleTabTypes.length >= 2)
+              LosatPanelSegments(
+                labels: [for (final t in visibleTabTypes) t.localized(l10n)],
+                selectedIndex: tabController.index,
+                onSelected: (i) {
+                  tabController.animateTo(i);
+                  onTabChanged(visibleTabTypes[i]);
+                },
+              ),
+            ...buildPanelSections(context),
+          ],
+        ),
+        Expanded(
+          child: Scaffold(
+            appBar: AppBar(
+              elevation: 0,
+              backgroundColor: Colors.transparent,
+              automaticallyImplyLeading: false,
+              title: Text(
+                '${type.localized(l10n)} · $title'.toUpperCase(),
+                style: tokens.text.overline.copyWith(color: c.fgMuted),
+              ),
+              actions: [
+                SizedBox(
+                  width: 260,
+                  height: 40,
+                  child: TextField(
+                    controller: textEditingController,
+                    onChanged: (_) => setState(() {}),
+                    style: tokens.text.body.copyWith(color: c.fg),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      filled: true,
+                      fillColor: c.ink2,
+                      hintText: MaterialLocalizations.of(
+                        context,
+                      ).searchFieldLabel,
+                      hintStyle: tokens.text.body.copyWith(color: c.fgMuted),
+                      prefixIcon: Icon(
+                        Symbols.search_rounded,
+                        size: 18,
+                        color: c.fgMuted,
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                      ),
+                      border: border(c.hairline),
+                      enabledBorder: border(c.hairline),
+                      focusedBorder: border(c.accent),
+                    ),
+                  ),
+                ),
+                ...buildWideActions(context),
+                const SizedBox(width: ShioriSpace.s8),
+              ],
+            ),
+            body: ShioriCardRows(
+              child: TabBarView(
+                controller: tabController,
+                children: _buildTabViews(),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   /// Optional custom Tab widget (Updates needs this)
   Widget buildTabLabel(ItemType type, String label) {
@@ -218,6 +313,7 @@ abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
     if (visibleTabTypes.isEmpty) {
       return const SizedBox.shrink();
     }
+    if (LibrarySidePanel.shownFor(context)) return _buildWide(context);
     final grouped = navRoute != null && isGroupedNavRoute(ref, navRoute!);
     return Scaffold(
       appBar: AppBar(

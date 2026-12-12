@@ -24,6 +24,7 @@ import 'package:losat/utils/date.dart';
 import 'package:losat/modules/widgets/entry_badge_chip.dart';
 import 'package:losat/modules/widgets/error_state.dart';
 import 'package:shiori/shiori.dart';
+import 'package:losat/modules/widgets/losat_side_panel.dart';
 
 class UpdatesScreen extends ConsumerStatefulWidget {
   const UpdatesScreen({super.key});
@@ -35,8 +36,85 @@ class UpdatesScreen extends ConsumerStatefulWidget {
 class _UpdatesScreenState extends BaseLibraryTabScreenState<UpdatesScreen> {
   bool _isLoading = false;
 
+  /// Losat: whether the lists leave out chapters already read.
+  bool _unreadOnly = false;
+
   @override
   String get title => l10nLocalizations(context)!.updates;
+
+  Future<void> _confirmClear() async {
+    final l10n = l10nLocalizations(context)!;
+    final confirmed = await showShioriConfirm(
+      context,
+      title: l10n.remove_everything,
+      message: l10n.remove_all_update_msg,
+      confirmLabel: l10n.ok,
+      cancelLabel: l10n.cancel,
+      destructive: true,
+    );
+    if (confirmed) await _clearUpdates();
+  }
+
+  @override
+  List<Widget> buildPanelSections(BuildContext context) {
+    final l10n = l10nLocalizations(context)!;
+    final running = ref.watch(libraryUpdateProvider.select((s) => s.running));
+    return [
+      const LosatPanelLabel('Show'),
+      LosatPanelRow(
+        label: 'All updates',
+        selected: !_unreadOnly,
+        onTap: () => setState(() => _unreadOnly = false),
+      ),
+      LosatPanelRow(
+        label: '${l10n.unread} only',
+        selected: _unreadOnly,
+        onTap: () => setState(() => _unreadOnly = true),
+      ),
+      LosatPanelLabel(l10n.library),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+        child: running
+            ? ShioriButton.secondary(
+                label: l10n.cancel,
+                icon: Symbols.stop_circle_rounded,
+                expand: true,
+                onPressed: () =>
+                    ref.read(libraryUpdateProvider.notifier).requestCancel(),
+              )
+            : ShioriButton(
+                label: l10n.update_library,
+                icon: Symbols.refresh_rounded,
+                expand: true,
+                onPressed: _updateLibrary,
+              ),
+      ),
+      const SizedBox(height: 6),
+      LosatPanelRow(
+        label: l10n.remove_everything,
+        icon: Symbols.delete_sweep_rounded,
+        onTap: _confirmClear,
+      ),
+    ];
+  }
+
+  /// The panel has the refresh and the clear; only the errors stay up here.
+  @override
+  List<Widget> buildWideActions(BuildContext context) => [
+    if (ref.watch(updateErrorsProvider.select((e) => e.isNotEmpty)))
+      IconButton(
+        splashRadius: 20,
+        tooltip: context.l10n.update_errors,
+        icon: Icon(
+          Symbols.error_rounded,
+          color: context.shiori.color.error.foreground,
+        ),
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const UpdateErrorsScreen()),
+        ),
+      ),
+  ];
 
   @override
   String? get navRoute => '/updates';
@@ -72,6 +150,7 @@ class _UpdatesScreenState extends BaseLibraryTabScreenState<UpdatesScreen> {
         itemType: type,
         query: textEditingController.text,
         isLoading: _isLoading,
+        unreadOnly: _unreadOnly,
       ),
     );
   }
@@ -179,10 +258,14 @@ class UpdateTab extends ConsumerStatefulWidget {
   final String query;
   final ItemType itemType;
   final bool isLoading;
+
+  /// Leaves out chapters already read.
+  final bool unreadOnly;
   const UpdateTab({
     required this.itemType,
     required this.query,
     required this.isLoading,
+    this.unreadOnly = false,
     super.key,
   });
 
@@ -257,7 +340,10 @@ class _UpdateTabState extends ConsumerState<UpdateTab>
             // updates instead: the row has nothing left to show anyway.
             final resolved = entries.where((e) {
               final chapter = chapterByUpdateId[e.id];
-              return chapter != null && mangaById.containsKey(chapter.mangaId);
+              if (chapter == null || !mangaById.containsKey(chapter.mangaId)) {
+                return false;
+              }
+              return !widget.unreadOnly || !(chapter.isRead ?? false);
             }).toList();
 
             int? lastUpdated;

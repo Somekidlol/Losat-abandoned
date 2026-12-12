@@ -27,6 +27,7 @@ import 'package:losat/modules/widgets/deferred_cover_image.dart';
 import 'package:losat/modules/widgets/error_state.dart';
 import 'package:losat/modules/widgets/tv_row_button.dart';
 import 'package:shiori/shiori.dart';
+import 'package:losat/modules/widgets/losat_side_panel.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
@@ -63,6 +64,57 @@ class _HistoryScreenState extends BaseLibraryTabScreenState<HistoryScreen> {
     ref.read(activeHistoryItemTypeStateProvider.notifier).set(type);
   }
 
+  /// Losat: how far back the lists go, in days; null for all of it.
+  int? _days;
+
+  /// Midnight [_days] ago, or null for no limit. "Today" is zero days.
+  DateTime? get _since {
+    final days = _days;
+    if (days == null) return null;
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day - days);
+  }
+
+  Future<void> _confirmClear() async {
+    final l10n = l10nLocalizations(context)!;
+    final confirmed = await showShioriConfirm(
+      context,
+      title: l10n.remove_everything,
+      message: l10n.remove_everything_msg,
+      confirmLabel: l10n.ok,
+      cancelLabel: l10n.cancel,
+      destructive: true,
+    );
+    if (confirmed) await _clearHistory();
+  }
+
+  @override
+  List<Widget> buildPanelSections(BuildContext context) {
+    final l10n = l10nLocalizations(context)!;
+    Widget range(String label, int? days) => LosatPanelRow(
+      label: label,
+      selected: _days == days,
+      onTap: () => setState(() => _days = days),
+    );
+    return [
+      const LosatPanelLabel('When'),
+      range('All time', null),
+      range(l10n.today, 0),
+      range('Last 7 days', 6),
+      range('Last 30 days', 29),
+      const SizedBox(height: 16),
+      LosatPanelRow(
+        label: l10n.remove_everything,
+        icon: Symbols.delete_sweep_rounded,
+        onTap: _confirmClear,
+      ),
+    ];
+  }
+
+  /// The panel has the clear, so nothing more is needed up here.
+  @override
+  List<Widget> buildWideActions(BuildContext context) => const [];
+
   @override
   String get title => l10nLocalizations(context)!.history;
 
@@ -71,7 +123,11 @@ class _HistoryScreenState extends BaseLibraryTabScreenState<HistoryScreen> {
 
   @override
   Widget buildTab(ItemType type) {
-    return HistoryTab(itemType: type, query: textEditingController.text);
+    return HistoryTab(
+      itemType: type,
+      query: textEditingController.text,
+      since: _since,
+    );
   }
 
   @override
@@ -111,7 +167,15 @@ class _HistoryScreenState extends BaseLibraryTabScreenState<HistoryScreen> {
 class HistoryTab extends ConsumerStatefulWidget {
   final String query;
   final ItemType itemType;
-  const HistoryTab({required this.itemType, required this.query, super.key});
+
+  /// Leaves out what was read before this moment; null for no limit.
+  final DateTime? since;
+  const HistoryTab({
+    required this.itemType,
+    required this.query,
+    this.since,
+    super.key,
+  });
 
   @override
   ConsumerState<HistoryTab> createState() => _HistoryTabState();
@@ -172,6 +236,11 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
         };
         final entries = allEntries.where((e) {
           if (_pendingRemoval.contains(e.id)) return false;
+          final since = widget.since;
+          if (since != null) {
+            final at = int.tryParse(e.date ?? '');
+            if (at == null || at < since.millisecondsSinceEpoch) return false;
+          }
           final c = chapterById[e.chapterId];
           return c != null && mangaById[c.mangaId] != null;
         }).toList();
@@ -233,10 +302,22 @@ class _HistoryTabState extends ConsumerState<HistoryTab>
                     element.date!,
                     openDetail: true,
                     onTap: () => chapter.pushToReaderView(context),
-                    trailing: IconButton(
-                      tooltip: remove,
-                      onPressed: () => _remove(l10n, element.id),
-                      icon: const Icon(Symbols.delete_rounded),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: ShioriSpace.s4,
+                      children: [
+                        // Losat: on the card rows, a button straight back in.
+                        if (ShioriCardRows.of(context))
+                          ShioriButton(
+                            label: l10n.resume,
+                            onPressed: () => chapter.pushToReaderView(context),
+                          ),
+                        IconButton(
+                          tooltip: remove,
+                          onPressed: () => _remove(l10n, element.id),
+                          icon: const Icon(Symbols.delete_rounded),
+                        ),
+                      ],
                     ),
                   );
                 },

@@ -11,6 +11,8 @@ import 'package:losat/modules/manga/download/download_page_widget.dart';
 import 'package:losat/utils/extensions/chapter_extensions.dart';
 import 'package:losat/utils/headers.dart';
 import 'package:losat/utils/platform_utils.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/reader_state_provider.dart';
 import 'package:losat/models/manga.dart';
 import 'package:losat/modules/widgets/deferred_cover_image.dart';
 import 'package:losat/modules/widgets/tv_row_button.dart';
@@ -71,6 +73,8 @@ class UpdateChapterListTileWidget extends ConsumerWidget {
       title: manga.name!,
       subtitle: chapter.name,
       dimmed: chapter.isRead ?? false,
+      // Losat: on the card rows a red dot marks what is still unread.
+      marker: ShioriCardRows.of(context) ? !(chapter.isRead ?? false) : null,
       onTap: onTap,
       trailing: trailing,
     );
@@ -109,7 +113,28 @@ class UpdateChapterListTileWidget extends ConsumerWidget {
         ref,
         openDetail: true,
         onTap: () => chapter.pushToReaderView(context, ignoreIsRead: true),
-        trailing: sourceExist ? ChapterPageDownload(chapter: chapter) : null,
+        trailing: !ShioriCardRows.of(context)
+            ? (sourceExist ? ChapterPageDownload(chapter: chapter) : null)
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (sourceExist) ChapterPageDownload(chapter: chapter),
+                  IconButton(
+                    tooltip: context.l10n.mark_as_read,
+                    icon: Icon(
+                      Symbols.check_rounded,
+                      color: (chapter.isRead ?? false)
+                          ? context.shiori.color.accentInk
+                          : null,
+                    ),
+                    onPressed: () => performChapterSwipeAction(
+                      ChapterSwipeAction.toggleRead,
+                      chapter,
+                      ref,
+                    ),
+                  ),
+                ],
+              ),
       ),
     );
   }

@@ -53,6 +53,20 @@ class ShioriThumbnail extends StatelessWidget {
 /// A row in a list of series or chapters: a leading thumbnail, a title, a
 /// muted line under it, and a trailing control.
 ///
+/// Turns the [ShioriListRow]s under it into separate cards: a raised ground,
+/// a hairline border and a gap between rows. Losat's wide layouts use it
+/// for the Updates and History lists.
+class ShioriCardRows extends InheritedWidget {
+  const ShioriCardRows({super.key, required super.child});
+
+  /// Whether rows built under [context] are drawn as cards.
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ShioriCardRows>() != null;
+
+  @override
+  bool updateShouldNotify(ShioriCardRows oldWidget) => false;
+}
+
 /// [dimmed] marks something already read or watched: the text steps back but
 /// stays legible. [selected] tints the row for multi-selection.
 class ShioriListRow extends StatelessWidget {
@@ -68,7 +82,12 @@ class ShioriListRow extends StatelessWidget {
     this.dimmed = false,
     this.selected = false,
     this.titleMaxLines = 1,
+    this.marker,
   });
+
+  /// A dot ahead of the row: filled with the accent when true, an empty
+  /// space of the same size when false, nothing when null. Marks unread.
+  final bool? marker;
 
   final Widget? leading;
   final String title;
@@ -101,6 +120,15 @@ class ShioriListRow extends StatelessWidget {
         child: Row(
           spacing: ShioriSpace.s12,
           children: [
+            if (marker != null)
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: marker! ? c.accent : Colors.transparent,
+                  shape: BoxShape.circle,
+                ),
+              ),
             ?leading,
             Expanded(
               child: Column(
@@ -129,6 +157,40 @@ class ShioriListRow extends StatelessWidget {
         ),
       ),
     );
+    if (ShioriCardRows.of(context)) {
+      return Semantics(
+        selected: selected,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            ShioriSpace.s16,
+            0,
+            ShioriSpace.s16,
+            ShioriSpace.s8,
+          ),
+          child: Material(
+            color: selected
+                ? Color.alphaBlend(
+                    c.accent.withValues(alpha: Alphas.accentTint),
+                    c.ink2,
+                  )
+                : c.ink2,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: c.hairline),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: onTap == null && onLongPress == null
+                ? content
+                : InkWell(
+                    onTap: onTap,
+                    onLongPress: onLongPress,
+                    onSecondaryTap: onSecondaryTap,
+                    child: content,
+                  ),
+          ),
+        ),
+      );
+    }
     return Semantics(
       selected: selected,
       child: Material(
