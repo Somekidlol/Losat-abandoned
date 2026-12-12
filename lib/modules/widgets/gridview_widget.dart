@@ -36,7 +36,14 @@ class GridViewWidget extends StatelessWidget {
                         ShioriSpace.s12,
                         ShioriSpace.s12,
                       )
-                    : const EdgeInsets.only(top: ShioriSpace.s12))
+                    // Losat: a side margin, so the first and last covers
+                    // line up with the banner above them, not the edges.
+                    : const EdgeInsets.fromLTRB(
+                        ShioriSpace.s8,
+                        ShioriSpace.s12,
+                        ShioriSpace.s8,
+                        0,
+                      ))
                 .add(pageBottomInsets(context)),
         controller: controller,
         gridDelegate: (gridSize == null || gridSize == 0)
@@ -44,7 +51,8 @@ class GridViewWidget extends StatelessWidget {
                 childAspectRatio: childAspectRatio!,
                 // Denser default on TV: from across a room 220px covers show
                 // only ~4 huge tiles; 150 gives more, smaller covers.
-                maxCrossAxisExtent: isTv ? 150 : 220,
+                // Losat: 180 off TV, six covers across a default window.
+                maxCrossAxisExtent: isTv ? 150 : 180,
                 crossAxisSpacing: isTv ? 10 : 0,
                 mainAxisSpacing: isTv ? 10 : 0,
               )
