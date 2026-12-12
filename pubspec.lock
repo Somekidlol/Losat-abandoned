@@ -1109,9 +1109,9 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: HEAD
+      ref: "95343eebc4619af0567ec612fc51f12c81074c5a"
       resolved-ref: "95343eebc4619af0567ec612fc51f12c81074c5a"
-      url: "https://github.com/kodjodevf/m_extension_server.git"
+      url: "https://github.com/jeffx13/m_extension_server.git"
     source: git
     version: "0.1.2"
   mangayomi_sync:
