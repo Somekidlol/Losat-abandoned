@@ -204,6 +204,17 @@ class _TabletLayoutState extends State<MainTabletLayout> {
     );
     if (isTv) {
       navRail = FocusScope(node: _railScope, child: navRail);
+    } else {
+      // Losat: its own rail off TV, square buttons under the mark.
+      navRail = _LosatRail(
+        destinations: destinations,
+        selectedIndex:
+            (widget.currentIndex >= 0 &&
+                widget.currentIndex < destinations.length)
+            ? widget.currentIndex
+            : 0,
+        onSelected: (index) => _onDestinationTapped(context, index),
+      );
     }
 
     Widget content = widget.child;
@@ -301,6 +312,66 @@ Widget _withTooltip(Widget label, Widget icon) {
   return text == null ? icon : Tooltip(message: text, child: icon);
 }
 
+/// Losat's navigation rail: the mark, then one square button a destination.
+class _LosatRail extends StatelessWidget {
+  const _LosatRail({
+    required this.destinations,
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final List<NavigationRailDestination> destinations;
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.shiori.color;
+    return Material(
+      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      child: SizedBox(
+        width: _losatRailWidth,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              const _LosatRailLogo(),
+              for (var i = 0; i < destinations.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Material(
+                    color: i == selectedIndex ? c.accent : Colors.transparent,
+                    borderRadius: BorderRadius.circular(12),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => onSelected(i),
+                      child: SizedBox(
+                        width: 44,
+                        height: 44,
+                        child: Center(
+                          child: IconTheme.merge(
+                            data: IconThemeData(
+                              size: 22,
+                              color: i == selectedIndex
+                                  ? c.onAccent
+                                  : c.fgMuted,
+                            ),
+                            child: i == selectedIndex
+                                ? destinations[i].selectedIcon
+                                : destinations[i].icon,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The Losat mark at the top of the rail.
 class _LosatRailLogo extends StatelessWidget {
   const _LosatRailLogo();
@@ -308,7 +379,7 @@ class _LosatRailLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 12, bottom: 10),
+      padding: const EdgeInsets.only(top: 12, bottom: 14),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(10),
         child: Image.asset(

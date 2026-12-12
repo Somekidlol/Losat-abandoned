@@ -6,6 +6,7 @@ import 'package:losat/models/history.dart';
 import 'package:losat/models/manga.dart';
 import 'package:losat/modules/history/providers/isar_providers.dart';
 import 'package:losat/modules/library/widgets/library_entry_utils.dart';
+import 'package:losat/modules/library/widgets/library_side_panel.dart';
 import 'package:losat/providers/l10n_providers.dart';
 import 'package:losat/repositories/chapter_repository.dart';
 import 'package:losat/repositories/manga_repository.dart';
@@ -116,6 +117,12 @@ class ContinueShelf extends ConsumerWidget {
     );
     if (entries == null || entries.isEmpty) return const SizedBox.shrink();
 
+    // Losat: on a wide window the row of covers gives way to one banner for
+    // the series read last.
+    if (LibrarySidePanel.shownFor(context)) {
+      return _JumpBackIn(entry: entries.first, itemType: itemType);
+    }
+
     final tokens = context.shiori;
     final text = tokens.text;
     // A cover, then two lines of title and one of chapter under it,
@@ -179,6 +186,103 @@ class ContinueShelf extends ConsumerWidget {
         ),
         const SizedBox(height: ShioriSpace.s8),
       ],
+    );
+  }
+}
+
+/// Losat's "Jump back in" banner: the series read last, its cover, where the
+/// reader stopped, and a button straight back to that chapter.
+class _JumpBackIn extends ConsumerWidget {
+  const _JumpBackIn({required this.entry, required this.itemType});
+
+  final ContinueEntry entry;
+  final ItemType itemType;
+
+  static const double _coverWidth = 96;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tokens = context.shiori;
+    final c = tokens.color;
+    final l10n = context.l10n;
+    final e = entry;
+    void resume() => e.chapter.pushToReaderView(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        ShioriSpace.s16,
+        ShioriSpace.s8,
+        ShioriSpace.s16,
+        ShioriSpace.s16,
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: Color.alphaBlend(c.accent.withValues(alpha: 0.10), c.ink0),
+          border: Border.all(color: c.accent.withValues(alpha: 0.32)),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: _coverWidth,
+              height: _coverWidth / coverAspect,
+              child: ShioriCover(
+                image: resolveCoverImage(e.manga, ref),
+                title: e.manga.name ?? '',
+                progress: e.progress,
+                onTap: resume,
+              ),
+            ),
+            const SizedBox(width: 24),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'JUMP BACK IN',
+                    style: tokens.text.overline.copyWith(color: c.accentInk),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    e.manga.name ?? '',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: tokens.text.screenTitle.copyWith(
+                      color: c.fg,
+                      fontSize: 34,
+                      height: 1.1,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    e.chapter.name ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: tokens.text.body.copyWith(color: c.fgMuted),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      ShioriButton(label: l10n.resume, onPressed: resume),
+                      const SizedBox(width: 10),
+                      ShioriButton.secondary(
+                        label: itemType == ItemType.anime
+                            ? l10n.episodes
+                            : l10n.chapters,
+                        onPressed: () => context.push(
+                          '/manga-reader/detail',
+                          extra: e.manga.id,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

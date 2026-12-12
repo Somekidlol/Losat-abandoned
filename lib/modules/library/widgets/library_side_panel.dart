@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:losat/models/manga.dart';
 import 'package:losat/modules/library/providers/isar_providers.dart';
+import 'package:losat/modules/library/providers/library_state_provider.dart';
 import 'package:losat/modules/main_view/nav_groups.dart';
 import 'package:losat/modules/main_view/widgets/nav_group_switcher.dart';
 import 'package:losat/modules/more/categories/providers/isar_providers.dart';
@@ -77,6 +78,28 @@ class LibrarySidePanel extends ConsumerWidget {
         ),
     ];
 
+    // Sorting needs the settings row the library reads its sort from.
+    final settings = ref.watch(getSettingsStreamProvider).value;
+    final sort = settings == null
+        ? null
+        : ref.watch(
+            sortLibraryMangaStateProvider(
+              itemType: itemType,
+              settings: settings,
+            ),
+          );
+    final anime = itemType == ItemType.anime;
+    // The library's sort orders by their stored index, most used first.
+    final sorts = <(int, String)>[
+      (1, anime ? l10n.last_watched : l10n.last_read),
+      (3, anime ? l10n.unwatched_count : l10n.unread_count),
+      (6, l10n.date_added),
+      (0, l10n.alphabetically),
+      (5, anime ? l10n.latest_episode : l10n.latest_chapter),
+      (4, anime ? l10n.total_episodes : l10n.total_chapters),
+      (2, l10n.last_update_check),
+    ];
+
     String memberLabel(String r) => switch (r) {
       '/MangaLibrary' => l10n.manga,
       '/AnimeLibrary' => l10n.anime,
@@ -99,7 +122,10 @@ class LibrarySidePanel extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
                   l10n.library,
-                  style: tokens.text.screenTitle.copyWith(color: c.fg),
+                  style: tokens.text.screenTitle.copyWith(
+                    color: c.fg,
+                    fontSize: 20,
+                  ),
                 ),
               ),
               if (members.length >= 2) ...[
@@ -140,6 +166,32 @@ class LibrarySidePanel extends ConsumerWidget {
                     count: rows[i].$2,
                     selected: i == selectedIndex,
                     onTap: () => onCategorySelected(i),
+                  ),
+              ],
+              if (settings != null && sort != null) ...[
+                const SizedBox(height: 22),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+                  child: Text(
+                    l10n.sort.toUpperCase(),
+                    style: tokens.text.overline.copyWith(color: c.fgMuted),
+                  ),
+                ),
+                for (final (index, label) in sorts)
+                  _SortRow(
+                    name: label,
+                    selected: (sort.index ?? 0) == index,
+                    reverse: sort.reverse ?? false,
+                    // Picking the current order again flips its direction,
+                    // as it does in the library's own sort sheet.
+                    onTap: () => ref
+                        .read(
+                          sortLibraryMangaStateProvider(
+                            itemType: itemType,
+                            settings: settings,
+                          ).notifier,
+                        )
+                        .set(index),
                   ),
               ],
             ],
@@ -239,6 +291,67 @@ class _CategoryRow extends StatelessWidget {
                     '$count',
                     style: tokens.text.meta.copyWith(color: c.fgMuted),
                   ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SortRow extends StatelessWidget {
+  const _SortRow({
+    required this.name,
+    required this.selected,
+    required this.reverse,
+    required this.onTap,
+  });
+
+  final String name;
+  final bool selected;
+  final bool reverse;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.shiori.color;
+    final radius = BorderRadius.circular(8);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: SizedBox(
+              height: 40,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: selected ? c.fg : c.fgMuted,
+                      ),
+                    ),
+                  ),
+                  if (selected)
+                    Icon(
+                      reverse
+                          ? Symbols.arrow_downward_rounded
+                          : Symbols.arrow_upward_rounded,
+                      size: 16,
+                      color: c.accentInk,
+                    ),
                 ],
               ),
             ),

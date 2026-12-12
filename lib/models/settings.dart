@@ -576,7 +576,7 @@ class Settings {
   Settings({
     this.id = 227,
     this.updatedAt = 0,
-    this.displayType = DisplayType.compactGrid,
+    this.displayType = DisplayType.comfortableGrid,
     this.libraryFilterMangasDownloadType = 0,
     this.libraryFilterMangasUnreadType = 0,
     this.libraryFilterMangasStartedType = 0,
@@ -627,7 +627,7 @@ class Settings {
     this.autoLibraryUpdateInterval = 0,
     this.lastAutoLibraryUpdate,
     this.autoLibraryUpdateWifiOnly = true,
-    this.animeDisplayType = DisplayType.compactGrid,
+    this.animeDisplayType = DisplayType.comfortableGrid,
     this.libraryFilterAnimeDownloadType = 0,
     this.libraryFilterAnimeUnreadType = 0,
     this.libraryFilterAnimeStartedType = 0,
