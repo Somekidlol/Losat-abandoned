@@ -12,7 +12,7 @@ import 'package:losat/utils/extensions/chapter_extensions.dart';
 import 'package:losat/utils/headers.dart';
 import 'package:losat/utils/platform_utils.dart';
 import 'package:losat/providers/l10n_providers.dart';
-import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/models/settings.dart';
 import 'package:losat/models/manga.dart';
 import 'package:losat/modules/widgets/deferred_cover_image.dart';
 import 'package:losat/modules/widgets/tv_row_button.dart';
