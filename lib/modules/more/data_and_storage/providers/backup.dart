@@ -125,7 +125,7 @@ Future<String> writeMangayomiBackupZip({
     final res = settingsRepository.getAll().map((e) => e.toJson()).toList();
     datas.addAll({"settings": res});
   } else {
-    final setting = Settings()..themeIsDark = isTv;
+    final setting = Settings()..themeIsDark = true;
     datas.addAll({
       "settings": [setting.toJson()],
     });

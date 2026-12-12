@@ -87,21 +87,22 @@ class ShioriNeutrals {
   );
 
   /// Ink. The default dark ground.
+  // Losat: neutral near-black greys (the Mangayomi ramp had a blue cast).
   static const dark = ShioriNeutrals(
-    lowest: Color(0xFF0A0B10),
-    ground: Color(0xFF0F1016),
-    low: Color(0xFF14151D),
-    base: Color(0xFF171823),
-    high: Color(0xFF20212F),
-    highest: Color(0xFF292A3A),
-    dim: Color(0xFF0F1016),
-    bright: Color(0xFF2E3042),
-    fg: Color(0xFFECEDF5),
-    fgMuted: Color(0xFFA3A5B8),
-    outline: Color(0xFF6E7084),
-    outlineVariant: Color(0xFF34364A),
-    inverse: Color(0xFFECEDF5),
-    onInverse: Color(0xFF171823),
+    lowest: Color(0xFF070708),
+    ground: Color(0xFF0B0B0D),
+    low: Color(0xFF111114),
+    base: Color(0xFF151518),
+    high: Color(0xFF1B1B20),
+    highest: Color(0xFF26262B),
+    dim: Color(0xFF070708),
+    bright: Color(0xFF2E2E35),
+    fg: Color(0xFFF2F2F3),
+    fgMuted: Color(0xFFA6A6B0),
+    outline: Color(0xFF74747F),
+    outlineVariant: Color(0xFF2A2A31),
+    inverse: Color(0xFFF2F2F3),
+    onInverse: Color(0xFF111114),
   );
 
   /// Pure black ground, for OLED screens. Everything raised off it keeps the
@@ -109,18 +110,18 @@ class ShioriNeutrals {
   static const pureBlack = ShioriNeutrals(
     lowest: Color(0xFF000000),
     ground: Color(0xFF000000),
-    low: Color(0xFF0A0A0F),
-    base: Color(0xFF111118),
-    high: Color(0xFF1A1B24),
-    highest: Color(0xFF23242F),
+    low: Color(0xFF0B0B0D),
+    base: Color(0xFF111114),
+    high: Color(0xFF18181C),
+    highest: Color(0xFF222227),
     dim: Color(0xFF000000),
-    bright: Color(0xFF26283A),
-    fg: Color(0xFFECEDF5),
-    fgMuted: Color(0xFFA3A5B8),
-    outline: Color(0xFF6E7084),
-    outlineVariant: Color(0xFF2C2E3F),
-    inverse: Color(0xFFECEDF5),
-    onInverse: Color(0xFF111118),
+    bright: Color(0xFF2A2A31),
+    fg: Color(0xFFF2F2F3),
+    fgMuted: Color(0xFFA6A6B0),
+    outline: Color(0xFF74747F),
+    outlineVariant: Color(0xFF2A2A31),
+    inverse: Color(0xFFF2F2F3),
+    onInverse: Color(0xFF111114),
   );
 
   static ShioriNeutrals of(Brightness brightness, {bool pureBlack = false}) =>

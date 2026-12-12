@@ -1,3 +1,4 @@
+import 'dart:ui' show Color;
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:losat/providers/theme_mode_state_provider.dart';
 import 'package:losat/repositories/settings_repository.dart';
@@ -28,7 +29,35 @@ class FlexSchemeColorState extends _$FlexSchemeColorState {
 }
 
 class ThemeAA {
+  /// Losat's own red-on-black palette. It sits first so it is index 0, the
+  /// default for a new install; the stock palettes follow it.
+  static const FlexSchemeData losat = FlexSchemeData(
+    name: 'Losat',
+    description: 'Red and black',
+    light: FlexSchemeColor(
+      primary: Color(0xFFC1121F),
+      primaryContainer: Color(0xFFFFDAD6),
+      secondary: Color(0xFF5F5E62),
+      secondaryContainer: Color(0xFFE5E1E6),
+      tertiary: Color(0xFF8C1D18),
+      tertiaryContainer: Color(0xFFFFDAD6),
+      appBarColor: Color(0xFFE5E1E6),
+      error: Color(0xFFBA1A1A),
+    ),
+    dark: FlexSchemeColor(
+      primary: Color(0xFFE11D2E),
+      primaryContainer: Color(0xFF4A0F18),
+      secondary: Color(0xFFC9C9D1),
+      secondaryContainer: Color(0xFF26262B),
+      tertiary: Color(0xFFF2A3AA),
+      tertiaryContainer: Color(0xFF3A0D13),
+      appBarColor: Color(0xFF26262B),
+      error: Color(0xFFFFB4AB),
+    ),
+  );
+
   static const List<FlexSchemeData> schemes = <FlexSchemeData>[
+    losat,
     ...FlexColor.schemesList,
   ];
 }

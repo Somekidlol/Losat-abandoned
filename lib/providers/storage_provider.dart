@@ -348,7 +348,7 @@ class StorageProvider {
         // TV defaults to dark on first run (a fresh library). Only the
         // initial Settings row is seeded, so switching to light later sticks.
         await isar.writeTxn(
-          () async => isar.settings.put(Settings()..themeIsDark = isTv),
+          () async => isar.settings.put(Settings()..themeIsDark = true),
         );
       }
     } catch (_) {
@@ -359,7 +359,7 @@ class StorageProvider {
             // TV defaults to dark on first run (a fresh library). Only the
             // initial Settings row is seeded, so switching to light later sticks.
             await isar.writeTxn(
-              () async => isar.settings.put(Settings()..themeIsDark = isTv),
+              () async => isar.settings.put(Settings()..themeIsDark = true),
             );
           }
         } catch (e) {
