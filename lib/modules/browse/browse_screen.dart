@@ -22,6 +22,11 @@ import 'package:losat/utils/item_type_localization.dart';
 import 'package:losat/utils/platform_utils.dart';
 import 'package:losat/modules/browse/providers/browse_initial_tab_provider.dart';
 import 'package:losat/modules/browse/widgets/tv_browse_tab_strip.dart';
+import 'package:losat/modules/browse/widgets/browse_side_panel.dart';
+import 'package:losat/modules/browse/widgets/extension_server_warning_banner.dart';
+import 'package:losat/modules/library/widgets/library_side_panel.dart';
+import 'package:losat/modules/manga/home/manga_home_screen.dart';
+import 'package:losat/models/source.dart';
 import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
 
 class BrowseScreen extends ConsumerStatefulWidget {
@@ -296,6 +301,103 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
     }
   }
 
+  /// The source picked in the panel for each media, on a wide window.
+  final _pickedSource = <ItemType, Source>{};
+
+  /// Browse on a wide window: the panel, then either the picked source's
+  /// own page or the media's extensions.
+  Widget _buildLosatLayout(
+    BuildContext context,
+    BrowseTab currentTab,
+    List<ItemType> types,
+    AppLocalizations l10n,
+  ) {
+    final tokens = context.shiori;
+    final type = currentTab.type;
+    final isExtensionTab = currentTab.kind == BrowseTabKind.extensions;
+    final showNSFW = ref.watch(showNSFWStateProvider);
+    final sources =
+        (ref.watch(getSourcesStreamProvider(type)).asData?.value ??
+                const <Source>[])
+            .where((e) => showNSFW || !(e.isNsfw ?? false))
+            .toList();
+
+    // The source on show: the one picked, as the list has it now; failing
+    // that the one used last, a pinned one, then the first.
+    Source? shown;
+    final picked = _pickedSource[type];
+    if (picked != null && BrowseSidePanel.isLocal(picked)) {
+      shown = picked;
+    } else if (picked != null) {
+      shown = sources.where((s) => s.id == picked.id).firstOrNull;
+    }
+    shown ??=
+        sources.where((s) => s.lastUsed ?? false).firstOrNull ??
+        sources.where((s) => s.isPinned ?? false).firstOrNull ??
+        sources.firstOrNull;
+
+    final Widget content;
+    if (isExtensionTab) {
+      content = Scaffold(
+        appBar: AppBar(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          title: _isSearch
+              ? null
+              : Text(
+                  '${type.localized(l10n)} · ${l10n.extensions}'.toUpperCase(),
+                  style: tokens.text.overline.copyWith(
+                    color: tokens.color.fgMuted,
+                  ),
+                ),
+          actions: _actions(context, true, type),
+        ),
+        body: ExtensionScreen(
+          query: _textEditingController.text,
+          itemType: type,
+        ),
+      );
+    } else if (shown == null) {
+      content = Scaffold(
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const ExtensionServerWarningBanner(),
+            ShioriEmptyState(
+              icon: Symbols.extension_rounded,
+              title: l10n.no_sources_installed,
+              compact: true,
+              actionLabel: l10n.show_extensions,
+              onAction: () => _open(type, BrowseTabKind.extensions),
+            ),
+          ],
+        ),
+      );
+    } else {
+      // Keyed by source, so picking another starts its page afresh.
+      content = MangaHomeScreen(
+        key: ValueKey('browse-${type.name}-${shown.id}-${shown.name}'),
+        source: shown,
+      );
+    }
+
+    return Row(
+      children: [
+        BrowseSidePanel(
+          types: types,
+          type: type,
+          kind: currentTab.kind,
+          sources: sources,
+          selected: isExtensionTab ? null : shown,
+          onType: (t) => _open(t, currentTab.kind),
+          onKind: (k) => _open(type, k),
+          onSource: (source) => setState(() => _pickedSource[type] = source),
+        ),
+        Expanded(child: content),
+      ],
+    );
+  }
+
   List<Widget> _tabViews() => _tabList.map((tab) {
     if (tab.kind == BrowseTabKind.sources) {
       return SourcesScreen(
@@ -465,6 +567,11 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
         if (tab.kind == BrowseTabKind.sources) tab.type,
     ];
     final tokens = context.shiori;
+    // Losat: on a wide window Browse is a panel of sources with the picked
+    // source open beside it.
+    if (LibrarySidePanel.shownFor(context)) {
+      return _buildLosatLayout(context, currentTab, types, l10n);
+    }
     final hasMediaSwitch = types.length > 1;
     final mediaIndex = types.contains(currentTab.type)
         ? types.indexOf(currentTab.type)
