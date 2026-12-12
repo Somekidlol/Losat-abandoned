@@ -48,7 +48,7 @@ List<String> groupDestinations(List<String> destinations) {
     final g = NavGroup.of(d);
     // Losat: only the libraries fold into one destination. Updates and
     // History each keep their own place on the rail.
-    if (g != NavGroup.library || counts[g]! < 2) {
+    if (g == null || g != NavGroup.library || counts[g]! < 2) {
       out.add(d);
     } else if (!out.contains(g)) {
       out.add(g);
