@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/models/sync_preference.dart';
 import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
+import 'package:mangayomi/modules/more/widgets/dialog_actions.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 
 class SyncListile extends ConsumerWidget {
   final VoidCallback onTap;
@@ -24,89 +25,45 @@ class SyncListile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bool isLogged = preference.authToken?.isNotEmpty ?? false;
     final l10n = l10nLocalizations(context)!;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
-      child: ListTile(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        leading: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          ),
-          width: 60,
-          height: 70,
-          child: Icon(
-            Icons.dns_outlined,
-            size: 30,
-            color: context.secondaryColor,
-          ),
-        ),
-        trailing: (isLogged
-            ? const Icon(Icons.check, size: 30, color: Colors.green)
-            : null),
-        enabled: enabled,
-        onTap: isLogged
-            ? () {
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    return AlertDialog(
-                      title: Text(l10n.log_out_from(l10n.sync_server)),
-                      actions: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.transparent,
-                                shadowColor: Colors.transparent,
-                                surfaceTintColor: Colors.transparent,
-                                shape: RoundedRectangleBorder(
-                                  side: BorderSide(
-                                    color: context.secondaryColor,
-                                  ),
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                              ),
-                              onPressed: () {
-                                Navigator.pop(context);
-                              },
-                              child: Text(
-                                l10n.cancel,
-                                style: TextStyle(color: context.secondaryColor),
-                              ),
-                            ),
-                            const SizedBox(width: 15),
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.red.withValues(
-                                  alpha: 0.7,
-                                ),
-                              ),
-                              onPressed: () {
-                                ref
-                                    .read(synchingProvider(syncId: id).notifier)
-                                    .logout();
-                                Navigator.pop(context);
-                              },
-                              child: Text(
-                                l10n.log_out,
-                                style: TextStyle(color: context.secondaryColor),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    );
-                  },
-                );
-              }
-            : onTap,
-        title: Text(
-          text ?? l10n.sync_server,
-          style: TextStyle(fontSize: text != null ? 13 : null),
+    final c = context.shiori.color;
+    // The same row as a tracking service: a tile for the service, its name,
+    // the server signed in to or Login under it, a check once connected.
+    return ShioriListRow(
+      leading: ClipRRect(
+        borderRadius: BorderRadius.circular(ShioriShape.cover),
+        child: Container(
+          width: context.shiori.scaled(44),
+          height: context.shiori.scaled(44),
+          color: c.ink3,
+          child: Icon(Symbols.dns_rounded, color: c.fgMuted),
         ),
       ),
+      title: text ?? l10n.sync_server,
+      subtitle: text != null
+          ? null
+          : (isLogged
+                ? ((preference.server ?? '').isEmpty
+                      ? l10n.log_out
+                      : preference.server)
+                : l10n.login),
+      dimmed: !enabled,
+      trailing: isLogged
+          ? Icon(
+              Symbols.check_circle_rounded,
+              fill: 1,
+              color: c.completed.foreground,
+            )
+          : const Icon(Symbols.chevron_forward_rounded),
+      onTap: !enabled
+          ? null
+          : isLogged
+          ? () => showLogOutDialog(
+              context,
+              serviceName: l10n.sync_server,
+              onLogOut: () =>
+                  ref.read(synchingProvider(syncId: id).notifier).logout(),
+            )
+          : onTap,
     );
   }
 }

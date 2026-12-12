@@ -4,43 +4,48 @@ import 'dart:math';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_qjs/quickjs/ffi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mangayomi/modules/reader_common/missing_chapters_warning.dart';
+import 'package:mangayomi/modules/reader_common/key_bindings.dart';
+import 'package:mangayomi/modules/novel/utils/reading_time.dart';
+import 'package:shiori/shiori.dart';
+import 'package:mangayomi/services/volume_keys.dart';
+import 'package:mangayomi/modules/reader_common/utils/reader_orientation.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/main.dart';
+import 'package:mangayomi/services/discord_rpc.dart';
 import 'package:mangayomi/models/chapter.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/modules/anime/widgets/desktop.dart';
-import 'package:mangayomi/modules/manga/reader/mixins/reader_gestures.dart';
-import 'package:mangayomi/modules/manga/reader/widgets/auto_scroll_button.dart';
-import 'package:mangayomi/modules/manga/reader/widgets/reader_app_bar.dart';
-import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_provider.dart';
+import 'package:mangayomi/modules/reader_common/mixins/reader_gestures.dart';
+import 'package:mangayomi/modules/reader_common/widgets/auto_scroll_button.dart';
+import 'package:mangayomi/modules/reader_common/widgets/reader_app_bar.dart';
+import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/novel/novel_reader_controller_provider.dart';
+import 'package:mangayomi/modules/novel/mixins/novel_pagination_tts_mixin.dart';
 import 'package:mangayomi/modules/novel/tts/novel_tts_service.dart';
 import 'package:mangayomi/modules/novel/tts/tts_player_bar.dart';
 import 'package:mangayomi/modules/novel/tts/tts_settings_tab.dart';
+import 'package:mangayomi/modules/more/settings/appearance/providers/app_font_family.dart';
 import 'package:mangayomi/modules/novel/utils/novel_reader_fonts.dart';
+import 'package:mangayomi/modules/novel/widgets/novel_bottom_bar.dart';
+import 'package:mangayomi/modules/novel/widgets/novel_general_settings_tab.dart';
+import 'package:mangayomi/modules/novel/widgets/novel_html_content.dart';
 import 'package:mangayomi/modules/novel/widgets/novel_reader_settings_sheet.dart';
+import 'package:mangayomi/modules/novel/widgets/novel_tap_zones.dart';
 import 'package:mangayomi/modules/widgets/custom_draggable_tabbar.dart';
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/services/get_html_content.dart';
 import 'package:mangayomi/src/rust/api/epub.dart';
-import 'package:mangayomi/utils/extensions/dom_extensions.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
 import 'package:mangayomi/utils/system_ui.dart';
 import 'package:mangayomi/utils/utils.dart';
-import 'package:mangayomi/modules/manga/reader/providers/push_router.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:mangayomi/router/push_router.dart';
+import 'package:mangayomi/services/external_browser.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:window_manager/window_manager.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:html/dom.dart' as dom;
-import 'package:flutter/widgets.dart' as widgets;
-
-typedef DoubleClickAnimationListener = void Function();
+import 'package:mangayomi/modules/reader_common/mixins/reader_auto_scroll.dart';
 
 class NovelReaderView extends ConsumerWidget {
   final int chapterId;
@@ -67,7 +72,20 @@ class NovelWebView extends ConsumerStatefulWidget {
 }
 
 class _NovelWebViewState extends ConsumerState<NovelWebView>
-    with TickerProviderStateMixin, WidgetsBindingObserver {
+    with
+        TickerProviderStateMixin,
+        WidgetsBindingObserver,
+        ReaderAutoScroll,
+        NovelPaginationAndTtsMixin<NovelWebView> {
+  @override
+  ValueNotifier<bool> get autoScrollEnabled => _autoScroll;
+  @override
+  ValueNotifier<double> get autoScrollSpeed => _pageOffset;
+  @override
+  ScrollController get autoScrollController => scrollController;
+  @override
+  bool get canAutoScroll => _isContinuousMode();
+
   /// Resolved in [initState], not lazily.
   ///
   /// As a `late` field with an initialiser this was read for the first time
@@ -75,26 +93,34 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   /// build got that far, that was `dispose()`. Riverpod forbids `ref` there:
   /// it needs the BuildContext, and the element is already deactivated. See
   /// issue #949, reported from the novel reader on 0.8.9.
-  late final NovelReaderController _readerController;
-  final _scrollController = ScrollController(
+  @override
+  late final NovelReaderController readerController;
+  @override
+  final scrollController = ScrollController(
     initialScrollOffset: 0,
     keepScrollOffset: true,
   );
+  late PageMode _pageMode = readerController.getPageMode();
+  late ReaderMode _readerMode = readerController.getReaderMode();
+
+  @override
   bool scrolled = false;
-  bool _scrollRestoreScheduled = false;
+  @override
+  bool scrollRestoreScheduled = false;
+  @override
   double offset = 0;
+  @override
   double maxOffset = 0;
   int fontSize = 14;
-  bool get _ttsSupported => !Platform.isLinux;
 
   final Stopwatch _readingStopwatch = Stopwatch();
   int? _discordReaderSession;
 
   void onScroll() {
-    if (_scrollController.hasClients) {
-      offset = _scrollController.offset;
-      maxOffset = _scrollController.position.maxScrollExtent;
-      _rebuildDetail.add(offset);
+    if (scrollController.hasClients) {
+      offset = scrollController.offset;
+      maxOffset = scrollController.position.maxScrollExtent;
+      rebuildDetail.add(offset);
     }
   }
 
@@ -102,22 +128,24 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   void dispose() {
     _readingStopwatch.stop();
     WidgetsBinding.instance.removeObserver(this);
-    _readerController.setChapterOffset(offset, maxOffset, true);
-    _readerController.setHistoryUpdate(
+    VolumeKeys.disable();
+    releaseReaderOrientation();
+    applyReaderScreenBrightness(-1);
+    updatePaginatedOffsetBeforeDispose(_readerMode);
+    readerController.setChapterOffset(offset, maxOffset, true);
+    readerController.setHistoryUpdate(
       elapsedSeconds: _readingStopwatch.elapsed.inSeconds,
     );
-    _scrollController.removeListener(onScroll);
-    _scrollController.dispose();
-    _rebuildDetail.close();
+    scrollController.removeListener(onScroll);
+    scrollController.dispose();
+    rebuildDetail.close();
+    disposeAutoScroll();
+    _autoScroll.removeListener(onAutoScrollChanged);
     _autoScroll.value = false;
     _autoScroll.dispose();
     _autoScrollPage.dispose();
     _keyboardFocusNode.dispose();
-    _ttsIndexSub?.cancel();
-    _ttsStateSub?.cancel();
-    _ttsWordSub?.cancel();
-    _ttsProgress.dispose();
-    NovelTtsService.instance.stop();
+    disposePaginationAndTts();
     if (isDesktop) {
       setFullScreen(value: false);
     } else {
@@ -127,82 +155,111 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     if (discordReaderSession != null) {
       unawaited(discordRpc?.endReaderSession(discordReaderSession));
     }
+    WakelockPlus.disable();
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    final keepOn = ref.read(keepScreenOnReaderStateProvider);
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
       _readingStopwatch.stop();
+      if (keepOn) {
+        WakelockPlus.disable();
+      }
+      // The volume buttons are the system's again while away.
+      VolumeKeys.disable();
+      applyReaderScreenBrightness(-1);
     } else if (state == AppLifecycleState.resumed) {
       _readingStopwatch.start();
+      if (keepOn) {
+        WakelockPlus.enable();
+      }
+      _setVolumeKeys(ref.read(volumeKeysPagingStateProvider));
+      applyReaderScreenBrightness(
+        ref.read(readerScreenBrightnessStateProvider),
+      );
     }
   }
 
+  /// Takes the volume buttons for page turns while [on], as the manga
+  /// reader does: volume down turns forward, volume up back, unless
+  /// inverted.
+  void _setVolumeKeys(bool on) {
+    if (!on) {
+      VolumeKeys.disable();
+      return;
+    }
+    VolumeKeys.enable((up) {
+      if (!mounted) return;
+      final inverted = ref.read(volumeKeysInvertedStateProvider);
+      _onBtnTapped((inverted ? up : !up) ? 100 : -100);
+    });
+  }
+
+  void _initWakelock() {
+    final keepOn = ref.read(keepScreenOnReaderStateProvider);
+    if (keepOn) {
+      WakelockPlus.enable();
+    }
+  }
+
+  @override
   late Chapter chapter = widget.chapter;
+  @override
   EpubNovel? epubBook;
 
-  final StreamController<double> _rebuildDetail =
+  @override
+  final StreamController<double> rebuildDetail =
       StreamController<double>.broadcast();
   @override
   void initState() {
     super.initState();
     // Before anything that can fail, so the controller dispose() needs is
     // always there: this is the whole point of not leaving it lazy.
-    _readerController = ref.read(
+    readerController = ref.read(
       novelReaderControllerProvider(chapter: chapter).notifier,
     );
     WidgetsBinding.instance.addObserver(this);
     _readingStopwatch.start();
+    _autoScroll.addListener(onAutoScrollChanged);
+    _initWakelock();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _scrollController.addListener(onScroll);
+      if (mounted) {
+        _setVolumeKeys(ref.read(volumeKeysPagingStateProvider));
+        applyReaderOrientation(ref.read(readerOrientationStateProvider));
+        applyReaderScreenBrightness(
+          ref.read(readerScreenBrightnessStateProvider),
+        );
+      }
+      scrollController.addListener(onScroll);
       final initFontSize = ref.read(novelFontSizeStateProvider);
       setState(() {
         fontSize = initFontSize;
       });
+      if (_autoScroll.value && _isContinuousMode()) {
+        startAutoScroll();
+      }
     });
     if (!isDesktop) SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     _discordReaderSession = discordRpc?.beginReaderSession();
     discordRpc?.showChapterDetails(ref, chapter);
 
-    _ttsIndexSub = NovelTtsService.instance.paragraphIndexStream.listen((i) {
-      _ttsProgress.value = (paragraph: i, wordStart: -1, wordEnd: -1);
-      _scrollToTtsParagraph(i);
-    });
-    _ttsStateSub = NovelTtsService.instance.stateStream.listen((s) {
-      if (s == TtsState.stopped) {
-        _ttsProgress.value = (paragraph: -1, wordStart: -1, wordEnd: -1);
-      }
-    });
-    _ttsWordSub = NovelTtsService.instance.wordProgressStream.listen((wp) {
-      _ttsProgress.value = (
-        paragraph: wp.paragraphIndex,
-        wordStart: wp.startOffset,
-        wordEnd: wp.endOffset,
-      );
-    });
+    initTtsSubscriptions();
   }
 
-  late bool _isBookmarked = _readerController.getChapterBookmarked();
+  late bool _isBookmarked = readerController.getChapterBookmarked();
 
   bool _isView = false;
   final _keyboardFocusNode = FocusNode();
-  bool _showTts = false;
-  String? _currentHtmlContent;
-  final ValueNotifier<({int paragraph, int wordStart, int wordEnd})>
-  _ttsProgress = ValueNotifier((paragraph: -1, wordStart: -1, wordEnd: -1));
-  int _ttsTotalBlocks = 0;
-  StreamSubscription<int>? _ttsIndexSub;
-  StreamSubscription<TtsState>? _ttsStateSub;
-  StreamSubscription<TtsWordProgress>? _ttsWordSub;
 
   double get pixelRatio => View.of(context).devicePixelRatio;
 
   Size get size => View.of(context).physicalSize / pixelRatio;
 
   Color _backgroundColor(BuildContext context) =>
-      Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.9);
+      context.shiori.color.ink1.withValues(alpha: Alphas.chrome);
 
   void _setFullScreen({bool? value}) async {
     if (isDesktop) {
@@ -213,44 +270,15 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   }
 
   late final _autoScroll = ValueNotifier(
-    _readerController.autoScrollValues().$1,
+    readerController.autoScrollValues().$1,
   );
   late final _pageOffset = ValueNotifier(
-    _readerController.autoScrollValues().$2,
+    readerController.autoScrollValues().$2,
   );
   late final _autoScrollPage = ValueNotifier(_autoScroll.value);
-  void _autoPagescroll() async {
-    for (int i = 0; i < 1; i++) {
-      await Future.delayed(const Duration(milliseconds: 100));
-      if (!_autoScroll.value) {
-        return;
-      }
-      if (_scrollController.hasClients) {
-        final currentOffset = _scrollController.offset;
-        final maxScroll = _scrollController.position.maxScrollExtent;
 
-        if (!(currentOffset >= maxScroll)) {
-          final newOffset = currentOffset + _pageOffset.value;
-          _scrollController.animateTo(
-            min(newOffset, maxScroll),
-            duration: Duration(milliseconds: 100),
-            curve: Curves.linear,
-          );
-        }
-      }
-    }
-    _autoPagescroll();
-  }
-
-  void _scrollToTtsParagraph(int index) {
-    if (!_scrollController.hasClients || _ttsTotalBlocks <= 0) return;
-    final maxScroll = _scrollController.position.maxScrollExtent;
-    final targetOffset = (index / _ttsTotalBlocks) * maxScroll;
-    _scrollController.animateTo(
-      targetOffset.clamp(0.0, maxScroll),
-      duration: const Duration(milliseconds: 400),
-      curve: Curves.easeInOut,
-    );
+  bool _isContinuousMode() {
+    return _readerMode.isContinuous;
   }
 
   /// Goes to either next or previous chapter
@@ -261,32 +289,89 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   ///
   /// If the reader is already at the first or last chapter (depending on
   /// the direction), the method returns without navigating.
-  void _goToChapter(bool next) {
-    if (next && !_readerController.hasNextChapter) return;
-    if (!next && !_readerController.hasPreviousChapter) return;
-    pushReplacementMangaReaderView(
-      context: context,
-      chapter: next
-          ? _readerController.getNextChapter()
-          : _readerController.getPrevChapter(),
-    );
+  Future<void> _goToChapter(bool next) async {
+    if (next && !readerController.hasNextChapter) return;
+    if (!next && !readerController.hasPreviousChapter) return;
+    final chapter = next
+        ? readerController.getNextChapter()
+        : readerController.getPrevChapter();
+    if (next &&
+        !await confirmSkippingMissingChapters(
+          context,
+          readerController,
+          chapter,
+        )) {
+      return;
+    }
+    if (!mounted) return;
+    pushReplacementMangaReaderView(context: context, chapter: chapter);
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<bool>(volumeKeysPagingStateProvider, (_, on) {
+      _setVolumeKeys(on);
+    });
+    ref.listen<int>(readerOrientationStateProvider, (_, value) {
+      applyReaderOrientation(value);
+    });
+    ref.listen<int>(readerScreenBrightnessStateProvider, (_, value) {
+      applyReaderScreenBrightness(value);
+    });
+    ref.listen(keepScreenOnReaderStateProvider, (_, next) {
+      if (next) {
+        WakelockPlus.enable();
+      } else {
+        WakelockPlus.disable();
+      }
+    });
     final backgroundColor = ref.watch(backgroundColorStateProvider);
     final fullScreenReader = ref.watch(fullScreenReaderStateProvider);
+    final doublePageAuto = ref.watch(doublePageAutoStateProvider);
+    final orientation = MediaQuery.orientationOf(context);
+    final effectivePageMode = doublePageAuto
+        ? (orientation == Orientation.landscape
+              ? PageMode.doublePage
+              : PageMode.onePage)
+        : _pageMode;
+
+    syncPaginationModeTransition(
+      effectivePageMode: effectivePageMode,
+      readerMode: _readerMode,
+      autoScroll: _autoScroll,
+      stopAutoScroll: stopAutoScroll,
+      startAutoScroll: startAutoScroll,
+    );
+
     return ReaderKeyboardHandler(
       onEscape: () => _goBack(context),
       onFullScreen: () => _setFullScreen(),
       onNextChapter: () => _goToChapter(true),
       onPreviousChapter: () => _goToChapter(false),
+      onNextPage: () => _onBtnTapped(100),
+      onPreviousPage: () => _onBtnTapped(-100),
+      onToggleUI: _isViewFunction,
+      onShowShortcuts: () => showReaderShortcuts(
+        context,
+        zoom: false,
+        bindings: ref.read(keyBindingsStateProvider),
+      ),
+      bindings: ref.watch(keyBindingsStateProvider),
     ).wrapWithKeyboardListener(
-      child: NotificationListener<UserScrollNotification>(
+      child: NotificationListener<ScrollNotification>(
         onNotification: (notification) {
-          if (notification.direction == ScrollDirection.idle) {
-            if (_isView) {
-              _isViewFunction();
+          if (notification is ScrollStartNotification) {
+            if (notification.dragDetails != null) {
+              isUserDragging = true;
+            }
+          } else if (notification is ScrollEndNotification) {
+            isUserDragging = false;
+          }
+          if (notification is UserScrollNotification) {
+            if (notification.direction == ScrollDirection.idle) {
+              if (_isView) {
+                _isViewFunction();
+              }
             }
           }
           return true;
@@ -305,7 +390,8 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                           child: Builder(
                             builder: (context) {
                               epubBook = data.$2;
-                              _currentHtmlContent = data.$1;
+                              currentHtmlContent = data.$1;
+                              chapterMinutes = readingMinutes(data.$1);
 
                               final padding = ref.watch(
                                 novelReaderPaddingStateProvider,
@@ -325,70 +411,46 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                               final customTextColor = ref.watch(
                                 novelReaderTextColorStateProvider,
                               );
-                              final fontFamily = resolveNovelFontFamily(
-                                ref.watch(novelFontFamilyStateProvider),
-                              );
-
-                              Color parseColor(String hex, {Color? fallback}) {
-                                try {
-                                  String hexColor = hex.trim().replaceAll(
-                                    '#',
-                                    '',
+                              // "Default" is the font the user picked in
+                              // Appearance.
+                              final fontFamily =
+                                  resolveNovelFontFamily(
+                                    ref.watch(novelFontFamilyStateProvider),
+                                  ) ??
+                                  ref.watch(
+                                    appFontFamilyProvider.select((t) => t.$2),
                                   );
-                                  // Ensure we have a valid 6-character hex color
-                                  if (hexColor.length == 6) {
-                                    return Color(
-                                      int.parse('FF$hexColor', radix: 16),
-                                    );
-                                  } else if (hexColor.length == 8) {
-                                    // Already has alpha channel
-                                    return Color(
-                                      int.parse(hexColor, radix: 16),
-                                    );
-                                  }
-                                } catch (_) {
-                                  // If parsing fails, use fallback
-                                }
-                                return fallback ?? Colors.grey;
-                              }
 
-                              TextAlign getTextAlign() {
-                                switch (textAlign) {
-                                  case NovelTextAlign.left:
-                                    return TextAlign.left;
-                                  case NovelTextAlign.center:
-                                    return TextAlign.center;
-                                  case NovelTextAlign.right:
-                                    return TextAlign.right;
-                                  case NovelTextAlign.block:
-                                    return TextAlign.justify;
-                                }
-                              }
-
-                              if (!_scrollRestoreScheduled) {
-                                _scrollRestoreScheduled = true;
+                              if (!scrollRestoreScheduled &&
+                                  _readerMode.isContinuous) {
+                                scrollRestoreScheduled = true;
                                 Future.delayed(
                                   const Duration(milliseconds: 100),
                                   () {
                                     if (!scrolled &&
                                         mounted &&
-                                        _scrollController.hasClients) {
-                                      _scrollController
+                                        scrollController.hasClients) {
+                                      scrollController
                                           .animateTo(
-                                            _scrollController
+                                            scrollController
                                                     .position
                                                     .maxScrollExtent *
                                                 (double.tryParse(
                                                       chapter.lastPageRead!,
                                                     ) ??
                                                     0),
-                                            duration: Duration(seconds: 1),
+                                            duration: const Duration(
+                                              seconds: 1,
+                                            ),
                                             curve: Curves.fastOutSlowIn,
                                           )
                                           .then((value) {
                                             if (!mounted) return;
-                                            _autoPagescroll();
                                             scrolled = true;
+                                            if (_autoScroll.value &&
+                                                _isContinuousMode()) {
+                                              startAutoScroll();
+                                            }
                                           });
                                     }
                                   },
@@ -396,323 +458,99 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                               }
                               return Consumer(
                                 builder: (context, ref, _) {
-                                  final fontSize = ref.read(
+                                  final fontSize = ref.watch(
                                     novelFontSizeStateProvider,
                                   );
-                                  return Scrollbar(
-                                    controller: _scrollController,
-                                    interactive: true,
-                                    child: GestureDetector(
-                                      behavior: HitTestBehavior.translucent,
-                                      onTap: () {
-                                        _isViewFunction();
-                                      },
-                                      child: CustomScrollView(
-                                        controller: _scrollController,
-                                        physics: const BouncingScrollPhysics(),
-                                        slivers: [
-                                          SliverToBoxAdapter(
-                                            child:
-                                                ValueListenableBuilder<
-                                                  ({
-                                                    int paragraph,
-                                                    int wordStart,
-                                                    int wordEnd,
-                                                  })
-                                                >(
-                                                  valueListenable: _ttsProgress,
-                                                  builder: (context, tts, _) {
-                                                    String htmlData = data.$1;
-                                                    if (_showTts &&
-                                                        tts.paragraph >= 0) {
-                                                      final result =
-                                                          NovelTtsService
-                                                              .instance
-                                                              .highlightHtml(
-                                                                data.$1,
-                                                                tts.paragraph,
-                                                                wordStart: tts
-                                                                    .wordStart,
-                                                                wordEnd:
-                                                                    tts.wordEnd,
-                                                              );
-                                                      htmlData = result.$1;
-                                                      _ttsTotalBlocks =
-                                                          result.$2;
-                                                    }
-                                                    return Html(
-                                                      data: htmlData,
-                                                      style: {
-                                                        "body": Style(
-                                                          fontFamily:
-                                                              fontFamily,
-                                                          fontSize: FontSize(
-                                                            fontSize.toDouble(),
-                                                          ),
-                                                          color: parseColor(
-                                                            customTextColor,
-                                                            fallback:
-                                                                Colors.white,
-                                                          ),
-                                                          backgroundColor:
-                                                              parseColor(
-                                                                customBackgroundColor,
-                                                                fallback:
-                                                                    const Color(
-                                                                      0xFF292832,
-                                                                    ),
-                                                              ),
-                                                          margin: Margins.zero,
-                                                          padding:
-                                                              HtmlPaddings.all(
-                                                                padding
-                                                                    .toDouble(),
-                                                              ),
-                                                          lineHeight:
-                                                              LineHeight(
-                                                                lineHeight,
-                                                              ),
-                                                          textAlign:
-                                                              getTextAlign(),
-                                                        ),
-                                                        "p": Style(
-                                                          fontFamily:
-                                                              fontFamily,
-                                                          margin:
-                                                              removeExtraSpacing
-                                                              ? Margins.only(
-                                                                  bottom: 4,
-                                                                )
-                                                              : Margins.only(
-                                                                  bottom: 8,
-                                                                ),
-                                                          fontSize: FontSize(
-                                                            fontSize.toDouble(),
-                                                          ),
-                                                          lineHeight:
-                                                              LineHeight(
-                                                                lineHeight,
-                                                              ),
-                                                          textAlign:
-                                                              getTextAlign(),
-                                                        ),
-                                                        "div": Style(
-                                                          fontFamily:
-                                                              fontFamily,
-                                                          fontSize: FontSize(
-                                                            fontSize.toDouble(),
-                                                          ),
-                                                          lineHeight:
-                                                              LineHeight(
-                                                                lineHeight,
-                                                              ),
-                                                          textAlign:
-                                                              getTextAlign(),
-                                                        ),
-                                                        "span": Style(
-                                                          fontFamily:
-                                                              fontFamily,
-                                                          fontSize: FontSize(
-                                                            fontSize.toDouble(),
-                                                          ),
-                                                          lineHeight:
-                                                              LineHeight(
-                                                                lineHeight,
-                                                              ),
-                                                        ),
-                                                        "h1, h2, h3, h4, h5, h6":
-                                                            Style(
-                                                              fontFamily:
-                                                                  fontFamily,
-                                                              color: parseColor(
-                                                                customTextColor,
-                                                                fallback: Colors
-                                                                    .white,
-                                                              ),
-                                                              lineHeight:
-                                                                  LineHeight(
-                                                                    lineHeight,
-                                                                  ),
-                                                              textAlign:
-                                                                  getTextAlign(),
-                                                            ),
-                                                        "a": Style(
-                                                          color: Colors.blue,
-                                                          textDecoration:
-                                                              TextDecoration
-                                                                  .underline,
-                                                        ),
-                                                        "img": Style(
-                                                          width: Width(
-                                                            100,
-                                                            Unit.percent,
-                                                          ),
-                                                          height: Height.auto(),
-                                                        ),
-                                                        "table": Style(
-                                                          border: Border.all(
-                                                            color: Colors.grey,
-                                                            width: 1,
-                                                          ),
-                                                          margin:
-                                                              Margins.symmetric(
-                                                                vertical: 10,
-                                                              ),
-                                                        ),
-                                                        "td, th": Style(
-                                                          border: Border.all(
-                                                            color: Colors.grey,
-                                                            width: 0.5,
-                                                          ),
-                                                          padding:
-                                                              HtmlPaddings.all(
-                                                                8,
-                                                              ),
-                                                        ),
-                                                        "th": Style(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          backgroundColor:
-                                                              Colors.grey
-                                                                  .withValues(
-                                                                    alpha: 0.2,
-                                                                  ),
-                                                        ),
-                                                        "blockquote": Style(
-                                                          border: Border(
-                                                            left: BorderSide(
-                                                              color:
-                                                                  Colors.grey,
-                                                              width: 4,
-                                                            ),
-                                                          ),
-                                                          padding:
-                                                              HtmlPaddings.only(
-                                                                left: 15,
-                                                              ),
-                                                          margin:
-                                                              Margins.symmetric(
-                                                                vertical: 10,
-                                                              ),
-                                                          fontStyle:
-                                                              FontStyle.italic,
-                                                        ),
-                                                        "pre, code": Style(
-                                                          backgroundColor:
-                                                              Colors.grey
-                                                                  .withValues(
-                                                                    alpha: 0.2,
-                                                                  ),
-                                                          padding:
-                                                              HtmlPaddings.all(
-                                                                8,
-                                                              ),
-                                                          fontFamily:
-                                                              'monospace',
-                                                        ),
-                                                        "hr": Style(
-                                                          margin:
-                                                              Margins.symmetric(
-                                                                vertical: 20,
-                                                              ),
-                                                        ),
-                                                        if (_showTts &&
-                                                            tts.paragraph >= 0)
-                                                          "[data-tts-active]": Style(
-                                                            backgroundColor:
-                                                                Theme.of(
-                                                                      context,
-                                                                    )
-                                                                    .colorScheme
-                                                                    .primary
-                                                                    .withValues(
-                                                                      alpha:
-                                                                          0.10,
-                                                                    ),
-                                                            border: Border(
-                                                              left: BorderSide(
-                                                                color: Theme.of(
-                                                                  context,
-                                                                ).colorScheme.primary,
-                                                                width: 3,
-                                                              ),
-                                                            ),
-                                                            padding:
-                                                                HtmlPaddings.only(
-                                                                  left: 8,
-                                                                ),
-                                                          ),
-                                                        if (_showTts &&
-                                                            tts.paragraph >= 0)
-                                                          "[data-tts-word]": Style(
-                                                            backgroundColor:
-                                                                Theme.of(
-                                                                      context,
-                                                                    )
-                                                                    .colorScheme
-                                                                    .primary
-                                                                    .withValues(
-                                                                      alpha:
-                                                                          0.35,
-                                                                    ),
-                                                            textDecoration:
-                                                                TextDecoration
-                                                                    .underline,
-                                                            textDecorationColor:
-                                                                Theme.of(
-                                                                      context,
-                                                                    )
-                                                                    .colorScheme
-                                                                    .primary,
-                                                          ),
-                                                      },
-                                                      extensions: [
-                                                        TagExtension(
-                                                          tagsToExtend: {
-                                                            "img",
-                                                            "source",
-                                                          },
-                                                          builder: (extensionContext) {
-                                                            final element =
-                                                                extensionContext
-                                                                        .node
-                                                                    as dom.Element;
-                                                            final customWidget =
-                                                                _buildCustomWidgets(
-                                                                  element,
-                                                                );
-                                                            if (customWidget !=
-                                                                null) {
-                                                              return customWidget;
-                                                            }
+                                  return ValueListenableBuilder<
+                                    ({
+                                      int paragraph,
+                                      int wordStart,
+                                      int wordEnd,
+                                    })
+                                  >(
+                                    valueListenable: ttsProgress,
+                                    builder: (context, tts, _) {
+                                      String htmlData = data.$1;
+                                      if (showTts && tts.paragraph >= 0) {
+                                        final result = NovelTtsService.instance
+                                            .highlightHtml(
+                                              data.$1,
+                                              tts.paragraph,
+                                              wordStart: tts.wordStart,
+                                              wordEnd: tts.wordEnd,
+                                            );
+                                        htmlData = result.$1;
+                                        ttsTotalBlocks = result.$2;
+                                      }
 
-                                                            return const SizedBox.shrink();
-                                                          },
-                                                        ),
-                                                      ],
-                                                      onLinkTap:
-                                                          (
-                                                            url,
-                                                            attributes,
-                                                            element,
-                                                          ) {
-                                                            if (url != null) {
-                                                              context.push(
-                                                                "/mangawebview",
-                                                                extra: {
-                                                                  'url': url,
-                                                                  'title': url,
-                                                                },
-                                                              );
-                                                            }
-                                                          },
-                                                    );
-                                                  },
+                                      final parsedTextColor = parseNovelColor(
+                                        customTextColor,
+                                        fallback: Colors.white,
+                                      );
+                                      final parsedBackgroundColor =
+                                          parseNovelColor(
+                                            customBackgroundColor,
+                                            // shiori: the book's own styles, set against whatever page colour the reader chose
+                                            fallback: const Color(0xFF292832),
+                                          );
+                                      final textAlignEnum = getNovelTextAlign(
+                                        textAlign,
+                                      );
+
+                                      if (!_readerMode.isContinuous) {
+                                        return buildPaginatedSpreadView(
+                                          effectivePageMode: effectivePageMode,
+                                          htmlData: htmlData,
+                                          fontSize: fontSize,
+                                          lineHeight: lineHeight,
+                                          padding: padding,
+                                          fontFamily: fontFamily,
+                                          removeExtraSpacing:
+                                              removeExtraSpacing,
+                                          textAlignEnum: textAlignEnum,
+                                          parsedTextColor: parsedTextColor,
+                                          parsedBackgroundColor:
+                                              parsedBackgroundColor,
+                                          tts: tts,
+                                        );
+                                      }
+
+                                      return Scrollbar(
+                                        controller: scrollController,
+                                        interactive: true,
+                                        child: GestureDetector(
+                                          behavior: HitTestBehavior.translucent,
+                                          onTap: () {
+                                            _isViewFunction();
+                                          },
+                                          child: CustomScrollView(
+                                            controller: scrollController,
+                                            physics:
+                                                const BouncingScrollPhysics(),
+                                            slivers: [
+                                              SliverToBoxAdapter(
+                                                child: NovelHtmlContent(
+                                                  htmlData: htmlData,
+                                                  fontFamily: fontFamily,
+                                                  fontSize: fontSize,
+                                                  lineHeight: lineHeight,
+                                                  padding: padding,
+                                                  textAlign: textAlignEnum,
+                                                  removeExtraSpacing:
+                                                      removeExtraSpacing,
+                                                  textColor: parsedTextColor,
+                                                  backgroundColor:
+                                                      parsedBackgroundColor,
+                                                  showTts: showTts,
+                                                  tts: tts,
+                                                  epubBook: epubBook,
                                                 ),
+                                              ),
+                                            ],
                                           ),
-                                        ],
-                                      ),
-                                    ),
+                                        ),
+                                      );
+                                    },
                                   );
                                 },
                               );
@@ -720,88 +558,47 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                           ),
                         ),
                         if (ref.watch(novelShowScrollPercentageStateProvider))
-                          StreamBuilder(
-                            stream: _rebuildDetail.stream,
-                            builder: (context, asyncSnapshot) {
-                              return Consumer(
-                                builder: (context, ref, child) {
-                                  final customBackgroundColor = ref.watch(
-                                    novelReaderThemeStateProvider,
-                                  );
-                                  final customTextColor = ref.watch(
-                                    novelReaderTextColorStateProvider,
-                                  );
-                                  final scrollPercentage = maxOffset > 0
-                                      ? ((offset / maxOffset) * 100)
-                                            .clamp(0, 100)
-                                            .toInt()
-                                      : 0;
-                                  return Row(
-                                    children: [
-                                      Expanded(
-                                        child: Container(
-                                          color: Color(
-                                            int.parse(
-                                              'FF${customBackgroundColor.replaceAll('#', '')}',
-                                              radix: 16,
-                                            ),
-                                          ),
-                                          child: Center(
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(
-                                                4.0,
-                                              ),
-                                              child: Text(
-                                                '$scrollPercentage %',
-                                                style: TextStyle(
-                                                  color: Color(
-                                                    int.parse(
-                                                      'FF${customTextColor.replaceAll('#', '')}',
-                                                      radix: 16,
-                                                    ),
-                                                  ),
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  );
-                                },
-                              );
-                            },
+                          NovelScrollProgressBanner(
+                            rebuildStream: rebuildDetail.stream,
+                            isContinuous: _readerMode.isContinuous,
+                            cachedPagination: () => cachedPagination,
+                            effectivePageMode: effectivePageMode,
+                            currentSpreadIndex: () => currentSpreadIndex,
+                            offset: () => offset,
+                            maxOffset: () => maxOffset,
                           ),
                       ],
                     ),
-                    _gestureRightLeft(ref.watch(novelTapToScrollStateProvider)),
-                    _gestureTopBottom(ref.watch(novelTapToScrollStateProvider)),
+                    NovelTapZones(
+                      usePageTapZones: ref.watch(novelTapToScrollStateProvider),
+                      isContinuousMode: _readerMode.isContinuous,
+                      onPageStep: _onBtnTapped,
+                      onToggleUi: _isViewFunction,
+                    ),
                     _appBar(),
-                    _bottomBar(backgroundColor),
+                    _bottomBar(backgroundColor, effectivePageMode),
                     ReaderAutoScrollButton(
-                      isContinuousMode: true,
+                      isContinuousMode: _readerMode.isContinuous,
                       isUiVisible: _isView,
                       autoScrollPage: _autoScrollPage,
                       autoScroll: _autoScroll,
                       onToggle: () {
-                        _autoPagescroll();
                         _autoScroll.value = !_autoScroll.value;
                       },
                     ),
-                    if (_ttsSupported &&
-                        _showTts &&
-                        _currentHtmlContent != null)
+                    if (ttsSupported && showTts && currentHtmlContent != null)
                       Positioned(
-                        bottom: _isView ? 145 : 0,
+                        // Just above the panel while it is shown.
+                        bottom: _isView
+                            ? novelBottomBarHeightAbove(context)
+                            : 0,
                         left: 0,
                         right: 0,
                         child: TtsPlayerBar(
-                          htmlContent: _currentHtmlContent!,
+                          htmlContent: currentHtmlContent!,
                           onClose: () {
                             if (mounted) {
-                              setState(() => _showTts = false);
+                              setState(() => showTts = false);
                             }
                           },
                         ),
@@ -809,16 +606,10 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                   ],
                 );
               },
-              loading: () => scaffoldWith(
-                context,
-                Center(child: CircularProgressIndicator()),
-              ),
+              loading: () => scaffoldWith(context, const ShioriLoading()),
               error: (err, stack) {
                 if (widget.result.isRefreshing || widget.result.isReloading) {
-                  return scaffoldWith(
-                    context,
-                    Center(child: CircularProgressIndicator()),
-                  );
+                  return scaffoldWith(context, const ShioriLoading());
                 }
                 return scaffoldWith(
                   context,
@@ -844,7 +635,7 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     bool restoreUi = false,
   }) {
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: context.shiori.color.ink0,
       appBar: AppBar(
         title: const Text(''),
         leading: BackButton(
@@ -866,98 +657,48 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
   }
 
   void _onBtnTapped(double value) {
-    final currentOffset = _scrollController.offset;
-    final maxScroll = _scrollController.position.maxScrollExtent;
+    if (!_readerMode.isContinuous) {
+      if (spreadController.hasClients) {
+        if (value > 0) {
+          spreadController.nextPage(
+            duration: ShioriMotion.standard,
+            curve: Curves.easeOut,
+          );
+        } else {
+          spreadController.previousPage(
+            duration: ShioriMotion.standard,
+            curve: Curves.easeOut,
+          );
+        }
+      }
+      return;
+    }
+    if (scrollController.hasClients) {
+      final currentOffset = scrollController.offset;
+      final maxScroll = scrollController.position.maxScrollExtent;
 
-    final newOffset = currentOffset + value;
-    _scrollController.animateTo(
-      min(newOffset, maxScroll),
-      duration: Duration(milliseconds: 100),
-      curve: Curves.linear,
-    );
-  }
-
-  Widget _gestureRightLeft(bool usePageTapZones) {
-    return Row(
-      children: [
-        /// left region
-        Expanded(
-          flex: 2,
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: () {
-              usePageTapZones ? _onBtnTapped(-100) : _isViewFunction();
-            },
-          ),
-        ),
-
-        /// center region
-        Expanded(
-          flex: 2,
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: () {
-              _isViewFunction();
-            },
-          ),
-        ),
-
-        /// right region
-        Expanded(
-          flex: 2,
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: () {
-              usePageTapZones ? _onBtnTapped(100) : _isViewFunction();
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _gestureTopBottom(bool usePageTapZones) {
-    return Column(
-      children: [
-        /// top region
-        Expanded(
-          flex: 2,
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: () {
-              usePageTapZones ? _onBtnTapped(-100) : _isViewFunction();
-            },
-          ),
-        ),
-
-        /// center region
-        const Expanded(flex: 5, child: SizedBox.shrink()),
-
-        /// bottom region
-        Expanded(
-          flex: 2,
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: () {
-              usePageTapZones ? _onBtnTapped(100) : _isViewFunction();
-            },
-          ),
-        ),
-      ],
-    );
+      final newOffset = currentOffset + value;
+      scrollController.animateTo(
+        min(newOffset, maxScroll),
+        duration: ShioriMotion.fast,
+        curve: Curves.linear,
+      );
+    }
   }
 
   Widget _appBar() {
     return ReaderAppBar(
       chapter: chapter,
-      mangaName: _readerController.getMangaName(),
-      chapterTitle: _readerController.getChapterTitle(),
+      mangaName: readerController.getMangaName(),
+      chapterTitle: readerController.getChapterTitle(),
       isVisible: _isView,
       isBookmarked: _isBookmarked,
       backgroundColor: _backgroundColor,
+      // In the bottom panel, within reach.
+      showChapterList: false,
       onBackPressed: () => Navigator.pop(context),
       onBookmarkPressed: () {
-        _readerController.setChapterBookmarked();
+        readerController.setChapterBookmarked();
         setState(() => _isBookmarked = !_isBookmarked);
       },
       onWebViewPressed: (chapter.manga.value!.isLocalArchive ?? false)
@@ -974,13 +715,9 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                   ? '${source.baseUrl}/${chapter.url!}'
                   : chapter.url!;
               if (Platform.isLinux) {
-                final uri = Uri.parse(url);
-                await launchUrl(
-                  uri,
-                  mode: LaunchMode.inAppBrowserView,
-                ).catchError(
-                  (_) => launchUrl(uri, mode: LaunchMode.externalApplication),
-                );
+                // The chosen browser, or the system default: the reader cannot
+                // show a page on Linux, so the link leaves the app.
+                await ExternalBrowser.open(url);
               } else {
                 context.push(
                   '/mangawebview',
@@ -995,358 +732,83 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
     );
   }
 
-  Widget _bottomBar(BackgroundColor backgroundColor) {
-    if (!_isView && Platform.isIOS) {
-      return const SizedBox.shrink();
-    }
-    bool hasPrevChapter = _readerController.hasPreviousChapter;
-    bool hasNextChapter = _readerController.hasNextChapter;
-    final bodyLargeColor = Theme.of(context).textTheme.bodyLarge!.color;
-    return Positioned(
-      bottom: 0,
-      child: AnimatedContainer(
-        curve: Curves.ease,
-        duration: const Duration(milliseconds: 300),
-        width: context.width(1),
-        height: (_isView ? 140 : 0),
-        // The Column's natural content height briefly exceeds this box
-        // mid-animation (it's animating between 0 and 140), which is a
-        // transient overflow, not a real layout bug - clip it during the
-        // transition instead of restructuring content that fits fine once
-        // the animation settles. Container's own clipBehavior requires a
-        // decoration to be set, which this doesn't have, so ClipRect here
-        // instead.
-        child: ClipRect(
-          child: Column(
-            children: [
-              if (_isView)
-                Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: CircleAvatar(
-                        radius: 21,
-                        backgroundColor: _backgroundColor(context),
-                        child: IconButton(
-                          onPressed: hasPrevChapter
-                              ? () {
-                                  pushReplacementMangaReaderView(
-                                    context: context,
-                                    chapter: _readerController.getPrevChapter(),
-                                  );
-                                }
-                              : null,
-                          icon: Icon(
-                            Icons.skip_previous_rounded,
-                            color: hasPrevChapter
-                                ? bodyLargeColor
-                                : bodyLargeColor!.withValues(alpha: 0.4),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Flexible(
-                      child: Container(
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: _backgroundColor(context),
-                          borderRadius: BorderRadius.circular(50),
-                        ),
-                        child: StreamBuilder(
-                          stream: _rebuildDetail.stream,
-                          builder: (context, asyncSnapshot) {
-                            return Consumer(
-                              builder: (context, ref, child) {
-                                final scrollPercentage = maxOffset > 0
-                                    ? ((offset / maxOffset) * 100)
-                                          .clamp(0, 100)
-                                          .toInt()
-                                    : 0;
-                                return Row(
-                                  children: [
-                                    SizedBox(width: 10),
-                                    Padding(
-                                      padding: const EdgeInsets.all(4),
-                                      child: Text(
-                                        scrollPercentage.toInt().toString(),
-                                        style: TextStyle(
-                                          color: bodyLargeColor,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                    if (_isView)
-                                      Expanded(
-                                        flex: 14,
-                                        child: SliderTheme(
-                                          data: SliderTheme.of(context).copyWith(
-                                            trackHeight: 2.0,
-                                            thumbShape:
-                                                const RoundSliderThumbShape(
-                                                  enabledThumbRadius: 6.0,
-                                                ),
-                                            overlayShape:
-                                                const RoundSliderOverlayShape(
-                                                  overlayRadius: 12.0,
-                                                ),
-                                          ),
-                                          child: Slider(
-                                            onChanged: (value) {
-                                              _scrollController.jumpTo(
-                                                _scrollController
-                                                        .position
-                                                        .maxScrollExtent *
-                                                    value,
-                                              );
-                                            },
-                                            value: scrollPercentage / 100,
-                                            min: 0,
-                                            max: 1,
-                                          ),
-                                        ),
-                                      ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(4.0),
-                                      child: Text(
-                                        '100',
-                                        style: TextStyle(
-                                          color: bodyLargeColor,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(width: 10),
-                                  ],
-                                );
-                              },
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: CircleAvatar(
-                        radius: 21,
-                        backgroundColor: _backgroundColor(context),
-                        child: IconButton(
-                          onPressed: hasNextChapter
-                              ? () {
-                                  pushReplacementMangaReaderView(
-                                    context: context,
-                                    chapter: _readerController.getNextChapter(),
-                                  );
-                                }
-                              : null,
-                          icon: Transform.scale(
-                            scaleX: 1,
-                            child: Icon(
-                              Icons.skip_next_rounded,
-                              color: hasNextChapter
-                                  ? bodyLargeColor
-                                  : bodyLargeColor!.withValues(alpha: 0.4),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              if (_isView)
-                Expanded(
-                  child: Container(
-                    color: _backgroundColor(context),
-                    child: Row(
-                      children: [
-                        Flexible(
-                          child: SizedBox(
-                            height: 50,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: bodyLargeColor!,
-                                      width: 0.2,
-                                    ),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        context.l10n.text_size,
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color: bodyLargeColor,
-                                        ),
-                                      ),
-                                      IconButton(
-                                        onPressed: () {
-                                          final newFontSize = max(
-                                            4,
-                                            fontSize - 1,
-                                          );
-                                          ref
-                                              .read(
-                                                novelFontSizeStateProvider
-                                                    .notifier,
-                                              )
-                                              .set(newFontSize);
-                                          setState(() {
-                                            fontSize = newFontSize;
-                                          });
-                                        },
-                                        icon: Icon(Icons.text_decrease),
-                                        iconSize: 20,
-                                        padding: EdgeInsets.zero,
-                                        constraints: const BoxConstraints(
-                                          minWidth: 40,
-                                          minHeight: 40,
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 5,
-                                        ),
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 12,
-                                            vertical: 6,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .primaryContainer
-                                                .withValues(alpha: 0.5),
-                                            borderRadius: BorderRadius.circular(
-                                              8,
-                                            ),
-                                          ),
-                                          child: Consumer(
-                                            builder: (context, ref, child) {
-                                              final currentFontSize = ref.watch(
-                                                novelFontSizeStateProvider,
-                                              );
-                                              return Text(
-                                                "$currentFontSize px",
-                                                style: TextStyle(
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 14,
-                                                  color: Theme.of(context)
-                                                      .colorScheme
-                                                      .onPrimaryContainer,
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        ),
-                                      ),
-                                      IconButton(
-                                        onPressed: () {
-                                          final newFontSize = min(
-                                            40,
-                                            fontSize + 1,
-                                          );
-                                          ref
-                                              .read(
-                                                novelFontSizeStateProvider
-                                                    .notifier,
-                                              )
-                                              .set(newFontSize);
-                                          setState(() {
-                                            fontSize = newFontSize;
-                                          });
-                                        },
-                                        icon: const Icon(Icons.text_increase),
-                                        iconSize: 20,
-                                        padding: EdgeInsets.zero,
-                                        constraints: const BoxConstraints(
-                                          minWidth: 40,
-                                          minHeight: 40,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-
-                                if (_ttsSupported)
-                                  IconButton(
-                                    onPressed: () {
-                                      setState(() {
-                                        _showTts = !_showTts;
-                                      });
-                                    },
-                                    icon: Icon(
-                                      _showTts
-                                          ? Icons.record_voice_over
-                                          : Icons.record_voice_over_outlined,
-                                      color: _showTts
-                                          ? Theme.of(context)
-                                                .colorScheme
-                                                .primary
-                                          : null,
-                                    ),
-                                    tooltip: context.l10n.tts,
-                                  ),
-
-                                IconButton(
-                                  onPressed: () async {
-                                    bool autoScrollAreadyFalse =
-                                        _autoScroll.value == false;
-                                    if (!autoScrollAreadyFalse) {
-                                      _autoScroll.value = false;
-                                    }
-                                    await customDraggableTabBar(
-                                      tabs: [
-                                        Tab(text: context.l10n.reader),
-                                        Tab(text: context.l10n.general),
-                                        if (_ttsSupported)
-                                          Tab(text: context.l10n.tts),
-                                      ],
-                                      children: [
-                                        ReaderSettingsTab(),
-                                        GeneralSettingsTab(
-                                          autoScrollPage: _autoScrollPage,
-                                          autoScroll: _autoScroll,
-                                          readerController: _readerController,
-                                          pageOffset: _pageOffset,
-                                        ),
-                                        if (_ttsSupported)
-                                          const TtsSettingsTab(),
-                                      ],
-                                      context: context,
-                                      vsync: this,
-                                    );
-                                    if (!autoScrollAreadyFalse ||
-                                        _autoScroll.value) {
-                                      if (_autoScrollPage.value) {
-                                        _autoPagescroll();
-                                        _autoScroll.value = true;
-                                      }
-                                    }
-                                  },
-                                  icon: const Icon(Icons.settings),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
+  Widget _bottomBar(
+    BackgroundColor backgroundColor,
+    PageMode effectivePageMode,
+  ) {
+    return NovelBottomBar(
+      chapter: chapter,
+      readerController: readerController,
+      isVisible: _isView,
+      backgroundColor: _backgroundColor,
+      rebuildStream: rebuildDetail.stream,
+      readerMode: _readerMode,
+      effectivePageMode: effectivePageMode,
+      cachedPagination: () => cachedPagination,
+      currentSpreadIndex: () => currentSpreadIndex,
+      spreadController: spreadController,
+      scrollController: scrollController,
+      offset: () => offset,
+      maxOffset: () => maxOffset,
+      chapterMinutes: () => chapterMinutes,
+      ttsSupported: ttsSupported,
+      showTts: showTts,
+      onFontSizeChanged: (size) => setState(() => fontSize = size),
+      onLayoutModeCycled: (mode, pageMode) {
+        setState(() {
+          _readerMode = mode;
+          _pageMode = pageMode;
+        });
+      },
+      onToggleTts: () {
+        setState(() {
+          showTts = !showTts;
+        });
+      },
+      onOpenSettings: () async {
+        bool autoScrollAlreadyFalse = _autoScroll.value == false;
+        if (!autoScrollAlreadyFalse) {
+          _autoScroll.value = false;
+        }
+        await customDraggableTabBar(
+          tabs: [
+            Tab(text: context.l10n.reader),
+            Tab(text: context.l10n.general),
+            if (ttsSupported) Tab(text: context.l10n.tts),
+          ],
+          children: [
+            ReaderSettingsTab(
+              readerController: readerController,
+              currentReaderMode: _readerMode,
+              onReaderModeChanged: (newMode) {
+                setState(() {
+                  _readerMode = newMode;
+                });
+              },
+              currentPageMode: effectivePageMode,
+              onPageModeChanged: (newMode) {
+                setState(() {
+                  _pageMode = newMode;
+                });
+              },
+            ),
+            GeneralSettingsTab(
+              autoScrollPage: _autoScrollPage,
+              autoScroll: _autoScroll,
+              readerController: readerController,
+              pageOffset: _pageOffset,
+            ),
+            if (ttsSupported) const TtsSettingsTab(),
+          ],
+          context: context,
+          vsync: this,
+        );
+        if (!autoScrollAlreadyFalse || _autoScroll.value) {
+          if (_autoScrollPage.value && _isContinuousMode()) {
+            _autoScroll.value = true;
+          }
+        }
+      },
     );
   }
 
@@ -1364,50 +826,5 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
         SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
       }
     }
-  }
-
-  Widget? _buildCustomWidgets(dom.Element element) {
-    if (epubBook == null) return null;
-
-    if (element.localName == "img" && element.getSrc != null) {
-      final src = element.getSrc!;
-      final fileName = src.split("/").last;
-      final image = epubBook!.images
-          .firstWhereOrNull(
-            (img) =>
-                img.name.endsWith(fileName) ||
-                img.name.contains(fileName.replaceAll('%20', ' ')),
-          )
-          ?.content;
-
-      if (image != null) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: widgets.Image(
-            errorBuilder: (context, error, stackTrace) => Container(
-              padding: const EdgeInsets.all(8),
-              color: Colors.red.withValues(alpha: 0.1),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.broken_image, color: Colors.red),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      'Image not loaded: $fileName',
-                      style: const TextStyle(color: Colors.red),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            fit: BoxFit.contain,
-            image: MemoryImage(image) as ImageProvider,
-          ),
-        );
-      }
-    }
-
-    return null;
   }
 }

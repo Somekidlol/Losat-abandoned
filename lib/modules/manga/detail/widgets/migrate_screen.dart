@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shiori/shiori.dart';
+import 'package:mangayomi/modules/browse/sources/widgets/source_list_tile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
@@ -16,19 +18,16 @@ import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_pr
 import 'package:mangayomi/modules/widgets/error_state.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/services/fetch_gate.dart';
 import 'package:mangayomi/services/get_detail.dart';
 import 'package:mangayomi/services/search.dart';
-import 'package:mangayomi/utils/cached_network.dart';
+import 'package:mangayomi/services/source_code_errors.dart';
 import 'package:mangayomi/utils/date.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/headers.dart';
 import 'package:mangayomi/utils/language.dart';
-import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
+import 'package:mangayomi/modules/widgets/global_search_result_card.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:flutter/services.dart';
-import 'package:mangayomi/modules/widgets/tv_pill.dart';
 
 class MigrationScreen extends ConsumerStatefulWidget {
   final Manga manga;
@@ -46,6 +45,9 @@ class _MigrationScreenScreenState extends ConsumerState<MigrationScreen> {
       ref.read(onlyIncludePinnedSourceStateProvider)
       ? sourceRepository.getPinnedByItemType(widget.manga.itemType)
       : sourceRepository.getAddedByItemType(widget.manga.itemType);
+  // A few sources search at a time, as in the global search: searching all of
+  // them at once flooded the isolate pool and froze slower devices.
+  final _fetchGate = FetchGate(3);
   // Set once the first source row with results has taken the TV autofocus, so
   // no other row steals it afterwards.
   bool _autofocusClaimed = false;
@@ -108,16 +110,19 @@ class _MigrationScreenScreenState extends ConsumerState<MigrationScreen> {
           _query.isNotEmpty ||
               (widget.manga.name != null && widget.manga.author != null)
           ? SuperListView.builder(
-              padding: tvPageInsets,
+              padding: pageInsets(context),
               itemCount: sourceList.length,
               extentPrecalculationPolicy: SuperPrecalculationPolicy(),
               itemBuilder: (context, index) {
                 final source = sourceList[index];
                 return MigrationSourceSearchScreen(
-                  key: ValueKey(query),
+                  // Keyed per source as well as per query: siblings can't
+                  // share a key.
+                  key: ValueKey('$query#${source.id}'),
                   query: query,
                   manga: widget.manga,
                   source: source,
+                  fetchGate: _fetchGate,
                   trackSearch: widget.trackSearch,
                   isFirst: index == 0,
                   claimAutofocus: isTv ? _claimAutofocus : null,
@@ -141,6 +146,7 @@ class MigrationSourceSearchScreen extends ConsumerStatefulWidget {
   final TrackSearch? trackSearch;
 
   final Source source;
+  final FetchGate fetchGate;
   // Whether this is the first source row (gets first shot at claiming the TV
   // autofocus so the highlight lands at the top when it has results).
   final bool isFirst;
@@ -153,6 +159,7 @@ class MigrationSourceSearchScreen extends ConsumerStatefulWidget {
     required this.query,
     required this.manga,
     required this.source,
+    required this.fetchGate,
     this.trackSearch,
     this.isFirst = false,
     this.claimAutofocus,
@@ -164,7 +171,13 @@ class MigrationSourceSearchScreen extends ConsumerStatefulWidget {
 }
 
 class _MigrationSourceSearchScreenState
-    extends ConsumerState<MigrationSourceSearchScreen> {
+    extends ConsumerState<MigrationSourceSearchScreen>
+    with AutomaticKeepAliveClientMixin<MigrationSourceSearchScreen> {
+  // Kept when scrolled away: the list disposed the row, and scrolling back
+  // searched the source again, failing sources included.
+  @override
+  bool get wantKeepAlive => true;
+
   @override
   void initState() {
     super.initState();
@@ -176,6 +189,13 @@ class _MigrationSourceSearchScreenState
   bool _autofocusFirst = false;
   MPages? pages;
   Future<void> _init() async {
+    await widget.fetchGate.acquire();
+    // A new query replaces every row, and the ones still queued for the old
+    // one have nothing left to show.
+    if (!mounted) {
+      widget.fetchGate.release();
+      return;
+    }
     try {
       _errorMessage = "";
       pages = await ref.read(
@@ -211,11 +231,14 @@ class _MigrationSourceSearchScreenState
           _isLoading = false;
         });
       }
+    } finally {
+      widget.fetchGate.release();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final l10n = l10nLocalizations(context)!;
 
     // IntrinsicHeight instead of a fixed pixel height: sizes to the actual
@@ -226,16 +249,17 @@ class _MigrationSourceSearchScreenState
         children: [
           ListTile(
             dense: true,
+            leading: SourceIcon(iconUrl: widget.source.iconUrl),
             title: Text(widget.source.name!),
             subtitle: Text(
-              completeLanguageName(widget.source.lang!),
-              style: const TextStyle(fontSize: 10),
+              languageName(context, widget.source.lang!),
+              style: context.shiori.caption,
             ),
           ),
           _isLoading
               ? const SizedBox(
                   height: 60,
-                  child: Center(child: CircularProgressIndicator()),
+                  child: Center(child: ShioriLoading.inline()),
                 )
               : Builder(
                   builder: (context) {
@@ -275,7 +299,11 @@ class _MigrationSourceSearchScreenState
                     }
                     return SizedBox(
                       height: 60,
-                      child: Center(child: Text(l10n.no_result)),
+                      child: ShioriEmptyState(
+                        icon: Symbols.search_off_rounded,
+                        title: l10n.no_result,
+                        compact: true,
+                      ),
                     );
                   },
                 ),
@@ -307,275 +335,127 @@ class MigrationMangaGlobalImageCard extends ConsumerStatefulWidget {
 }
 
 class _MigrationMangaGlobalImageCardState
-    extends ConsumerState<MigrationMangaGlobalImageCard>
-    with AutomaticKeepAliveClientMixin<MigrationMangaGlobalImageCard> {
-  bool _focused = false;
-
+    extends ConsumerState<MigrationMangaGlobalImageCard> {
   @override
   Widget build(BuildContext context) {
-    super.build(context);
     final l10n = l10nLocalizations(context)!;
-    final getMangaDetail = widget.manga;
-    // A bare GestureDetector never takes focus, so on a remote these covers were
-    // unreachable. Match the global-search / library covers: focusable, accent
-    // ring plus a lift, opens on OK.
-    return Focus(
+    return GlobalSearchResultCard(
+      manga: widget.manga,
+      source: widget.source,
       autofocus: widget.autofocus,
-      onFocusChange: (f) {
-        setState(() => _focused = f);
-        if (f && context.mounted && Scrollable.maybeOf(context) != null) {
-          Scrollable.ensureVisible(
-            context,
-            alignment: 0.5,
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOut,
-          );
-        }
-      },
-      onKeyEvent: (node, event) {
-        if (event is KeyDownEvent && tvIsSelectKey(event.logicalKey)) {
-          _showMigrateDialog(context, l10n);
-          return KeyEventResult.handled;
-        }
-        return KeyEventResult.ignored;
-      },
       // Padding outside the scale so the focused cover grows into it.
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 130),
-          curve: Curves.easeOut,
-          transform: Matrix4.identity()
-            ..scaleByDouble(
-              _focused ? 1.06 : 1.0,
-              _focused ? 1.06 : 1.0,
-              _focused ? 1.06 : 1.0,
-              1,
-            ),
-          transformAlignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: _focused ? context.primaryColor : Colors.transparent,
-              width: 2,
-            ),
-          ),
-          child: GestureDetector(
-            onTap: () => _showMigrateDialog(context, l10n),
-            child: StreamBuilder(
-              stream: mangaRepository.watchByLangNameSource(
-                widget.source.lang,
-                getMangaDetail.name,
-                widget.source.name,
+      padding: const EdgeInsets.symmetric(
+        horizontal: ShioriSpace.s8,
+        vertical: ShioriSpace.s8,
+      ),
+      onActivate: () => _showMigrateDialog(context, l10n),
+    );
+  }
+
+  /// Opens at once and loads the title's chapters inside.
+  ///
+  /// It used to wait for them before opening, so a slow source looked like a
+  /// tap that did nothing, and a failing one never opened it at all.
+  void _showMigrateDialog(BuildContext context, dynamic l10n) {
+    final detail = getDetailProvider(
+      url: widget.manga.link!,
+      source: widget.source,
+    );
+    showDialog(
+      context: context,
+      builder: (ctx) => Consumer(
+        builder: (context, ref, child) {
+          final preview = ref.watch(detail);
+          ref.listen(detail, (_, next) {
+            if (next case AsyncError(:final error, :final stackTrace)) {
+              SourceCodeErrors.report(
+                widget.source,
+                'Detail',
+                error,
+                stackTrace,
+              );
+            }
+          });
+          return ShioriDialog(
+            title: widget.trackSearch == null
+                ? l10n.migrate_confirm
+                : l10n.track_library_add_confirm,
+            content: switch (preview) {
+              AsyncData(value: final preview) => _chapterList(ctx, preview),
+              AsyncError(:final error) => ErrorState(
+                compact: true,
+                detail: error.toString(),
+                onRetry: () => ref.invalidate(detail),
               ),
-              builder: (context, snapshot) {
-                final hasData = snapshot.hasData && snapshot.data!.isNotEmpty;
-                return Stack(
-                  children: [
-                    SizedBox(
-                      width: 110,
-                      child: Column(
-                        children: [
-                          Builder(
-                            builder: (context) {
-                              if (hasData &&
-                                  snapshot.data!.first.customCoverImage !=
-                                      null) {
-                                return Image.memory(
-                                  snapshot.data!.first.customCoverImage
-                                      as Uint8List,
-                                );
-                              }
-                              return ClipRRect(
-                                borderRadius: BorderRadius.circular(5),
-                                child: cachedNetworkImage(
-                                  headers: ref.watch(
-                                    headersProvider(
-                                      source: widget.source.name!,
-                                      lang: widget.source.lang!,
-                                      sourceId: widget.source.id,
-                                    ),
-                                  ),
-                                  imageUrl: toImgUrl(
-                                    hasData
-                                        ? snapshot
-                                                  .data!
-                                                  .first
-                                                  .customCoverFromTracker ??
-                                              snapshot.data!.first.imageUrl ??
-                                              ""
-                                        : getMangaDetail.imageUrl ?? "",
-                                  ),
-                                  width: 110,
-                                  height: 150,
-                                  fit: BoxFit.cover,
-                                ),
-                              );
-                            },
-                          ),
-                          BottomTextWidget(
-                            fontSize: 12.0,
-                            text: widget.manga.name!,
-                            isLoading: true,
-                            textColor: Theme.of(context)
-                                .textTheme
-                                .bodyLarge!
-                                .color,
-                            isComfortableGrid: true,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: 110,
-                      height: 150,
-                      color: hasData && snapshot.data!.first.favorite!
-                          ? Colors.black.withValues(alpha: 0.7)
-                          : null,
-                    ),
-                    if (hasData && snapshot.data!.first.favorite!)
-                      Positioned(
-                        top: 0,
-                        left: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Icon(
-                            Icons.collections_bookmark,
-                            color: context.primaryColor,
-                          ),
-                        ),
-                      ),
-                  ],
-                );
-              },
-            ),
-          ),
-        ),
+              _ => const SizedBox(
+                height: 120,
+                child: Center(child: ShioriLoading.inline()),
+              ),
+            },
+            actions: [
+              ShioriButton.quiet(
+                label: l10n.cancel,
+                onPressed: () => Navigator.pop(ctx),
+              ),
+              ShioriButton(
+                label: widget.trackSearch == null ? l10n.migrate : l10n.add,
+                onPressed: switch (preview) {
+                  AsyncData(value: final preview) => () async {
+                    if (widget.trackSearch == null) {
+                      await _migrateManga(preview);
+                      if (ctx.mounted) {
+                        Navigator.pop(ctx);
+                        Navigator.pop(ctx);
+                      }
+                    } else {
+                      await _addTrackManga(context);
+                    }
+                  },
+                  _ => null,
+                },
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 
-  @override
-  bool get wantKeepAlive => true;
-
-  void _showMigrateDialog(BuildContext context, dynamic l10n) {
-    ref
-        .watch(
-          getDetailProvider(
-            url: widget.manga.link!,
-            source: widget.source,
-          ).future,
-        )
-        .then((preview) {
-          if (context.mounted) {
-            showDialog(
-              context: context,
-              builder: (ctx) {
-                return AlertDialog(
-                  title: Text(
-                    widget.trackSearch == null
-                        ? l10n.migrate_confirm
-                        : l10n.track_library_add_confirm,
-                  ),
-                  content: preview.chapters != null
-                      ? SizedBox(
-                          height: ctx.height(0.5),
-                          width: ctx.width(1),
-                          child: CustomScrollView(
-                            slivers: [
-                              SliverPadding(
-                                padding: const EdgeInsets.all(0),
-                                sliver: SuperSliverList.builder(
-                                  itemCount: preview.chapters!.length,
-                                  itemBuilder: (context, index) {
-                                    final chapter = preview.chapters![index];
-                                    return ListTile(
-                                      title: Row(
-                                        children: [
-                                          Flexible(
-                                            child: Text(
-                                              preview.chapters![index].name!,
-                                              style: const TextStyle(
-                                                fontSize: 13,
-                                              ),
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      subtitle: Row(
-                                        children: [
-                                          Text(
-                                            chapter.dateUpload == null ||
-                                                    chapter.dateUpload!.isEmpty
-                                                ? ""
-                                                : dateFormat(
-                                                    chapter.dateUpload!,
-                                                    ref: ref,
-                                                    context: context,
-                                                  ),
-                                            style: const TextStyle(
-                                              fontSize: 11,
-                                            ),
-                                          ),
-                                          if (chapter.scanlator?.isNotEmpty ??
-                                              false)
-                                            Row(
-                                              children: [
-                                                const Text(' • '),
-                                                Text(
-                                                  chapter.scanlator!,
-                                                  style: TextStyle(
-                                                    fontSize: 11,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      : Text(l10n.n_chapters(0)),
-                  actions: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        TextButton(
-                          onPressed: () {
-                            Navigator.pop(ctx);
-                          },
-                          child: Text(l10n.cancel),
-                        ),
-                        const SizedBox(width: 15),
-                        Consumer(
-                          builder: (context, ref, child) => TextButton(
-                            onPressed: () async {
-                              if (widget.trackSearch == null) {
-                                await _migrateManga(preview);
-                                if (ctx.mounted) {
-                                  Navigator.pop(ctx);
-                                  Navigator.pop(ctx);
-                                }
-                              } else {
-                                await _addTrackManga(context);
-                              }
-                            },
-                            child: Text(l10n.ok),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+  Widget _chapterList(BuildContext ctx, MManga preview) {
+    final l10n = l10nLocalizations(ctx)!;
+    if (preview.chapters == null) return Text(l10n.n_chapters(0));
+    return SizedBox(
+      height: ctx.height(0.5),
+      width: ctx.width(1),
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.all(0),
+            sliver: SuperSliverList.builder(
+              itemCount: preview.chapters!.length,
+              itemBuilder: (context, index) {
+                final chapter = preview.chapters![index];
+                final date = chapter.dateUpload?.isNotEmpty ?? false
+                    ? dateFormat(
+                        chapter.dateUpload!,
+                        ref: ref,
+                        context: context,
+                      )
+                    : '';
+                return ShioriListRow(
+                  title: chapter.name!,
+                  subtitle: [
+                    if (date.isNotEmpty) date,
+                    if (chapter.scanlator?.isNotEmpty ?? false)
+                      chapter.scanlator!,
+                  ].join(' · '),
                 );
               },
-            );
-          }
-        });
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _addTrackManga(BuildContext context) async {
@@ -586,8 +466,8 @@ class _MigrationMangaGlobalImageCardState
         return StatefulBuilder(
           builder: (context, setState) {
             final l10n = l10nLocalizations(context)!;
-            return AlertDialog(
-              title: Text(l10n.set_categories),
+            return ShioriDialog(
+              title: l10n.set_categories,
               content: SizedBox(
                 width: context.width(0.8),
                 child: StreamBuilder(
@@ -624,82 +504,70 @@ class _MigrationMangaGlobalImageCardState
                 ),
               ),
               actions: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    TextButton(
-                      onPressed: () {
-                        context.push(
-                          "/categories",
-                          extra: (
-                            true,
-                            widget.oldManga.itemType == ItemType.manga
-                                ? 0
-                                : widget.oldManga.itemType == ItemType.anime
-                                ? 1
-                                : 2,
-                          ),
-                        );
-                        Navigator.pop(context);
-                      },
-                      child: Text(l10n.edit),
-                    ),
-                    Row(
-                      children: [
-                        TextButton(
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                          child: Text(l10n.cancel),
-                        ),
-                        const SizedBox(width: 15),
-                        TextButton(
-                          onPressed: () async {
-                            final model = widget.manga;
-                            final manga = Manga(
-                              name: model.name,
-                              artist: model.artist,
-                              author: model.author,
-                              description: model.description,
-                              imageUrl: model.imageUrl,
-                              link: model.link,
-                              genre: model.genre,
-                              status: model.status ?? Status.unknown,
-                              source: widget.source.name,
-                              lang: widget.source.lang,
+                ShioriButton.quiet(
+                  label: l10n.edit,
+                  onPressed: () {
+                    context.push(
+                      "/categories",
+                      extra: (
+                        true,
+                        widget.oldManga.itemType == ItemType.manga
+                            ? 0
+                            : widget.oldManga.itemType == ItemType.anime
+                            ? 1
+                            : 2,
+                      ),
+                    );
+                    Navigator.pop(context);
+                  },
+                ),
+                ShioriButton.quiet(
+                  label: l10n.cancel,
+                  onPressed: () => Navigator.pop(context),
+                ),
+                ShioriButton(
+                  label: l10n.ok,
+                  onPressed: () async {
+                    final model = widget.manga;
+                    final manga = Manga(
+                      name: model.name,
+                      artist: model.artist,
+                      author: model.author,
+                      description: model.description,
+                      imageUrl: model.imageUrl,
+                      link: model.link,
+                      genre: model.genre,
+                      status: model.status ?? Status.unknown,
+                      source: widget.source.name,
+                      lang: widget.source.lang,
+                      itemType: widget.oldManga.itemType,
+                      favorite: true,
+                      categories: categoryIds,
+                      dateAdded: DateTime.now().millisecondsSinceEpoch,
+                      updatedAt: DateTime.now().millisecondsSinceEpoch,
+                      sourceId: widget.source.id,
+                    );
+                    final mangaId = await mangaRepository.put(manga);
+                    if (mangaId != -1) {
+                      await ref
+                          .read(
+                            trackStateProvider(
+                              track: null,
                               itemType: widget.oldManga.itemType,
-                              favorite: true,
-                              categories: categoryIds,
-                              dateAdded: DateTime.now().millisecondsSinceEpoch,
-                              updatedAt: DateTime.now().millisecondsSinceEpoch,
-                              sourceId: widget.source.id,
-                            );
-                            final mangaId = await mangaRepository.put(manga);
-                            if (mangaId != -1) {
-                              await ref
-                                  .read(
-                                    trackStateProvider(
-                                      track: null,
-                                      itemType: widget.oldManga.itemType,
-                                      widgetRef: ref,
-                                    ).notifier,
-                                  )
-                                  .setTrackSearch(
-                                    widget.trackSearch!,
-                                    mangaId,
-                                    widget.trackSearch!.syncId!,
-                                  );
-                            }
-                            if (context.mounted) {
-                              Navigator.pop(context);
-                              Navigator.pop(context);
-                            }
-                          },
-                          child: Text(l10n.ok),
-                        ),
-                      ],
-                    ),
-                  ],
+                              widgetRef: ref,
+                            ).notifier,
+                          )
+                          .setTrackSearch(
+                            widget.trackSearch!,
+                            mangaId,
+                            widget.trackSearch!.syncId!,
+                          );
+                    }
+                    if (context.mounted) {
+                      Navigator.pop(context);
+                      Navigator.pop(context);
+                    }
+                  },
                 ),
               ],
             );

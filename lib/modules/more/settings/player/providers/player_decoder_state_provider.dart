@@ -11,8 +11,12 @@ final hwdecs = {
   "auto": ["all"],
   "d3d11va": ["windows"],
   "d3d11va-copy": ["windows"],
-  "videotoolbox": ["ios"],
-  "videotoolbox-copy": ["ios"],
+  "videotoolbox": ["ios", "macos"],
+  "videotoolbox-copy": ["ios", "macos"],
+  "vaapi": ["linux"],
+  "vaapi-copy": ["linux"],
+  "vdpau": ["linux"],
+  "vdpau-copy": ["linux"],
   "nvdec": ["all"],
   "nvdec-copy": ["all"],
   "mediacodec": ["android"],
@@ -46,10 +50,11 @@ class HwdecModeState extends _$HwdecModeState {
 class EnableHardwareAccelState extends _$EnableHardwareAccelState {
   @override
   bool build() {
-    return settingsRepository.current.enableHardwareAcceleration ??
-            Platform.isMacOS
-        ? false
-        : true;
+    final userSetting = settingsRepository.current.enableHardwareAcceleration;
+    if (userSetting != null) {
+      return userSetting;
+    }
+    return !(Platform.isMacOS || Platform.isWindows);
   }
 
   void set(bool value) {

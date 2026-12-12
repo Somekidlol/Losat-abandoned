@@ -3,13 +3,12 @@ import 'dart:ffi';
 import 'dart:ui' as ui;
 
 import 'package:ffi/ffi.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
-import 'package:mangayomi/modules/manga/reader/widgets/circular_progress_indicator_animate_rotate.dart';
-import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_provider.dart';
+import 'package:mangayomi/modules/manga/reader/widgets/reader_page_states.dart';
+import 'package:mangayomi/providers/reader_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/reader/reader_screen.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/extensions/others.dart';
 import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart';
@@ -57,21 +56,45 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
   @override
   void initState() {
     super.initState();
-    _loadImage();
+    if (widget.data.decodedImage != null) {
+      _uiImage = widget.data.decodedImage!.clone();
+      _isLoading = false;
+      _hasError = false;
+    } else {
+      _loadImage();
+    }
   }
 
   @override
   void didUpdateWidget(MinSubsamplingImage oldWidget) {
     super.didUpdateWidget(oldWidget);
     final bool dataChanged = widget.data != oldWidget.data;
+    if (dataChanged) {
+      _cleanStream();
+      ffiImageDecoder.cancel(this);
+      _uiImage?.dispose();
+      _uiImage = null;
+      if (widget.data.decodedImage != null) {
+        _uiImage = widget.data.decodedImage!.clone();
+        _isLoading = false;
+        _hasError = false;
+        return;
+      }
+      _loadImage(refresh: false);
+      return;
+    }
+    if (widget.cropBorders != oldWidget.cropBorders) {
+      _loadImage(refresh: true, evictCache: false);
+      return;
+    }
     final bool imageLoaded =
         _uiImage == null && widget.data.decodedImage != null;
-    if (dataChanged ||
-        imageLoaded ||
-        widget.cropBorders != oldWidget.cropBorders) {
-      _loadImage(
-        refresh: dataChanged || widget.cropBorders != oldWidget.cropBorders,
-      );
+    if (imageLoaded) {
+      _uiImage?.dispose();
+      _uiImage = widget.data.decodedImage!.clone();
+      _isLoading = false;
+      _hasError = false;
+      return;
     }
   }
 
@@ -91,12 +114,30 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
     _imageStream = null;
   }
 
-  Future<void> _loadImage({bool refresh = false}) async {
+  Future<void> _loadImage({
+    bool refresh = false,
+    bool evictCache = false,
+  }) async {
     _cleanStream();
     ffiImageDecoder.cancel(this);
 
-    if (widget.data.decodedImage != null && !refresh) {
-      _uiImage = widget.data.decodedImage!.clone();
+    if (evictCache) {
+      widget.data.decodedImage?.dispose();
+      widget.data.decodedImage = null;
+      widget.data.resolvedFilePath = null;
+      _uiImage?.dispose();
+      _uiImage = null;
+      try {
+        final provider = widget.data.getImageProvider(ref, true);
+        await provider.evict();
+      } catch (_) {}
+    } else if (refresh) {
+      widget.data.decodedImage?.dispose();
+      widget.data.decodedImage = null;
+    }
+
+    if (widget.data.decodedImage != null && !refresh && !evictCache) {
+      _uiImage ??= widget.data.decodedImage!.clone();
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -115,8 +156,13 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
       });
     }
 
-    final String? path = await widget.data.getLocalFilePath;
-    if (path != null && widget.cropBorders) {
+    final String? path =
+        widget.data.resolvedFilePath ?? await widget.data.getLocalFilePath;
+    if (path != null) {
+      widget.data.resolvedFilePath = path;
+    }
+    // A slice of a page is decoded on its own, from the file.
+    if (path != null && (widget.cropBorders || widget.data.srcRect != null)) {
       await _loadFromPath(path);
     } else {
       final provider = widget.data.getImageProvider(ref, true);
@@ -124,19 +170,35 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
       _streamListener = ImageStreamListener(
         (info, syncCall) async {
           _cleanStream();
-          final cachedPath = await widget.data.getLocalFilePath;
-          if (cachedPath != null && widget.cropBorders) {
-            await _loadFromPath(cachedPath);
-          } else {
-            if (mounted) {
-              widget.data.decodedImage = info.image.clone();
-              setState(() {
-                _uiImage = info.image.clone();
-                _isLoading = false;
-                _loadingProgress = null;
-              });
-              widget.failedToLoadImage(false);
+          final cachedPath =
+              widget.data.resolvedFilePath ??
+              await widget.data.getLocalFilePath;
+          if (cachedPath != null) {
+            widget.data.resolvedFilePath = cachedPath;
+          }
+          if (widget.cropBorders || widget.data.srcRect != null) {
+            if (cachedPath != null) {
+              await _loadFromPath(cachedPath);
+              return;
             }
+          }
+          if (mounted) {
+            widget.data.loadedWidth = info.image.width.toDouble();
+            widget.data.loadedHeight = info.image.height.toDouble();
+            widget.data.decodedImage?.dispose();
+            widget.data.decodedImage = info.image.clone();
+            final old = _uiImage;
+            setState(() {
+              _uiImage = info.image.clone();
+              _isLoading = false;
+              _loadingProgress = null;
+            });
+            old?.dispose();
+            widget.failedToLoadImage(false);
+            widget.onImageLoaded?.call(
+              info.image.width.toDouble(),
+              info.image.height.toDouble(),
+            );
           }
         },
         onChunk: (ImageChunkEvent event) {
@@ -166,11 +228,17 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
     if (!mounted) return;
 
     try {
-      final dims = await ffiImageDecoder.getImageDimensionsAsync(
-        path,
-        cropBorders: widget.cropBorders,
-        cancelToken: this,
-      );
+      // A slice is a region of the whole image, so its borders are not
+      // cropped: cropping needs the whole image to find them.
+      final region = widget.data.srcRect;
+      final cropBorders = widget.cropBorders && region == null;
+      final dims = region != null
+          ? [region.width.round(), region.height.round()]
+          : await ffiImageDecoder.getImageDimensionsAsync(
+              path,
+              cropBorders: cropBorders,
+              cancelToken: this,
+            );
 
       if (dims == null || dims.length < 2) {
         // If operation was cancelled by a quick toggle, return quietly without error
@@ -179,6 +247,8 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
 
       final int croppedWidth = dims[0];
       final int croppedHeight = dims[1];
+      final int left = region?.left.round() ?? 0;
+      final int top = region?.top.round() ?? 0;
 
       if (!mounted) return;
 
@@ -210,12 +280,12 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
       final result = await ffiImageDecoder.decodeRegionAsync(
         DecodeParams(
           filePath: path,
-          left: 0,
-          top: 0,
-          right: croppedWidth,
-          bottom: croppedHeight,
+          left: left,
+          top: top,
+          right: left + croppedWidth,
+          bottom: top + croppedHeight,
           sampleSize: sampleSize,
-          cropBorders: widget.cropBorders,
+          cropBorders: cropBorders,
         ),
         cancelToken: this,
       );
@@ -254,12 +324,16 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
       final ui.Image img = await completer.future;
 
       if (mounted) {
+        widget.data.resolvedFilePath = path;
+        widget.data.decodedImage?.dispose();
         widget.data.decodedImage = img.clone();
+        final old = _uiImage;
         setState(() {
           _uiImage = img;
           _isLoading = false;
           _hasError = false;
         });
+        old?.dispose();
         widget.failedToLoadImage(false);
         widget.onImageLoaded?.call(
           croppedWidth.toDouble(),
@@ -298,7 +372,10 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
           ? LoadState.failed
           : LoadState.completed,
       loadingProgress: _loadingProgress,
-      reLoadCallback: _loadImage,
+      reLoadCallback: () {
+        widget.failedToLoadImage(false);
+        _loadImage(refresh: true, evictCache: true);
+      },
     );
 
     if (widget.loadStateChanged != null) {
@@ -306,9 +383,23 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
       if (customWidget != null) return customWidget;
     }
 
-    final placeholderHeight = widget.data.loadedHeight ?? context.height(0.8);
+    final hasDimensions =
+        widget.data.loadedHeight != null &&
+        widget.data.loadedWidth != null &&
+        widget.data.loadedWidth! > 0 &&
+        widget.data.loadedHeight! > 0;
+
+    final placeholderHeight = hasDimensions
+        ? (widget.isHorizontal
+              ? context.height(0.8)
+              : MediaQuery.of(context).size.width *
+                    (widget.data.loadedHeight! / widget.data.loadedWidth!))
+        : context.height(0.8);
     final placeholderWidth = widget.isHorizontal
-        ? (widget.data.loadedWidth ?? context.width(0.8))
+        ? (hasDimensions
+              ? context.height(0.8) *
+                    (widget.data.loadedWidth! / widget.data.loadedHeight!)
+              : (widget.data.loadedWidth ?? context.width(0.8)))
         : double.infinity;
 
     if (_isLoading && _uiImage == null) {
@@ -320,44 +411,20 @@ class _MinSubsamplingImageState extends ConsumerState<MinSubsamplingImage> {
         color: getBackgroundColor(backgroundColor),
         height: placeholderHeight,
         width: placeholderWidth,
-        child: CircularProgressIndicatorAnimateRotate(progress: progress),
+        child: ReaderPageLoading(progress: progress),
       );
     }
 
     if (_hasError || _uiImage == null) {
-      final l10n = l10nLocalizations(context)!;
       return Container(
         color: getBackgroundColor(backgroundColor),
         height: placeholderHeight,
         width: placeholderWidth,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              l10n.image_loading_error,
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: GestureDetector(
-                onTap: _loadImage,
-                onLongPress: _loadImage,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: context.primaryColor,
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 8,
-                      horizontal: 16,
-                    ),
-                    child: Text(l10n.retry),
-                  ),
-                ),
-              ),
-            ),
-          ],
+        child: ReaderPageError(
+          onRetry: () {
+            widget.failedToLoadImage(false);
+            _loadImage(refresh: true, evictCache: true);
+          },
         ),
       );
     }

@@ -8,13 +8,29 @@ part of 'restore.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Restores the backup at [path], replacing or merging into the library.
+///
+/// Throws when the restore fails, and leaves reporting it to the caller: the
+/// restore flows announce the outcome themselves, so an error swallowed here
+/// used to be followed by their success message.
 
 @ProviderFor(doRestore)
 final doRestoreProvider = DoRestoreFamily._();
 
+/// Restores the backup at [path], replacing or merging into the library.
+///
+/// Throws when the restore fails, and leaves reporting it to the caller: the
+/// restore flows announce the outcome themselves, so an error swallowed here
+/// used to be followed by their success message.
+
 final class DoRestoreProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
+  /// Restores the backup at [path], replacing or merging into the library.
+  ///
+  /// Throws when the restore fails, and leaves reporting it to the caller: the
+  /// restore flows announce the outcome themselves, so an error swallowed here
+  /// used to be followed by their success message.
   DoRestoreProvider._({
     required DoRestoreFamily super.from,
     required ({
@@ -86,7 +102,13 @@ final class DoRestoreProvider
   }
 }
 
-String _$doRestoreHash() => r'b76dac06392c5e643eb854e52a2ae0bf2c2f9c90';
+String _$doRestoreHash() => r'61c70ed6cd5fdd3f046332e66278bbdbd6de72ba';
+
+/// Restores the backup at [path], replacing or merging into the library.
+///
+/// Throws when the restore fails, and leaves reporting it to the caller: the
+/// restore flows announce the outcome themselves, so an error swallowed here
+/// used to be followed by their success message.
 
 final class DoRestoreFamily extends $Family
     with
@@ -110,6 +132,12 @@ final class DoRestoreFamily extends $Family
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
+
+  /// Restores the backup at [path], replacing or merging into the library.
+  ///
+  /// Throws when the restore fails, and leaves reporting it to the caller: the
+  /// restore flows announce the outcome themselves, so an error swallowed here
+  /// used to be followed by their success message.
 
   DoRestoreProvider call({
     required String path,
@@ -207,7 +235,7 @@ final class RestoreBackupProvider
   }
 }
 
-String _$restoreBackupHash() => r'a1e925b00df0d03bbf22179c7d94442c04763a61';
+String _$restoreBackupHash() => r'565b754bb5c6e56283aff9c3db768b56becab631';
 
 final class RestoreBackupFamily extends $Family
     with
@@ -301,7 +329,7 @@ final class RestoreKotatsuBackupProvider
 }
 
 String _$restoreKotatsuBackupHash() =>
-    r'af549de4f7c1f73f49deafd3e9740fe4479bd63b';
+    r'39c3d5bba8974765f3ecf602cc949fb31c4078cb';
 
 final class RestoreKotatsuBackupFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<void>, Archive> {
@@ -393,7 +421,7 @@ final class RestoreTachiBkBackupProvider
 }
 
 String _$restoreTachiBkBackupHash() =>
-    r'305edb898a69b2b7e1b26dd2057cbb2a16bdc9dd';
+    r'4b73efbb7a59becf695cfef1c840f932bdd8aa64';
 
 final class RestoreTachiBkBackupFamily extends $Family
     with

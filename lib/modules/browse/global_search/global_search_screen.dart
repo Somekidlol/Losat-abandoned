@@ -1,4 +1,9 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:mangayomi/modules/widgets/in_library_badge.dart';
+import 'package:shiori/shiori.dart';
+import 'package:mangayomi/modules/browse/sources/widgets/source_list_tile.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
@@ -11,9 +16,10 @@ import 'package:mangayomi/modules/manga/home/manga_home_screen.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/router/router.dart';
 import 'package:mangayomi/models/source.dart';
+import 'package:mangayomi/services/fetch_gate.dart';
+import 'package:mangayomi/services/get_popular.dart';
 import 'package:mangayomi/services/search.dart';
 import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/utils/item_type_localization.dart';
 import 'package:mangayomi/utils/constant.dart';
 import 'package:mangayomi/utils/headers.dart';
@@ -21,7 +27,7 @@ import 'package:mangayomi/utils/language.dart';
 import 'package:mangayomi/modules/library/widgets/search_text_form_field.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
-import 'package:mangayomi/modules/widgets/manga_image_card_widget.dart';
+import 'package:mangayomi/modules/manga/widgets/manga_image_card_widget.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 import 'package:mangayomi/modules/widgets/tv_pill.dart';
 import 'package:mangayomi/utils/platform_utils.dart';
@@ -39,6 +45,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
   String _query = "";
   final _textEditingController = TextEditingController();
   late final bool _showNSFW = ref.read(showNSFWStateProvider);
+  final _fetchGate = FetchGate(3);
 
   /// Every installed source for this item type, before the pinned-only and
   /// NSFW settings are applied.
@@ -118,7 +125,6 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
           // reads as "nothing matched" when the truth is that nothing was
           // searched.
           ? _noSources(context)
-          : _query.isNotEmpty || widget.search != null
           // Every row is built rather than lazily. A source that fails or finds
           // nothing collapses to zero height, and a lazy list that estimates
           // extents cannot cope with that: scrolling up builds more rows, they
@@ -126,7 +132,14 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
           // position, so the view fights the finger and never reaches the top.
           // Building all of them keeps the extent stable. There is one row per
           // installed source, and a global search queries all of them anyway.
-          ? SingleChildScrollView(
+          //
+          // No query yet (fresh open, or cleared) shows each source's normal
+          // Popular page instead of nothing — SourceSearchScreen picks
+          // getPopular vs search based on whether query is empty, so this is
+          // the same per-source request every source's own Popular tab makes,
+          // not extra work invented just for this screen.
+          : SingleChildScrollView(
+              padding: pageBottomInsets(context),
               child: Column(
                 children: [
                   for (final source in sourceList)
@@ -136,14 +149,14 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
                       key: ValueKey('$query#${source.id}'),
                       query: query,
                       source: source,
+                      fetchGate: _fetchGate,
                       onNothingToShow: (reason) =>
                           _reportNothingToShow(source, reason),
                     ),
                   _nothingToShowGroup(context),
                 ],
               ),
-            )
-          : Container(),
+            ),
     );
   }
 
@@ -175,35 +188,10 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
       ),
     };
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.extension_off_outlined,
-              size: 44,
-              color: context.textColor.withValues(alpha: 0.4),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              hint,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                color: context.textColor.withValues(alpha: 0.7),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return ShioriEmptyState(
+      icon: Symbols.extension_off_rounded,
+      title: message,
+      message: hint,
     );
   }
 
@@ -224,47 +212,40 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
         shape: const Border(),
         collapsedShape: const Border(),
         leading: Icon(
-          Icons.error_outline,
+          Symbols.error_rounded,
           size: 18,
-          color: context.textColor.withValues(alpha: 0.7),
+          color: context.shiori.color.fgMuted,
         ),
         title: Text(
           l10nLocalizations(context)!
               .sources_with_no_results(_nothingToShow.length),
-          style: TextStyle(
-            fontSize: 13,
-            color: context.textColor.withValues(alpha: 0.7),
-          ),
+          style: context.shiori.caption,
         ),
         children: [
           for (final entry in _nothingToShow.entries)
             if (byId[entry.key] != null)
               ListTile(
                 dense: true,
-                onTap: () => Navigator.push(
-                  context,
-                  createRoute(
-                    page: MangaHomeScreen(
-                      query: _query.isNotEmpty ? _query : widget.search ?? "",
-                      source: byId[entry.key]!,
-                      isSearch: true,
+                onTap: () {
+                  final q = _query.isNotEmpty ? _query : widget.search ?? "";
+                  Navigator.push(
+                    context,
+                    createRoute(
+                      page: MangaHomeScreen(
+                        query: q,
+                        source: byId[entry.key]!,
+                        isSearch: q.trim().isNotEmpty,
+                      ),
                     ),
-                  ),
-                ),
-                title: Text(
-                  byId[entry.key]!.name!,
-                  style: const TextStyle(fontSize: 13),
-                ),
+                  );
+                },
+                title: Text(byId[entry.key]!.name!),
                 subtitle: Text(
                   entry.value,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: context.textColor.withValues(alpha: 0.7),
-                  ),
                 ),
-                trailing: const Icon(Icons.arrow_forward_sharp, size: 18),
+                trailing: const Icon(Symbols.chevron_forward_rounded, size: 18),
               ),
         ],
       ),
@@ -283,6 +264,8 @@ class SourceSearchScreen extends ConsumerStatefulWidget {
 
   final Source source;
 
+  final FetchGate fetchGate;
+
   /// Called when this source finishes with nothing to show, with the reason.
   /// The parent gathers these into one collapsed group at the bottom.
   final void Function(String reason)? onNothingToShow;
@@ -291,6 +274,7 @@ class SourceSearchScreen extends ConsumerStatefulWidget {
     super.key,
     required this.query,
     required this.source,
+    required this.fetchGate,
     this.onNothingToShow,
   });
 
@@ -309,16 +293,32 @@ class _SourceSearchScreenState extends ConsumerState<SourceSearchScreen> {
   bool _isLoading = true;
   MPages? pages;
   Future<void> _init() async {
+    // Throttled: with many sources installed, letting every row fire its
+    // isolate call the moment it's built is what made this screen laggy.
+    await widget.fetchGate.acquire();
+    // A new query replaces every row, and the ones still queued for the old
+    // one have nothing left to show.
+    if (!mounted) {
+      widget.fetchGate.release();
+      return;
+    }
     try {
       _errorMessage = "";
-      pages = await ref.read(
-        searchProvider(
-          source: widget.source,
-          page: 1,
-          query: widget.query,
-          filterList: const [],
-        ).future,
-      );
+      // No query: same "Popular" request the source's own tab makes, so an
+      // empty global search reads as a discovery feed rather than a blank
+      // page, without inventing a heavier request just for this screen.
+      pages = widget.query.trim().isEmpty
+          ? await ref.read(
+              getPopularProvider(source: widget.source, page: 1).future,
+            )
+          : await ref.read(
+              searchProvider(
+                source: widget.source,
+                page: 1,
+                query: widget.query,
+                filterList: const [],
+              ).future,
+            );
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -331,6 +331,8 @@ class _SourceSearchScreenState extends ConsumerState<SourceSearchScreen> {
           _isLoading = false;
         });
       }
+    } finally {
+      widget.fetchGate.release();
     }
   }
 
@@ -367,23 +369,27 @@ class _SourceSearchScreenState extends ConsumerState<SourceSearchScreen> {
             page: MangaHomeScreen(
               query: widget.query,
               source: widget.source,
-              isSearch: true,
+              // MangaHomeScreen's search tab assumes a non-empty query; an
+              // empty one here means this row is showing Popular (our
+              // empty-query behavior), so open it on Popular instead of a
+              // search tab with nothing to search for.
+              isSearch: widget.query.trim().isNotEmpty,
             ),
           ),
         );
       },
+      // The source's icon, as in the sources list, so a row of results is
+      // found by its look as well as its name.
+      leading: SourceIcon(iconUrl: widget.source.iconUrl),
       title: Text(widget.source.name!),
-      subtitle: Text(
-        completeLanguageName(widget.source.lang!),
-        style: const TextStyle(fontSize: 10),
-      ),
-      trailing: const Icon(Icons.arrow_forward_sharp),
+      subtitle: Text(languageName(context, widget.source.lang!)),
+      trailing: const Icon(Symbols.chevron_forward_rounded),
     );
 
     // A Scaffold per list row was never needed; it also forces the row to
     // expand, which would defeat the collapse.
     return SizedBox(
-      height: 300,
+      height: 340,
       child: ClipRect(
         child: Column(
           children: [
@@ -394,12 +400,41 @@ class _SourceSearchScreenState extends ConsumerState<SourceSearchScreen> {
             // a transient blip, and the header still opens the source.
             Flexible(
               child: _isLoading
-                  ? const Center(child: CircularProgressIndicator())
+                  // The shape of what is coming: a row of covers.
+                  ? ListView(
+                      scrollDirection: Axis.horizontal,
+                      physics: const NeverScrollableScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: ShioriSpace.s8,
+                      ),
+                      children: [
+                        for (var i = 0; i < 6; i++)
+                          const Padding(
+                            padding: EdgeInsets.all(ShioriSpace.s4),
+                            child: SizedBox(
+                              width: _cardWidth - ShioriSpace.s8,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: ShioriSpace.s8,
+                                children: [
+                                  ShioriSkeleton.box(
+                                    height: _cardHeight - ShioriSpace.s16,
+                                    radius: ShioriShape.cover,
+                                  ),
+                                  ShioriSkeleton.line(),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    )
                   : SuperListView.builder(
                       extentPrecalculationPolicy: SuperPrecalculationPolicy(),
                       scrollDirection: Axis.horizontal,
                       padding: isTv
-                          ? const EdgeInsets.symmetric(horizontal: 8)
+                          ? const EdgeInsets.symmetric(
+                              horizontal: ShioriSpace.s8,
+                            )
                           : null,
                       itemCount: pages!.list.length,
                       itemBuilder: (context, index) {
@@ -432,6 +467,9 @@ class MangaGlobalImageCard extends ConsumerStatefulWidget {
       _MangaGlobalImageCardState();
 }
 
+const _cardWidth = 150.0;
+const _cardHeight = 220.0;
+
 class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
     with AutomaticKeepAliveClientMixin<MangaGlobalImageCard> {
   bool _focused = false;
@@ -446,6 +484,23 @@ class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
       useMaterialRoute: true,
       source: widget.source.name!,
       sourceId: widget.source.id,
+    );
+  }
+
+  // Matches the long-press-to-favorite convention already used by
+  // MangaImageCardListTileWidget: a direct add, no duplicate-across-sources
+  // check. That check belongs to the deliberate "Add to library" button on
+  // the detail page; a long-press here is a quick action and should stay one.
+  void _quickAddToLibrary() {
+    pushToMangaReaderDetail(
+      ref: ref,
+      context: context,
+      getManga: widget.manga,
+      lang: widget.source.lang!,
+      itemType: widget.source.itemType,
+      source: widget.source.name!,
+      sourceId: widget.source.id,
+      addToFavourite: true,
     );
   }
 
@@ -465,7 +520,7 @@ class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
           Scrollable.ensureVisible(
             context,
             alignment: 0.5,
-            duration: const Duration(milliseconds: 200),
+            duration: ShioriMotion.standard,
             curve: Curves.easeOut,
           );
         }
@@ -482,10 +537,13 @@ class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
       // and buy nothing, which is why the block had to be stretched before.
       child: Padding(
         padding: isTv
-            ? const EdgeInsets.symmetric(horizontal: 8, vertical: 8)
-            : const EdgeInsets.only(left: 10),
+            ? const EdgeInsets.symmetric(
+                horizontal: ShioriSpace.s8,
+                vertical: ShioriSpace.s8,
+              )
+            : const EdgeInsets.only(left: ShioriSpace.s12),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 130),
+          duration: ShioriMotion.fast,
           curve: Curves.easeOut,
           // Matches the library cover: accent ring plus a slight lift.
           transform: Matrix4.identity()
@@ -497,40 +555,50 @@ class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
             ),
           transformAlignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(ShioriShape.cover),
             border: Border.all(
-              color: _focused ? context.primaryColor : Colors.transparent,
+              color: _focused
+                  ? context.shiori.color.accentInk
+                  : Colors.transparent,
               width: 2,
             ),
           ),
           child: GestureDetector(
             onTap: _open,
+            onLongPress: _quickAddToLibrary,
             child: StreamBuilder(
-              stream: mangaRepository.watchByLangNameSource(
-                widget.source.lang,
+              stream: mangaRepository.watchFavoritesByItemTypeAndName(
+                widget.source.itemType,
                 getMangaDetail.name,
-                widget.source.name,
               ),
               builder: (context, snapshot) {
-                final hasData = snapshot.hasData && snapshot.data!.isNotEmpty;
+                final favorites = snapshot.data ?? const <Manga>[];
+                final sameSource = favorites.where(
+                  (m) =>
+                      m.lang == widget.source.lang &&
+                      m.source == widget.source.name,
+                );
+                final matched = sameSource.isNotEmpty
+                    ? sameSource.first
+                    : (favorites.isNotEmpty ? favorites.first : null);
+                final hasData = matched != null;
                 return Stack(
                   children: [
                     SizedBox(
-                      width: 110,
+                      width: _cardWidth,
                       child: Column(
                         children: [
                           Builder(
                             builder: (context) {
-                              if (hasData &&
-                                  snapshot.data!.first.customCoverImage !=
-                                      null) {
+                              if (hasData && matched.customCoverImage != null) {
                                 return Image.memory(
-                                  snapshot.data!.first.customCoverImage
-                                      as Uint8List,
+                                  matched.customCoverImage as Uint8List,
                                 );
                               }
                               return ClipRRect(
-                                borderRadius: BorderRadius.circular(5),
+                                borderRadius: BorderRadius.circular(
+                                  ShioriShape.cover,
+                                ),
                                 child: cachedNetworkImage(
                                   headers: ref.watch(
                                     headersProvider(
@@ -541,52 +609,42 @@ class _MangaGlobalImageCardState extends ConsumerState<MangaGlobalImageCard>
                                   ),
                                   imageUrl: toImgUrl(
                                     hasData
-                                        ? snapshot
-                                                  .data!
-                                                  .first
-                                                  .customCoverFromTracker ??
-                                              snapshot.data!.first.imageUrl ??
+                                        ? matched.customCoverFromTracker ??
+                                              matched.imageUrl ??
                                               ""
                                         : getMangaDetail.imageUrl ?? "",
                                   ),
-                                  width: 110,
-                                  height: 150,
+                                  width: _cardWidth,
+                                  height: _cardHeight,
                                   fit: BoxFit.cover,
                                 ),
                               );
                             },
                           ),
                           BottomTextWidget(
-                            fontSize: 12.0,
+                            fontSize: context.shiori.text.meta.fontSize,
                             text: widget.manga.name!,
                             isLoading: true,
-                            textColor: Theme.of(context)
-                                .textTheme
-                                .bodyLarge!
-                                .color,
+                            textColor: context.shiori.color.fg,
                             isComfortableGrid: true,
                           ),
                         ],
                       ),
                     ),
+                    // Already in the library: a light veil and a label, so the
+                    // cover stays recognisable. A near-black veil hid it.
                     Container(
-                      width: 110,
-                      height: 150,
-                      color: hasData && snapshot.data!.first.favorite!
-                          ? Colors.black.withValues(alpha: 0.7)
+                      width: _cardWidth,
+                      height: _cardHeight,
+                      color: hasData && matched.favorite!
+                          ? inLibraryVeil
                           : null,
                     ),
-                    if (hasData && snapshot.data!.first.favorite!)
-                      Positioned(
-                        top: 0,
-                        left: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Icon(
-                            Icons.collections_bookmark,
-                            color: context.primaryColor,
-                          ),
-                        ),
+                    if (hasData && matched.favorite!)
+                      PositionedDirectional(
+                        top: ShioriSpace.s8,
+                        start: ShioriSpace.s8,
+                        child: const InLibraryBadge(),
                       ),
                   ],
                 );

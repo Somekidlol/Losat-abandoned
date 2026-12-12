@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:math';
 import 'dart:io';
 import 'dart:ui';
 
@@ -11,22 +9,23 @@ import 'package:mangayomi/eval/model/m_bridge.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/page.dart';
 import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
 import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/models/video.dart';
 import 'package:mangayomi/modules/library/providers/file_scanner.dart';
 import 'package:mangayomi/modules/manga/detail/providers/export_metadata.dart';
 import 'package:mangayomi/modules/manga/download/providers/convert_to_cbz.dart';
+import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
 import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/downloads/providers/downloads_state_provider.dart';
 import 'package:mangayomi/modules/more/settings/general/providers/general_state_provider.dart';
 import 'package:mangayomi/providers/l10n_providers.dart';
 import 'package:mangayomi/providers/storage_provider.dart';
 import 'package:mangayomi/router/router.dart';
+import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
 import 'package:mangayomi/services/download_manager/download_queue_order.dart';
 import 'package:mangayomi/services/download_manager/m_downloader.dart';
 import 'package:mangayomi/services/get_video_list.dart';
+import 'package:mangayomi/services/chapter_cache.dart';
 import 'package:mangayomi/services/get_chapter_pages.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:mangayomi/services/download_manager/m3u8/m3u8_downloader.dart';
@@ -39,6 +38,7 @@ import 'package:mangayomi/utils/localized_message.dart';
 import 'package:mangayomi/utils/reg_exp_matcher.dart';
 import 'package:mangayomi/utils/utils.dart';
 import 'package:path/path.dart' as p;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show WidgetRef;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'download_provider.g.dart';
 
@@ -47,10 +47,6 @@ Future<void> addDownloadToQueue(Ref ref, {required Chapter chapter}) async {
   await downloadRepository.enqueue(chapter);
 }
 
-final _scheduledDownloadIds = <int>{};
-
-bool isDownloadScheduled(int? id) => _scheduledDownloadIds.contains(id);
-
 @riverpod
 Future<void> downloadChapter(
   Ref ref, {
@@ -58,22 +54,34 @@ Future<void> downloadChapter(
   bool? useWifi,
   VoidCallback? callback,
 }) async {
-  if (!_scheduledDownloadIds.add(chapter.id!)) return;
   final keepAlive = ref.keepAlive();
+  Future<void> progressWrites = Future.value();
+  // Enqueue under the same write queue as consolidation before claiming an ID.
+  // An old Updates/detail widget may still carry an ID merged during its click.
+  try {
+    final current = await downloadRepository.enqueue(chapter);
+    if (current == null || !scheduleDownload(current.id!)) {
+      keepAlive.close();
+      return;
+    }
+    chapter = current;
+  } catch (_) {
+    keepAlive.close();
+    rethrow;
+  }
 
   // Every download path funnels through here, so acquiring the shared gate is
   // what makes the concurrency limit, per-source serialization (#645) and the
   // start delay/jitter (#621) apply no matter how the download was started.
-  final sourceKey = _chapterSourceKey(chapter);
+  final sourceKey = chapterSourceKey(chapter);
   var acquired = false;
   try {
     final maxConcurrent = ref.read(allowConcurrentDownloadsStateProvider)
         ? ref.read(concurrentDownloadsStateProvider)
         : 1;
     final delaySeconds = ref.read(downloadDelaySecondsStateProvider);
-    await downloadRepository.enqueue(chapter);
     if (downloadRepository.getById(chapter.id!)?.isDownload == true) return;
-    await _DownloadGate.instance.acquire(
+    await DownloadGate.instance.acquire(
       id: chapter.id!,
       sourceKey: sourceKey,
       maxConcurrent: maxConcurrent,
@@ -81,8 +89,8 @@ Future<void> downloadChapter(
     );
     acquired = true;
     // Cancelled while it waited for a slot in the gate? Its record was deleted,
-    // so don't resurrect it.
-    if (_downloadCancelled(chapter)) {
+    // so don't resurrect it. Paused in the meantime? It stays queued.
+    if (isDownloadCancelled(chapter) || downloadsPaused.value) {
       keepAlive.close();
       return;
     }
@@ -92,7 +100,7 @@ Future<void> downloadChapter(
         connectivity.contains(ConnectivityResult.wifi) ||
         connectivity.contains(ConnectivityResult.ethernet);
     if (onlyOnWifi && !isOnWifi) {
-      botToast(navigatorKey.currentContext!.l10n.downloads_are_limited_to_wifi);
+      botToast(localizedMessage((l10n) => l10n.downloads_are_limited_to_wifi));
       keepAlive.close();
       return;
     }
@@ -125,6 +133,9 @@ Future<void> downloadChapter(
       directory: mangaMainDirectory,
       headers: metadataHeaders,
       onlyIfMissing: true,
+      // A remote cover must not hold the download slot: it is fetched once
+      // the chapter is done, with a page standing in for it until then.
+      fetchCover: false,
     );
     List<Track>? subtitles;
     bool isOk = false;
@@ -176,6 +187,7 @@ Future<void> downloadChapter(
         directory: mangaMainDirectory,
         imageFile: imageFiles.first,
         onlyIfMissing: true,
+        fromPage: true,
       );
     }
 
@@ -214,7 +226,11 @@ Future<void> downloadChapter(
             chapterDirectory.path,
             mangaMainDirectory.path,
             chapterName,
-            pages.map((e) => e.fileName!).toList(),
+            // The pending batch excludes cached pages; the archive needs all pages.
+            List.generate(
+              pageUrls.length,
+              (index) => p.join(chapterDirectory.path, padIndex(index)),
+            ),
             comicInfo: comicInfo,
           ).future,
         );
@@ -258,32 +274,13 @@ Future<void> downloadChapter(
       }
     }
 
-    setProgress(DownloadProgress(0, 0, itemType));
+    await setProgress(DownloadProgress(0, 0, itemType));
     void savePageUrls() {
       // Re-downloading a chapter that is already on disk reads it locally, and
       // local pages carry no url. Storing those placeholders would leave the
       // chapter unreadable from its source once the download is deleted.
       if (pageUrls.every((pageUrl) => pageUrl.url.isEmpty)) return;
-      List<ChapterPageurls>? chapterPageUrls = [];
-      for (var chapterPageUrl
-          in settingsRepository.current.chapterPageUrlsList ?? []) {
-        if (chapterPageUrl.chapterId != chapter.id) {
-          chapterPageUrls.add(chapterPageUrl);
-        }
-      }
-      final chapterPageHeaders = pageUrls
-          .map((e) => e.headers == null ? null : jsonEncode(e.headers))
-          .toList();
-      chapterPageUrls.add(
-        ChapterPageurls()
-          ..chapterId = chapter.id
-          ..urls = pageUrls.map((e) => e.url).toList()
-          ..chapterUrl = chapter.url
-          ..headers = chapterPageHeaders.first != null
-              ? chapterPageHeaders.map((e) => e.toString()).toList()
-              : null,
-      );
-      settingsRepository.update((s) => s.chapterPageUrlsList = chapterPageUrls);
+      ChapterCache().putPageListToCache(chapter, pageUrls);
     }
 
     if (itemType == ItemType.manga) {
@@ -308,11 +305,17 @@ Future<void> downloadChapter(
                 .where(
                   (element) =>
                       element.originalUrl.endsWith(".m3u8") ||
-                      element.originalUrl.endsWith(".m3u"),
+                      element.originalUrl.endsWith(".m3u") ||
+                      element.url.endsWith(".m3u8") ||
+                      element.url.endsWith(".m3u"),
                 )
                 .toList();
             final nonM3u8Urls = value.$1
-                .where((element) => element.originalUrl.isMediaVideo())
+                .where(
+                  (element) =>
+                      element.originalUrl.isMediaVideo() ||
+                      element.url.isMediaVideo(),
+                )
                 .toList();
             nonM3U8File = nonM3u8Urls.isNotEmpty;
             hasM3U8File = nonM3U8File ? false : m3u8Urls.isNotEmpty;
@@ -389,14 +392,15 @@ Future<void> downloadChapter(
 
     if (!isOk) {
       botToast(startFailure ?? "Couldn't start the download");
-      await _markDownloadFailed(chapter);
+      await markDownloadFailed(chapter);
       if (callback != null) callback();
       keepAlive.close();
       return;
     }
 
-    // Cancelled during the (up to 45s) prep wait? Bail before writing files.
-    if (_downloadCancelled(chapter)) {
+    // Cancelled or paused during the (up to 45s) prep wait? Bail before
+    // writing files.
+    if (isDownloadCancelled(chapter) || downloadsPaused.value) {
       keepAlive.close();
       return;
     }
@@ -436,7 +440,7 @@ Future<void> downloadChapter(
           !mp4FileExist && itemType == ItemType.anime ||
           !htmlFileExist && itemType == ItemType.novel) {
         final mainDirectory = (await storageProvider.getDirectory())!;
-        storageProvider.createDirectorySafely(mainDirectory.path);
+        await storageProvider.createDirectorySafely(mainDirectory.path);
         for (var index = 0; index < pageUrls.length; index++) {
           if (Platform.isAndroid) {
             if (!(await File(p.join(mainDirectory.path, ".nomedia"))
@@ -510,8 +514,10 @@ Future<void> downloadChapter(
           subtitles: subtitles,
           subDownloadDir: subtitleDirectoryBase,
         ).download((progress) {
-          setProgress(progress);
+          progressWrites = progressWrites.then((_) => setProgress(progress));
         });
+        // Worker callbacks are synchronous, but archive creation and writes are not.
+        await progressWrites;
         await exportCoverFromDownloadedPages();
       }
     } else if (itemType == ItemType.novel) {
@@ -541,169 +547,64 @@ Future<void> downloadChapter(
       }
     } else if (hasM3U8File) {
       await m3u8Downloader?.download((progress) {
-        setProgress(progress);
+        progressWrites = progressWrites.then((_) => setProgress(progress));
       });
+      await progressWrites;
     }
     if (callback != null) {
       callback();
     }
     await deleteEmptyAnimeEpisodeDirectory();
+    // Not awaited: the series' own cover may take its time, and the source's
+    // slot is released below whatever it does.
+    unawaited(
+      fetchMissingMangaCover(
+        manga: manga,
+        directory: mangaMainDirectory,
+        headers: metadataHeaders,
+      ),
+    );
     await ref.read(scanLocalLibraryProvider.future);
     keepAlive.close();
   } catch (e) {
-    // Surface the failure instead of swallowing it — a silent catch here is
-    // exactly how "downloads just don't start" stays invisible.
-    if (!_downloadCancelled(chapter)) botToast("Download failed: $e");
-    await _markDownloadFailed(chapter);
+    await progressWrites.catchError((Object _) {});
+    // Stopped by a pause: not a failure. The record stays queued, so the
+    // download starts again when the queue is resumed.
+    if (e is! DownloadsPausedException && !downloadsPaused.value) {
+      // Surface the failure instead of swallowing it — a silent catch here
+      // is exactly how "downloads just don't start" stays invisible.
+      if (!isDownloadCancelled(chapter)) botToast("Download failed: $e");
+      await markDownloadFailed(chapter);
+    }
     if (callback != null) callback();
     keepAlive.close();
   } finally {
-    if (acquired) _DownloadGate.instance.release(sourceKey);
-    _scheduledDownloadIds.remove(chapter.id);
+    await progressWrites.catchError((Object _) {});
+    if (acquired) DownloadGate.instance.release(sourceKey);
+    unscheduleDownload(chapter.id);
     keepAlive.close();
   }
 }
 
-/// Delay before releasing the next queued download from the gate. With rate
-/// limiting off ([baseSeconds] 0) there is no artificial delay — the gate's
-/// concurrency limit and per-source serialization already prevent hammering, so
-/// downloads should start as soon as a slot is free. Otherwise it is the chosen
-/// base plus 25% to 100% random jitter, spacing requests out and varying them so
-/// a source is less likely to IP-block or wear a plugin out. See #621.
-Duration _downloadStartDelay(int baseSeconds) {
-  if (baseSeconds <= 0) return Duration.zero;
-  final base = baseSeconds * 1000;
-  final jitter = (base * (0.25 + Random().nextDouble() * 0.75)).round();
-  return Duration(milliseconds: base + jitter);
+/// Pauses the download queue: no download starts, and the running ones stop
+/// where they are and stay queued. Downloads asked for while it is paused
+/// join the queue and wait; only [resumeDownloads] starts it again.
+void pauseDownloads() {
+  if (downloadsPaused.value) return;
+  downloadsPaused.value = true;
+  DownloadGate.instance.pause();
+  for (final id in scheduledDownloads.value) {
+    DownloadIsolatePool.instance.cancelTask('$id');
+    DownloadIsolatePool.instance.cancelTask('m3u8_$id');
+  }
 }
 
-/// Reset a failed/aborted download to a plain, tappable "not downloaded" state
-/// so it shows a retry-able icon instead of a progress bar frozen at its last
-/// value. Any partial file is cleaned up on the next attempt.
-Future<void> _markDownloadFailed(Chapter chapter) async {
-  final record = downloadRepository.getById(chapter.id!);
-  if (record == null || (record.isDownload ?? false)) return;
-  await downloadRepository.save(
-    record
-      ..isStartDownload = false
-      ..succeeded = 0
-      ..failed = 1,
-  );
-}
-
-/// True when a download was cancelled while it was queued. cancelDownloads
-/// deletes the record, so a missing record for a chapter we were about to
-/// download means "cancelled" — bail instead of resurrecting it. This matters
-/// because every download is fired up front and then waits in the gate; a
-/// cancel that lands while it waits must actually stop it.
-bool _downloadCancelled(Chapter chapter) =>
-    downloadRepository.getById(chapter.id!) == null;
-
-/// Key identifying the source a chapter belongs to, used to serialize
-/// downloads from the same source. Falls back to a per-chapter unique key when
-/// the source can't be resolved, so an unknown source never over-serializes.
-String _chapterSourceKey(Chapter chapter) {
-  if (!chapter.manga.isLoaded) {
-    try {
-      chapter.manga.loadSync();
-    } catch (_) {}
-  }
-  final m = chapter.manga.value;
-  if (m?.source == null) return 'chapter-${chapter.id}';
-  return '${m!.source}|${m.lang}|${m.sourceId}';
-}
-
-/// A download waiting for a slot in [_DownloadGate]. [id] is the download's id
-/// (== chapter id), used to honor the manual queue order.
-class _GateWaiter {
-  _GateWaiter(this.id, this.sourceKey, this.completer);
-  final int id;
-  final String sourceKey;
-  final Completer<void> completer;
-}
-
-/// App-wide gate every download passes through before doing network work.
-/// It bounds how many downloads run at once, keeps a single source strictly
-/// serial (#645), spaces launches apart with a jittered delay (#621), and hands
-/// out slots in the user's manual queue order (#514) — all independent of how
-/// the download was triggered (per-chapter icon, "download all", or the queue
-/// processor).
-class _DownloadGate {
-  _DownloadGate._();
-  static final _DownloadGate instance = _DownloadGate._();
-
-  int _active = 0;
-  int _maxConcurrent = 1;
-  int _delaySeconds = 0;
-  final Set<String> _activeSources = <String>{};
-  final List<_GateWaiter> _waiters = <_GateWaiter>[];
-
-  Future<void> acquire({
-    required int id,
-    required String sourceKey,
-    required int maxConcurrent,
-    required int delaySeconds,
-  }) {
-    _maxConcurrent = maxConcurrent < 1 ? 1 : maxConcurrent;
-    _delaySeconds = delaySeconds;
-    final completer = Completer<void>();
-    _waiters.add(_GateWaiter(id, sourceKey, completer));
-    _dispatch();
-    return completer.future;
-  }
-
-  void release(String sourceKey) {
-    if (_active > 0) _active--;
-    _activeSources.remove(sourceKey);
-    _dispatch();
-  }
-
-  /// Reorder the waiting list by the user's saved manual order (#514), re-read
-  /// each dispatch so dragging a chapter up takes effect on what's still
-  /// waiting. Ids not in the saved order keep their current relative order,
-  /// after the ranked ones, so a plain queue behaves exactly as before.
-  void _reorderWaiters() {
-    final order = DownloadQueueOrder.order;
-    if (order.isEmpty || _waiters.length < 2) return;
-    final rank = <int, int>{};
-    for (var j = 0; j < order.length; j++) {
-      rank[order[j]] = j;
-    }
-    final decorated = [
-      for (var j = 0; j < _waiters.length; j++) (pos: j, w: _waiters[j]),
-    ];
-    decorated.sort((a, b) {
-      final ra = rank[a.w.id] ?? (order.length + a.pos);
-      final rb = rank[b.w.id] ?? (order.length + b.pos);
-      return ra.compareTo(rb);
-    });
-    _waiters
-      ..clear()
-      ..addAll(decorated.map((e) => e.w));
-  }
-
-  void _dispatch() {
-    // Only worth reordering when a slot is actually free to grant; skipping it
-    // when full keeps a big "download all" burst from doing O(n^2) sorting.
-    if (_active < _maxConcurrent) _reorderWaiters();
-    var i = 0;
-    while (i < _waiters.length && _active < _maxConcurrent) {
-      final waiter = _waiters[i];
-      // Source already downloading — leave this one queued, try the next.
-      if (_activeSources.contains(waiter.sourceKey)) {
-        i++;
-        continue;
-      }
-      _waiters.removeAt(i);
-      _active++;
-      _activeSources.add(waiter.sourceKey);
-      // Reserve the slot now but only release the waiter after the start delay,
-      // so launches stay spaced out instead of bursting.
-      Future.delayed(_downloadStartDelay(_delaySeconds), () {
-        if (!waiter.completer.isCompleted) waiter.completer.complete();
-      });
-    }
-  }
+/// Resumes the queue after [pauseDownloads]: every queued download starts
+/// again, from the top of the list.
+void resumeDownloads(WidgetRef ref) {
+  downloadsPaused.value = false;
+  ref.invalidate(processDownloadsProvider());
+  ref.read(processDownloadsProvider());
 }
 
 @riverpod
@@ -717,7 +618,7 @@ Future<void> processDownloads(Ref ref, {bool? useWifi}) async {
       await downloadRepository.getPendingStarted(),
     );
     if (!ref.mounted) return;
-    // Kick off every pending download. The shared _DownloadGate enforces the
+    // Kick off every pending download. The shared DownloadGate enforces the
     // concurrency limit, per-source serialization (#645), the start delay
     // (#621) and the manual order (#514), so they can all be fired at once and
     // will queue themselves instead of being paced here (which used to block on
@@ -730,7 +631,7 @@ Future<void> processDownloads(Ref ref, {bool? useWifi}) async {
       }
       final chapter = downloadItem.chapter.value;
       if (chapter == null) continue;
-      if (_scheduledDownloadIds.contains(chapter.id)) continue;
+      if (isDownloadScheduled(chapter.id)) continue;
       final provider = downloadChapterProvider(
         chapter: chapter,
         useWifi: useWifi,
@@ -739,7 +640,14 @@ Future<void> processDownloads(Ref ref, {bool? useWifi}) async {
       ref.read(provider);
     }
   } catch (error) {
-    botToast('Could not start download queue: $error');
+    final context = navigatorKey.currentContext;
+    final l10n = context == null || !context.mounted
+        ? null
+        : l10nLocalizations(context);
+    botToast(
+      l10n?.download_queue_start_failed('$error') ??
+          'Could not start the download queue: $error',
+    );
   } finally {
     keepAlive.close();
   }

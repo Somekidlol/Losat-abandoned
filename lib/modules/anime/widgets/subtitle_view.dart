@@ -8,7 +8,8 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/modules/anime/providers/state_provider.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -32,7 +33,7 @@ class _CustomSubtitleViewState extends ConsumerState<CustomSubtitleView> {
   late TextStyle style = widget.configuration.style;
   late TextAlign textAlign = widget.configuration.textAlign;
   late EdgeInsets padding = widget.configuration.padding;
-  late Duration duration = const Duration(milliseconds: 100);
+  late Duration duration = ShioriMotion.fast;
 
   StreamSubscription<List<String>>? subscription;
 
@@ -55,10 +56,7 @@ class _CustomSubtitleViewState extends ConsumerState<CustomSubtitleView> {
     super.dispose();
   }
 
-  void setPadding(
-    EdgeInsets padding, {
-    Duration duration = const Duration(milliseconds: 100),
-  }) {
+  void setPadding(EdgeInsets padding, {Duration duration = ShioriMotion.fast}) {
     if (this.duration != duration) {
       setState(() {
         this.duration = duration;
@@ -110,20 +108,20 @@ class _CustomSubtitleViewState extends ConsumerState<CustomSubtitleView> {
 TextStyle subtileTextStyle(WidgetRef ref) {
   final subSets = ref.watch(subtitleSettingsStateProvider);
   final borderColor = Color.fromARGB(
-    subSets.borderColorA!,
-    subSets.borderColorR!,
-    subSets.borderColorG!,
-    subSets.borderColorB!,
+    subSets.borderColorA ?? 255,
+    subSets.borderColorR ?? 0,
+    subSets.borderColorG ?? 0,
+    subSets.borderColorB ?? 0,
   );
   return TextStyle(
-    fontSize: subSets.fontSize!.toDouble(),
-    fontWeight: subSets.useBold! ? FontWeight.bold : null,
-    fontStyle: subSets.useItalic! ? FontStyle.italic : null,
+    fontSize: (subSets.fontSize ?? 45).toDouble(),
+    fontWeight: (subSets.useBold ?? true) ? FontWeight.bold : null,
+    fontStyle: (subSets.useItalic ?? false) ? FontStyle.italic : null,
     color: Color.fromARGB(
-      subSets.textColorA!,
-      subSets.textColorR!,
-      subSets.textColorG!,
-      subSets.textColorB!,
+      subSets.textColorA ?? 255,
+      subSets.textColorR ?? 255,
+      subSets.textColorG ?? 255,
+      subSets.textColorB ?? 255,
     ),
     shadows: [
       Shadow(
@@ -148,10 +146,10 @@ TextStyle subtileTextStyle(WidgetRef ref) {
       ),
     ],
     backgroundColor: Color.fromARGB(
-      subSets.backgroundColorA!,
-      subSets.backgroundColorR!,
-      subSets.backgroundColorG!,
-      subSets.backgroundColorB!,
+      subSets.backgroundColorA ?? 0,
+      subSets.backgroundColorR ?? 0,
+      subSets.backgroundColorG ?? 0,
+      subSets.backgroundColorB ?? 0,
     ),
   );
 }

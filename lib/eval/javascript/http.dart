@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_qjs/flutter_qjs.dart';
 import 'package:http_interceptor/http_interceptor.dart';
+import 'package:mangayomi/eval/http_response_extensions.dart';
 import 'package:mangayomi/services/http/m_client.dart';
 import 'package:http/http.dart' as http;
 
@@ -19,7 +20,12 @@ class JsHttpClient {
       final map = (reqcopyWith as Map?)?.toMapStringDynamic;
       return clientCache.putIfAbsent(
         jsonEncode(map ?? const <String, dynamic>{}),
-        () => MClient.init(reqcopyWith: map),
+        // Linux source catalogue requests otherwise carry no browser identity.
+        // Keep other platforms unchanged and preserve any explicit source UA.
+        () => MClient.init(
+          reqcopyWith: map,
+          useDefaultUserAgent: Platform.isLinux,
+        ),
       );
     }
 
@@ -73,7 +79,7 @@ class Client {
     async put(url, headers, body) {
         headers = headers;
         const result = await sendMessage(
-            "http_post",
+            "http_put",
             JSON.stringify([null, this.reqcopyWith, url, headers, body])
         );
         return JSON.parse(result);
@@ -81,7 +87,7 @@ class Client {
     async delete(url, headers, body) {
         headers = headers;
         const result = await sendMessage(
-            "http_post",
+            "http_delete",
             JSON.stringify([null, this.reqcopyWith, url, headers, body])
         );
         return JSON.parse(result);
@@ -89,7 +95,7 @@ class Client {
     async patch(url, headers, body) {
         headers = headers;
         const result = await sendMessage(
-            "http_post",
+            "http_patch",
             JSON.stringify([null, this.reqcopyWith, url, headers, body])
         );
         return JSON.parse(result);
@@ -140,37 +146,4 @@ Future<String> _toHttpResponse(Client client, String method, List args) async {
     _ => client.patch(Uri.parse(url), headers: headers, body: body),
   };
   return jsonEncode((await future).toJson());
-}
-
-extension ResponseExtexsion on Response {
-  Map<String, dynamic> toJson() => {
-    'body': body,
-    'headers': headers,
-    'isRedirect': isRedirect,
-    'persistentConnection': persistentConnection,
-    'reasonPhrase': reasonPhrase,
-    'statusCode': statusCode,
-    'request': {
-      'contentLength': request?.contentLength,
-      'finalized': request?.finalized,
-      'followRedirects': request?.followRedirects,
-      'headers': request?.headers,
-      'maxRedirects': request?.maxRedirects,
-      'method': request?.method,
-      'persistentConnection': request?.persistentConnection,
-      'url': request?.url.toString(),
-    },
-  };
-}
-
-extension ToMapExtension on Map? {
-  Map<String, dynamic>? get toMapStringDynamic {
-    return this?.map((key, value) => MapEntry(key.toString(), value));
-  }
-
-  Map<String, String>? get toMapStringString {
-    return this?.map(
-      (key, value) => MapEntry(key.toString(), value.toString()),
-    );
-  }
 }
