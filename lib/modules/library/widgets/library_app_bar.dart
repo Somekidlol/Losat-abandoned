@@ -12,6 +12,7 @@ import 'package:losat/modules/library/providers/isar_providers.dart';
 import 'package:losat/modules/library/providers/library_state_provider.dart';
 import 'package:losat/modules/library/widgets/library_dialogs.dart';
 import 'package:losat/modules/library/widgets/library_settings_sheet.dart';
+import 'package:losat/modules/library/widgets/library_side_panel.dart';
 import 'package:losat/modules/library/widgets/search_text_form_field.dart';
 import 'package:losat/modules/manga/detail/providers/state_providers.dart';
 import 'package:losat/modules/widgets/error_text.dart';
@@ -167,8 +168,11 @@ class LibraryAppBar extends ConsumerWidget implements PreferredSizeWidget {
                     valueListenable:
                         headerCollapsed ?? const AlwaysStoppedAnimation(false),
                     builder: (context, collapsed, _) => CollapsingTitle(
+                      // Losat: the side panel already says "Library", so
+                      // beside it the title names the media.
                       isGroupedNavRoute(ref, libraryRouteFor(itemType)) &&
-                              !collapsed
+                              !collapsed &&
+                              !LibrarySidePanel.shownFor(context)
                           ? navGroupTitle(context, libraryRouteFor(itemType))
                           : itemType.localized(l10n),
                       style: context.shiori.text.screenTitle.copyWith(

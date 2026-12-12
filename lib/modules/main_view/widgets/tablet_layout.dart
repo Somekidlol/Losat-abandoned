@@ -120,11 +120,25 @@ class _TabletLayoutState extends State<MainTabletLayout> {
 
   @override
   Widget build(BuildContext context) {
-    final destinations = widget.buildNavigationWidgetsDesktop(
+    final built = widget.buildNavigationWidgetsDesktop(
       widget.ref,
       widget.dest,
       context,
     );
+    // Losat: off TV the rail is icons only, so each icon carries its label
+    // as a tooltip instead.
+    final destinations = isTv
+        ? built
+        : [
+            for (final d in built)
+              NavigationRailDestination(
+                icon: _withTooltip(d.label, d.icon),
+                selectedIcon: _withTooltip(d.label, d.selectedIcon),
+                label: d.label,
+                padding: d.padding,
+                disabled: d.disabled,
+              ),
+          ];
     final railWidth = _getNavigationRailWidth(
       widget.isLongPressed,
       widget.location,
@@ -141,14 +155,20 @@ class _TabletLayoutState extends State<MainTabletLayout> {
     }
 
     final scheme = Theme.of(context).colorScheme;
+    final losat = context.shiori.color;
     Widget navRail = NavigationRail(
-      labelType: NavigationRailLabelType.all,
+      labelType: isTv
+          ? NavigationRailLabelType.all
+          : NavigationRailLabelType.none,
+      minWidth: isTv ? null : _losatRailWidth,
+      backgroundColor: isTv ? null : scheme.surfaceContainerLowest,
+      indicatorColor: isTv ? null : losat.accent,
       useIndicator: true,
       // Centre the tabs rather than bunching them under the logo with dead
       // space below. Off-TV keeps the default top alignment.
       groupAlignment: isTv ? 0.0 : null,
       // Brand the rail on TV: the app glyph, then the beta flag under it.
-      leading: isTv ? const _TvRailHeader() : null,
+      leading: isTv ? const _TvRailHeader() : const _LosatRailLogo(),
       // A TV is read from across a room, so the desktop defaults (24px icons,
       // regular labels) are undersized. Colours are restated rather than left
       // null, because supplying an IconThemeData/TextStyle replaces the rail's
@@ -156,10 +176,10 @@ class _TabletLayoutState extends State<MainTabletLayout> {
       // unselected colouring. All null off TV, so desktop keeps its defaults.
       selectedIconTheme: isTv
           ? IconThemeData(size: 28, color: scheme.onSecondaryContainer)
-          : null,
+          : IconThemeData(color: losat.onAccent),
       unselectedIconTheme: isTv
           ? IconThemeData(size: 28, color: context.shiori.color.fgMuted)
-          : null,
+          : IconThemeData(color: losat.fgMuted),
       selectedLabelTextStyle: isTv
           ? TextStyle(
               fontSize: context.shiori.text.meta.fontSize,
@@ -200,6 +220,11 @@ class _TabletLayoutState extends State<MainTabletLayout> {
           duration: Duration(milliseconds: isTv ? 220 : 0),
           curve: Curves.easeOutCubic,
           width: railWidth,
+          foregroundDecoration: !isTv && railVisible
+              ? BoxDecoration(
+                  border: Border(right: BorderSide(color: losat.hairline)),
+                )
+              : null,
           child: Stack(
             children: [
               NavigationRailTheme(
@@ -256,7 +281,44 @@ class _TabletLayoutState extends State<MainTabletLayout> {
       '/trackerLibrary',
     };
 
-    return (location == null || validLocations.contains(location)) ? 100 : 0;
+    return (location == null || validLocations.contains(location))
+        ? (isTv ? 100 : _losatRailWidth)
+        : 0;
+  }
+}
+
+/// The width of Losat's icon-only rail.
+const double _losatRailWidth = 68;
+
+/// [icon] with the text of [label] as its tooltip, when the label is a plain
+/// [Text] (possibly padded), which is how the destinations are built.
+Widget _withTooltip(Widget label, Widget icon) {
+  Widget? w = label;
+  while (w is Padding) {
+    w = w.child;
+  }
+  final text = w is Text ? w.data : null;
+  return text == null ? icon : Tooltip(message: text, child: icon);
+}
+
+/// The Losat mark at the top of the rail.
+class _LosatRailLogo extends StatelessWidget {
+  const _LosatRailLogo();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 10),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: Image.asset(
+          appIconAssets[0],
+          width: 40,
+          height: 40,
+          filterQuality: FilterQuality.medium,
+        ),
+      ),
+    );
   }
 }
 

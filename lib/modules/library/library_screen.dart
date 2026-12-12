@@ -22,6 +22,7 @@ import 'package:losat/modules/library/providers/library_filter_provider.dart';
 import 'package:losat/modules/library/providers/library_state_provider.dart';
 import 'package:losat/modules/library/widgets/library_app_bar.dart';
 import 'package:losat/modules/library/widgets/library_body.dart';
+import 'package:losat/modules/library/widgets/library_side_panel.dart';
 import 'package:losat/modules/library/widgets/library_dialogs.dart';
 import 'package:losat/modules/manga/detail/providers/state_providers.dart';
 import 'package:losat/modules/more/categories/providers/isar_providers.dart';
@@ -172,12 +173,34 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
   @override
   Widget build(BuildContext context) {
     final settingsStream = ref.watch(getSettingsStreamProvider);
-    return settingsStream.when(
+    final library = settingsStream.when(
       data: (settings) => _buildWithSettings(settings),
       error: (error, _) => ErrorText(error),
       loading: _loadingLibrary,
     );
+    if (!_sidePanel) return library;
+    // Losat: on a wide window the media switch and the categories sit in a
+    // panel beside the library instead of above the grid.
+    return Row(
+      children: [
+        LibrarySidePanel(
+          itemType: widget.itemType,
+          selectedIndex: _tabIndex,
+          onCategorySelected: (index) {
+            final controller = tabBarController;
+            if (controller != null && index < controller.length) {
+              controller.animateTo(index);
+            }
+          },
+        ),
+        Expanded(child: library),
+      ],
+    );
   }
+
+  /// Whether the side panel carries the switcher and the category tabs, so
+  /// the header above the grid leaves them out.
+  bool get _sidePanel => LibrarySidePanel.shownFor(context);
 
   /// The settings of the build in progress, for the header's filter chips.
   late Settings _settings;
@@ -548,12 +571,13 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildCategoryTabs(
-                      entr: entr,
-                      withoutCategory: withoutCategory,
-                      showNumbersOfItems: showNumbersOfItems,
-                      badgeForCategory: badgeForCategory,
-                    ),
+                    if (!_sidePanel)
+                      _buildCategoryTabs(
+                        entr: entr,
+                        withoutCategory: withoutCategory,
+                        showNumbersOfItems: showNumbersOfItems,
+                        badgeForCategory: badgeForCategory,
+                      ),
                     Flexible(
                       child: TabBarView(
                         controller: tabBarController,
@@ -638,7 +662,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       ),
       body: Column(
         children: [
-          if (!isTv) NavGroupSwitcher(route: route),
+          if (!isTv && !_sidePanel) NavGroupSwitcher(route: route),
           const Expanded(child: ShioriCoverGrid.skeleton()),
         ],
       ),
@@ -665,7 +689,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
             // Not while selecting: switching to Anime mid-selection would mix
             // series of two kinds in one action, and the navigation bar is
             // already hidden for the same reason.
-            if (!selecting) NavGroupSwitcher(route: route),
+            if (!selecting && !_sidePanel) NavGroupSwitcher(route: route),
             ActiveFilterChips(itemType: widget.itemType, settings: _settings),
             Expanded(child: body),
           ],
@@ -685,7 +709,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  NavGroupSwitcher(route: route),
+                  if (!_sidePanel) NavGroupSwitcher(route: route),
                   ContinueShelf(itemType: widget.itemType),
                   ActiveFilterChips(
                     itemType: widget.itemType,
