@@ -232,8 +232,13 @@ class NavDestinationBuilders {
         padding: isTv
             ? const EdgeInsets.symmetric(vertical: ShioriSpace.s8)
             : null,
-        selectedIcon: const Icon(Symbols.account_tree_rounded, fill: 1),
-        icon: const Icon(Symbols.account_tree_rounded),
+        // Losat: the letters "MAL" stand for Tracking on the rail.
+        selectedIcon: isTv
+            ? const Icon(Symbols.account_tree_rounded, fill: 1)
+            : const _RailLetters('MAL'),
+        icon: isTv
+            ? const Icon(Symbols.account_tree_rounded)
+            : const _RailLetters('MAL'),
         label: Padding(
           padding: const EdgeInsets.only(top: ShioriSpace.s4),
           child: Text(l10n.tracking),
@@ -371,5 +376,29 @@ class NavDestinationBuilders {
 
     _mobileDestinationsCache[cacheKey] = destinations;
     return destinations;
+  }
+}
+
+/// A few letters in place of an icon on the rail, in the colour the rail
+/// gives its icons.
+class _RailLetters extends StatelessWidget {
+  const _RailLetters(this.letters);
+
+  final String letters;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      letters,
+      maxLines: 1,
+      softWrap: false,
+      style: TextStyle(
+        fontSize: 13,
+        height: 1,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 0.4,
+        color: IconTheme.of(context).color,
+      ),
+    );
   }
 }
