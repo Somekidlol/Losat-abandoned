@@ -1,110 +1,48 @@
-# Losat
-
-A personal spin-off of [Mangayomi](https://github.com/kodjodevf/mangayomi) by Moustapha Kodjo Amadou and the Mangayomi contributors, based on its final upstream release (0.9.97). All credit for the original app goes to them. Licensed under Apache 2.0; see `LICENSE` and `NOTICE`.
-
-The original Mangayomi README follows.
-
----
-
-<p align="center">
- <img width=200px height=200px src="assets/app_icons/icon-red.png"/>
-</p>
-
-<h1 align="center"> Mangayomi </h1>
-
 <div align="center">
 
- [![GitHub downloads](https://img.shields.io/github/downloads/kodjodevf/mangayomi/total?label=downloads&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://github.com/kodjodevf/mangayomi/releases)
-![star](https://img.shields.io/github/stars/kodjodevf/mangayomi)
- [![Discord server](https://img.shields.io/discord/1157628512077893666.svg?label=&labelColor=6A7EC2&color=7389D8&logo=discord&logoColor=FFFFFF)](https://discord.com/invite/EjfBuYahsP) 
+<img src=".github/readme/losat-icon.svg" width="120" alt="Losat icon">
 
+# Losat
 
-Mangayomi is an open-source Flutter app for reading manga, novels, and watching animes across multiple platforms.
-</div>
-
-> [!WARNING]
-> **Official Warning**: Mangayomi does not have an official website. This GitHub repository ([kodjodevf/mangayomi](https://github.com/kodjodevf/mangayomi)) and our official [Discord server](https://discord.com/invite/EjfBuYahsP) are the **only official sources** for Mangayomi. Always download official releases from our GitHub repository.
-
-## Features
-
-<div align="left">
-
-Features include:
-* Reading manga, webtoons, comics, novels, animes, movies, and more.
-* Local reading of content.
-* A configurable reader with multiple viewers, reading directions and other settings.
-* Tracker support for anime and manga: [MyAnimeList](https://myanimelist.net/), [AniList](https://anilist.co/), [SIMKL](https://simkl.com/), [trakt](https://app.trakt.tv/) and [Kitsu](https://kitsu.io/) support.
-* Categories to organize your library.
-* Light and dark themes.
-* Create backups locally to read offline or to your desired cloud service.
+A personal, red-and-black spin-off of Mangayomi for reading manga and novels and watching anime.
 
 </div>
 
-## Download
-Get the app from our [releases page](https://github.com/kodjodevf/mangayomi/releases).
+## Status
 
-## iOS Sideloading Sources
-<a href="https://intradeus.github.io/http-protocol-redirector?r=altstore://source?url=https://raw.githubusercontent.com/kodjodevf/mangayomi/refs/heads/main/repo/source.json"><img alt="AltStore Source" src="repo/images/buttons/altstore_button.png" width="150"></a>
-&nbsp;
-<a href="https://intradeus.github.io/http-protocol-redirector?r=feather://source/https://raw.githubusercontent.com/kodjodevf/mangayomi/refs/heads/main/repo/source.json"><img alt="Feather Source" src="repo/images/buttons/feather_button.png" width="150"></a>
-&nbsp;
-<a href="https://intradeus.github.io/http-protocol-redirector?r=sidestore://source?url=https://raw.githubusercontent.com/kodjodevf/mangayomi/refs/heads/main/repo/source.json"><img alt="Sidestore Source" src="repo/images/buttons/sidestore_button.png" width="150"></a>
-&nbsp;
-<a href="https://raw.githubusercontent.com/kodjodevf/mangayomi/refs/heads/main/repo/source.json"><img alt="Direct URL Source" src="repo/images/buttons/url_button.png" width="150"></a>
+Early work in progress. Windows comes first; other platforms will follow once the base is solid.
 
-Note: Only future releases (> 0.5.2) will be signed (and therefore have AltStore/SideStore compatibility).
+| Branch | What it holds |
+| --- | --- |
+| `main` | The fork as it was (Mangayomi 0.9.2) |
+| `sync-0.9.97` | The final upstream Mangayomi code (0.9.97 plus its last fixes) |
+| `losat-rename` | Active work: the Losat rename on top of 0.9.97 |
 
-## Using flutter_rust_bridge
+Planned, in order:
 
-To run and build this app, you need to have
-[Flutter SDK](https://docs.flutter.dev/get-started/install)
-and [Rust toolchain](https://www.rust-lang.org/tools/install)
-installed on your system.
-You can check that your system is ready with the commands below.
-Note that all the Flutter subcomponents should be installed.
+1. Get the renamed app building on Windows
+2. New app icon
+3. Red and black theme
+4. Sidebar navigation in place of the bottom bar, with a reworked library screen
 
-```bash
-rustc --version
+## Credits
+
+Losat is built on [Mangayomi](https://github.com/kodjodevf/mangayomi) by Moustapha Kodjo Amadou and the Mangayomi contributors. The reader, player, extension system, trackers, sync and everything else that makes the app work is their work. Losat changes the name, the look and the layout.
+
+Mangayomi is licensed under the Apache License 2.0, and so is Losat. See [`LICENSE`](LICENSE).
+
+## Building on Windows
+
+You need Git, Visual Studio 2022 with the "Desktop development with C++" workload, the [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable) and the [Rust toolchain](https://www.rust-lang.org/tools/install) (stable). Windows Developer Mode must be on.
+
+```powershell
+git clone -b losat-rename https://github.com/Somekidlol/Losat.git
+cd Losat
 flutter doctor
+flutter pub get
+flutter run -d windows
 ```
-
-You also need to have the CLI tool for flutter_rust_bridge ready.
-
-```bash
-cargo install 'flutter_rust_bridge_codegen'
-```
-
-run the following command:
-
-```bash
-flutter_rust_bridge_codegen generate
-```
-
-Now you can run and build this app just like any other Flutter projects.
-
-```bash
-flutter run
-```
-
-
-
-## License
-
-    Copyright 2023 Moustapha Kodjo Amadou
-
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
-    
 
 ## Disclaimer
 
-Mangayomi is not hosting any kind of content and the developer(s) of this application does not have any affiliation with the content providers that are freely available in the internet.
+Losat does not host or include any content. Sources come from extensions that users add themselves, and the developers of this app have no affiliation with the content providers those extensions reach.
