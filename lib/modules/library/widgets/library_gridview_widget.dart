@@ -5,6 +5,7 @@ import 'package:losat/modules/library/providers/library_state_provider.dart';
 import 'package:losat/models/manga.dart';
 import 'package:losat/modules/library/widgets/continue_reader_button.dart';
 import 'package:losat/modules/manga/detail/providers/state_providers.dart';
+import 'package:losat/utils/extensions/manga_extensions.dart';
 import 'package:losat/utils/platform_utils.dart';
 import 'package:losat/modules/library/widgets/library_entry_utils.dart';
 import 'package:losat/modules/widgets/bottom_text_widget.dart';
@@ -45,6 +46,17 @@ class LibraryGridViewWidget extends StatefulWidget {
 }
 
 class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
+  /// "Ch. 5 / 80" under a title: how many chapters (episodes) are read out
+  /// of how many the series has. Null for a series with none loaded yet.
+  String? _progressLine(Manga entry) {
+    final total = entry.chapters.length;
+    if (total == 0) return null;
+    final unread = entry.unreadChaptersCount(widget.settings);
+    final read = (total - unread).clamp(0, total);
+    final unit = widget.itemType == ItemType.anime ? 'Ep.' : 'Ch.';
+    return '$unit $read / $total';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer(
@@ -54,7 +66,9 @@ class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
         );
         return GridViewWidget(
           gridSize: gridSize,
-          childAspectRatio: widget.isComfortableGrid ? 0.642 : 0.69,
+          // Losat: the comfortable tile is taller, for a two-line title
+          // and a progress line under the cover.
+          childAspectRatio: widget.isComfortableGrid ? 0.54 : 0.69,
           itemCount: widget.entriesManga.length,
           itemBuilder: (context, index) {
             final entry = widget.entriesManga[index];
@@ -70,9 +84,12 @@ class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
                     isLongPressed: widget.mangaIdsList.contains(entry.id),
                     isComfortableGrid: widget.isComfortableGrid,
                     bottomTextWidget: BottomTextWidget(
-                      maxLines: 1,
+                      maxLines: 2,
                       text: entry.name!,
                       isComfortableGrid: widget.isComfortableGrid,
+                      subtitle: widget.isComfortableGrid
+                          ? _progressLine(entry)
+                          : null,
                     ),
                     image: resolveCoverImage(entry, ref),
                     onTap: () => onTapEntry(

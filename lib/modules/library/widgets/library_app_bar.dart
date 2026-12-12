@@ -153,12 +153,28 @@ class LibraryAppBar extends ConsumerWidget implements PreferredSizeWidget {
       );
     }
 
+    // Losat: beside the side panel the bar is a count line and a search box
+    // that is always there, with the filter and the menu after it.
+    final wide = LibrarySidePanel.shownFor(context);
+    final c = context.shiori.color;
+    OutlineInputBorder searchBorder(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: color),
+    );
+
     return AppBar(
       elevation: 0,
       backgroundColor: Colors.transparent,
       // The search field has its own back button.
-      automaticallyImplyLeading: !isSearch,
-      title: isSearch
+      automaticallyImplyLeading: !isSearch && !wide,
+      title: wide
+          ? Text(
+              '${itemType.localized(l10n)} · $numberOfItems '
+                      '${numberOfItems == 1 ? 'title' : 'titles'}'
+                  .toUpperCase(),
+              style: context.shiori.text.overline.copyWith(color: c.fgMuted),
+            )
+          : isSearch
           ? null
           : Row(
               spacing: ShioriSpace.s8,
@@ -195,7 +211,36 @@ class LibraryAppBar extends ConsumerWidget implements PreferredSizeWidget {
                 ref.read(libraryUpdateProvider.notifier).requestCancel(),
             icon: const Icon(Symbols.stop_circle_rounded),
           ),
-        isSearch
+        if (wide)
+          SizedBox(
+            width: 240,
+            height: 40,
+            child: TextField(
+              controller: textEditingController,
+              onChanged: (_) => onSearchClear(),
+              style: context.shiori.text.body.copyWith(color: c.fg),
+              decoration: InputDecoration(
+                isDense: true,
+                filled: true,
+                fillColor: c.ink2,
+                hintText: MaterialLocalizations.of(context).searchFieldLabel,
+                hintStyle: context.shiori.text.body.copyWith(
+                  color: c.fgMuted,
+                ),
+                prefixIcon: Icon(
+                  Symbols.search_rounded,
+                  size: 18,
+                  color: c.fgMuted,
+                ),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                border: searchBorder(c.hairline),
+                enabledBorder: searchBorder(c.hairline),
+                focusedBorder: searchBorder(c.accent),
+              ),
+            ),
+          )
+        else
+          isSearch
             ? SeachFormTextField(
                 onChanged: (_) => onSearchClear(),
                 onPressed: () {
@@ -218,7 +263,7 @@ class LibraryAppBar extends ConsumerWidget implements PreferredSizeWidget {
                 icon: const Icon(Symbols.search_rounded),
               ),
         // Checkbox when searching library to ignore filters
-        if (isSearch)
+        if (isSearch && !wide)
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [

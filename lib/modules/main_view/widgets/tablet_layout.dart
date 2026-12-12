@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:losat/modules/main_view/nav_actions.dart';
+import 'package:losat/providers/l10n_providers.dart';
 
 class MainTabletLayout extends StatefulWidget {
   const MainTabletLayout({
@@ -334,10 +335,13 @@ class _LosatRail extends StatelessWidget {
         // Fill the window's height: left to its own height the rail floats
         // in the middle of the row.
         height: double.infinity,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              const _LosatRailLogo(),
+        child: Column(
+          children: [
+            const _LosatRailLogo(),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
               for (var i = 0; i < destinations.length; i++)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
@@ -367,8 +371,35 @@ class _LosatRail extends StatelessWidget {
                     ),
                   ),
                 ),
-            ],
-          ),
+                  ],
+                ),
+              ),
+            ),
+            // Settings, pinned to the foot of the rail.
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 12),
+              child: Tooltip(
+                message: context.l10n.settings,
+                child: Material(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => context.push('/settings'),
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: Icon(
+                        Symbols.tune_rounded,
+                        size: 22,
+                        color: c.fgMuted,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

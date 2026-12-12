@@ -9,6 +9,10 @@ class BottomTextWidget extends StatelessWidget {
   final int? maxLines;
   final Color? textColor;
   final bool? isTorrent;
+
+  /// A muted line under the title. Only drawn under the cover (the
+  /// comfortable grid), where there is room for it.
+  final String? subtitle;
   const BottomTextWidget({
     super.key,
     required this.text,
@@ -18,6 +22,7 @@ class BottomTextWidget extends StatelessWidget {
     this.maxLines = 2,
     this.textColor,
     this.isTorrent = false,
+    this.subtitle,
   });
 
   @override
@@ -31,20 +36,32 @@ class BottomTextWidget extends StatelessWidget {
           start: ShioriSpace.s4,
           bottom: ShioriSpace.s4,
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
-              child: Text(
-                text,
-                style: tokens.text.card.copyWith(
-                  fontSize: fontSize,
-                  color: textColor ?? tokens.color.fg,
-                ),
-                maxLines: lines,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.start,
+            Text(
+              text,
+              style: tokens.text.card.copyWith(
+                fontSize: fontSize,
+                color: textColor ?? tokens.color.fg,
               ),
+              maxLines: lines,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.start,
             ),
+            if (subtitle != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  subtitle!,
+                  style: tokens.text.meta.copyWith(
+                    color: tokens.color.fgMuted,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
           ],
         ),
       );

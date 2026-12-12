@@ -205,6 +205,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
   /// The settings of the build in progress, for the header's filter chips.
   late Settings _settings;
 
+  /// The library's bar of the build in progress. Beside the side panel it is
+  /// drawn in the header, under the banner, instead of across the top.
+  PreferredSizeWidget? _wideBar;
+
+  /// [_wideBar] sized for a place in a column, or nothing on a narrow window.
+  List<Widget> _wideBarRow() {
+    final bar = _wideBar;
+    if (!_sidePanel || bar == null) return const [];
+    return [SizedBox(height: bar.preferredSize.height, child: bar)];
+  }
+
   Widget _buildWithSettings(Settings settings) {
     _settings = settings;
     // On Android TV the anime library shows the dedicated rows-based home
@@ -407,8 +418,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                   );
                 }
 
-                return Scaffold(
-                  appBar: LibraryAppBar(
+                final libraryBar = LibraryAppBar(
                     itemType: widget.itemType,
                     isNotFiltering: isNotFiltering,
                     showNumbersOfItems: showNumbersOfItems,
@@ -436,7 +446,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                         setState(() => _ignoreFiltersOnSearch = val),
                     vsync: this,
                     headerCollapsed: _headerCollapsed,
-                  ),
+                  );
+                _wideBar = libraryBar;
+                return Scaffold(
+                  appBar: _sidePanel ? null : libraryBar,
                   body: _withLibraryHeader(bodyForCategory()),
                 );
               },
@@ -528,10 +541,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       return m.categories?.contains(currentCategoryId) ?? false;
     }).toList();
 
-    return DefaultTabController(
-      length: entr.length,
-      child: Scaffold(
-        appBar: LibraryAppBar(
+    final libraryBar = LibraryAppBar(
           itemType: widget.itemType,
           isNotFiltering: isNotFiltering,
           showNumbersOfItems: showNumbersOfItems,
@@ -555,7 +565,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
               setState(() => _ignoreFiltersOnSearch = val),
           vsync: this,
           headerCollapsed: _headerCollapsed,
-        ),
+        );
+    _wideBar = libraryBar;
+    return DefaultTabController(
+      length: entr.length,
+      child: Scaffold(
+        appBar: _sidePanel ? null : libraryBar,
         // A single category doesn't need the tab bar + TabBarView. The
         // TabBarView (a PageView) blocks directional d-pad focus from crossing
         // into/out of the grid - which is why the anime tab couldn't reach the
@@ -690,6 +705,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
             // series of two kinds in one action, and the navigation bar is
             // already hidden for the same reason.
             if (!selecting && !_sidePanel) NavGroupSwitcher(route: route),
+            ..._wideBarRow(),
             ActiveFilterChips(itemType: widget.itemType, settings: _settings),
             Expanded(child: body),
           ],
@@ -711,6 +727,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                 children: [
                   if (!_sidePanel) NavGroupSwitcher(route: route),
                   ContinueShelf(itemType: widget.itemType),
+                  ..._wideBarRow(),
                   ActiveFilterChips(
                     itemType: widget.itemType,
                     settings: _settings,
