@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/mass_migration/models/mass_migration_models.dart';
-import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_widgets.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/mass_migration/models/mass_migration_models.dart';
+import 'package:losat/modules/mass_migration/widgets/mass_migration_widgets.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 /// Card displaying a matched mass migration item during review.

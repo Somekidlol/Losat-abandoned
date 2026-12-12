@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/core/app_layers.dart';
+import 'package:losat/core/app_layers.dart';
 
 /// A page that counts its taps: the count lives as long as its state.
 class _Counter extends StatefulWidget {

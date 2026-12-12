@@ -8,31 +8,31 @@ import 'package:archive/archive.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/main.dart' as app;
-import 'package:mangayomi/eval/model/m_chapter.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/modules/manga/detail/providers/update_manga_detail_providers.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/services/get_detail.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
-import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
-import 'package:mangayomi/modules/manga/reader/providers/reader_controller_provider.dart';
-import 'package:mangayomi/modules/novel/novel_reader_controller_provider.dart';
-import 'package:mangayomi/modules/anime/providers/anime_player_controller_provider.dart';
-import 'package:mangayomi/modules/reader_common/mixins/chapter_controller_mixin.dart';
-import 'package:mangayomi/services/chapter_cache.dart';
-import 'package:mangayomi/services/get_chapter_pages.dart';
-import 'package:mangayomi/services/downloaded_chapter.dart';
-import 'package:mangayomi/utils/reg_exp_matcher.dart';
+import 'package:losat/main.dart' as app;
+import 'package:losat/eval/model/m_chapter.dart';
+import 'package:losat/eval/model/m_manga.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/download.dart';
+import 'package:losat/models/history.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/modules/manga/detail/providers/update_manga_detail_providers.dart';
+import 'package:losat/repositories/db_write_queue.dart';
+import 'package:losat/services/get_detail.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/modules/manga/download/providers/download_provider.dart';
+import 'package:losat/modules/manga/download/providers/download_gate.dart';
+import 'package:losat/modules/manga/reader/providers/reader_controller_provider.dart';
+import 'package:losat/modules/novel/novel_reader_controller_provider.dart';
+import 'package:losat/modules/anime/providers/anime_player_controller_provider.dart';
+import 'package:losat/modules/reader_common/mixins/chapter_controller_mixin.dart';
+import 'package:losat/services/chapter_cache.dart';
+import 'package:losat/services/get_chapter_pages.dart';
+import 'package:losat/services/downloaded_chapter.dart';
+import 'package:losat/utils/reg_exp_matcher.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
@@ -51,7 +51,7 @@ Future<File> _archive(Directory root, String name) async {
   final file = File(
     p.join(
       root.path,
-      'Mangayomi',
+      'Losat',
       'downloads',
       'Manga',
       'Fixture (EN)',
@@ -72,7 +72,7 @@ Future<File> _page(Directory root, String name) async {
   final file = File(
     p.join(
       root.path,
-      'Mangayomi',
+      'Losat',
       'downloads',
       'Manga',
       'Fixture (EN)',

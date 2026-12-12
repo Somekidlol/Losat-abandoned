@@ -9,15 +9,15 @@ String? startupErrorHint(String error) {
   // operation for a read flag it does not pass (#652).
   if (error.contains('MdbxError (15)') ||
       error.contains('Block device required')) {
-    return 'The disk holding Mangayomi\'s data is shared over NFS, and its '
+    return 'The disk holding Losat\'s data is shared over NFS, and its '
         'database cannot open on a shared disk. Stop sharing that disk '
         '(remove it from /etc/exports, or run "sudo nfsd disable" if nothing '
-        'else needs it), then open Mangayomi again.';
+        'else needs it), then open Losat again.';
   }
   if (error.contains('MdbxError (13)') || error.contains('Permission denied')) {
-    return 'Mangayomi is not allowed to open its data folder. Check that '
+    return 'Losat is not allowed to open its data folder. Check that '
         'your user owns that folder and can write to it, then open '
-        'Mangayomi again.';
+        'Losat again.';
   }
   return null;
 }

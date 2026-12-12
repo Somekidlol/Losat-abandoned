@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:losat/models/settings.dart';
 
 /// Restore and sync both read settings back from decoded JSON, where every
 /// list is a List<dynamic>. The source filters were assigned as is, so any

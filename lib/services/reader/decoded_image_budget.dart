@@ -1,7 +1,7 @@
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 /// Bounds the memory held by decoded page images (`UChapDataPreload.decodedImage`).
 ///

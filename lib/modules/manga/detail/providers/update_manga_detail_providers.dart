@@ -1,1 +1,1 @@
-export 'package:mangayomi/services/update_manga_detail_providers.dart';
+export 'package:losat/services/update_manga_detail_providers.dart';

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/modules/reader_common/providers/chapter_display.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/modules/reader_common/providers/chapter_display.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 /// The series and the chapter or episode being opened, for the bar of a

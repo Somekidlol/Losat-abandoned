@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/services/discovery/media_lookup_context.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/services/discovery/media_lookup_context.dart';
 
 Manga _manga({
   required String name,

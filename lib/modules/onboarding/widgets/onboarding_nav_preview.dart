@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/providers/l10n_providers.dart';
 
 /// A small drawing of the navigation bar the current choice would produce.
 ///

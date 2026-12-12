@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
-import 'package:mangayomi/modules/manga/reader/utils/reader_page_index_math.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/modules/manga/reader/u_chap_data_preload.dart';
+import 'package:losat/modules/manga/reader/utils/reader_page_index_math.dart';
 
 // Standalone functions mimicking the exact mathematical logic used in ReaderView and ImageViewWebtoon
 

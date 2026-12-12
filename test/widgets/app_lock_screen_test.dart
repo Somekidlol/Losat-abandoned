@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/core/app_layers.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/modules/more/settings/security/app_lock_screen.dart';
-import 'package:mangayomi/providers/security_state_provider.dart';
+import 'package:losat/core/app_layers.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/l10n_delegates.dart';
+import 'package:losat/modules/more/settings/security/app_lock_screen.dart';
+import 'package:losat/providers/security_state_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 

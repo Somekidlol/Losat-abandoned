@@ -2549,7 +2549,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tracked => '트래킹됨';
 
   @override
-  String get auth_unlock_msg => 'Mangayomi 잠금을 해제하려면 인증하세요';
+  String get auth_unlock_msg => 'Losat 잠금을 해제하려면 인증하세요';
 
   @override
   String get app_locked => 'Mangayomi가 잠겨있습니다';
@@ -3367,7 +3367,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get error_reports_extension_failure =>
-      '이 오류는 Mangayomi 앱이 아닌 확장 프로그램에서 발생했습니다. 확장 프로그램은 설치한 저장소의 관리자가 유지보수하므로 해당 저장소에 수정 요청을 해야 합니다. 소스 이름과 열려던 항목에 대한 세부 정보를 제공하면 유용합니다.';
+      '이 오류는 Losat 앱이 아닌 확장 프로그램에서 발생했습니다. 확장 프로그램은 설치한 저장소의 관리자가 유지보수하므로 해당 저장소에 수정 요청을 해야 합니다. 소스 이름과 열려던 항목에 대한 세부 정보를 제공하면 유용합니다.';
 
   @override
   String get error_reports_already_reported => '이미 보고됨';
@@ -3724,7 +3724,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get genre_rows => '장르별 행';
 
   @override
-  String get share_backup_file => 'Mangayomi 백업 공유';
+  String get share_backup_file => 'Losat 백업 공유';
 
   @override
   String get close => '닫기';

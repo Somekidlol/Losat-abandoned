@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/modules/more/about/providers/check_for_update.dart';
-import 'package:mangayomi/modules/more/about/providers/download_file_screen.dart';
-import 'package:mangayomi/modules/more/about/providers/release_notes.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/l10n_delegates.dart';
+import 'package:losat/modules/more/about/providers/check_for_update.dart';
+import 'package:losat/modules/more/about/providers/download_file_screen.dart';
+import 'package:losat/modules/more/about/providers/release_notes.dart';
 import 'package:shiori/shiori.dart';
 
 const _apk = UpdateAsset(
-  'https://example.org/Mangayomi-v0.7.0-android-arm64-v8a.apk',
+  'https://example.org/Losat-v0.7.0-android-arm64-v8a.apk',
   size: 55066029,
 );
 

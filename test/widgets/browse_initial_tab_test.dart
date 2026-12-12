@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/browse/browse_screen.dart';
-import 'package:mangayomi/modules/browse/providers/browse_initial_tab_provider.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/browse/browse_screen.dart';
+import 'package:losat/modules/browse/providers/browse_initial_tab_provider.dart';
 
 void main() {
   testWidgets('a requested tab is cleared after the frame, not during it', (

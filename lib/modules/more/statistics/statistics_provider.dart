@@ -1,8 +1,8 @@
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/download_repository.dart';
+import 'package:losat/repositories/history_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'statistics_provider.g.dart';
 

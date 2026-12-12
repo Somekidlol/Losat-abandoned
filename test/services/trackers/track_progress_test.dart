@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/services/trackers/track_progress.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/services/trackers/track_progress.dart';
 
 Track _track({
   TrackStatus status = TrackStatus.reading,

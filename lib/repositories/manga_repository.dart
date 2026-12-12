@@ -1,22 +1,22 @@
 import 'dart:async';
 
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/repositories/changed_part_repository.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/changed.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:losat/repositories/changed_part_repository.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/models/changed.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/download.dart';
+import 'package:losat/models/history.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/db_write_queue.dart';
+import 'package:losat/repositories/history_repository.dart';
+import 'package:losat/repositories/track_repository.dart';
+import 'package:losat/repositories/update_repository.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
 
 class MangaRepository {
   Manga getById(int id) => isar.mangas.getSync(id)!;
@@ -97,9 +97,9 @@ class MangaRepository {
       .filter()
       .sourceEqualTo("local")
       .or()
-      .linkContains("Mangayomi/local")
+      .linkContains("Losat/local")
       .or()
-      .linkContains("Mangayomi\\local")
+      .linkContains("Losat\\local")
       .findAll();
 
   List<Manga?> getAllByIds(List<int> ids) => isar.mangas.getAllSync(ids);
@@ -159,9 +159,9 @@ class MangaRepository {
         (q) => q
             .sourceEqualTo("local")
             .or()
-            .linkContains("Mangayomi/local")
+            .linkContains("Losat/local")
             .or()
-            .linkContains("Mangayomi\\local"),
+            .linkContains("Losat\\local"),
       )
       .sortByDateAddedDesc()
       .offset(offset)
@@ -179,9 +179,9 @@ class MangaRepository {
         (q) => q
             .sourceEqualTo("local")
             .or()
-            .linkContains("Mangayomi/local")
+            .linkContains("Losat/local")
             .or()
-            .linkContains("Mangayomi\\local"),
+            .linkContains("Losat\\local"),
       )
       .sortByName()
       .offset(offset)
@@ -200,9 +200,9 @@ class MangaRepository {
         (q) => q
             .sourceEqualTo("local")
             .or()
-            .linkContains("Mangayomi/local")
+            .linkContains("Losat/local")
             .or()
-            .linkContains("Mangayomi\\local"),
+            .linkContains("Losat\\local"),
       )
       .nameContains(query, caseSensitive: false)
       .offset(offset)

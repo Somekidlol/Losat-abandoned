@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/proto/mihon_extension_store.pb.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/proto/mihon_extension_store.pb.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/utils/log/logger.dart';
+import 'package:losat/utils/error_toast.dart';
 
 class ExtensionStoreFetchResult {
   final String name;
@@ -521,7 +521,7 @@ class ExtensionStoreService {
           continue;
         }
 
-        // Native Mangayomi source or other supported JSON source
+        // Native Losat source or other supported JSON source
         try {
           final src = Source.fromJson(e);
           if (src.name != null && src.name!.isNotEmpty) {

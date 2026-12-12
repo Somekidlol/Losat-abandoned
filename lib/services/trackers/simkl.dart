@@ -2,21 +2,21 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_qjs/quickjs/ffi.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:losat/services/external_browser.dart';
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/track_preference.dart';
-import 'package:mangayomi/models/track_search.dart';
-import 'package:mangayomi/models/oauth.dart';
-import 'package:mangayomi/providers/track_providers.dart';
-import 'package:mangayomi/services/http/m_client.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/models/track_preference.dart';
+import 'package:losat/models/track_search.dart';
+import 'package:losat/models/oauth.dart';
+import 'package:losat/providers/track_providers.dart';
+import 'package:losat/services/http/m_client.dart';
 
 import 'base_tracker.dart';
 import 'tracker_account.dart';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/utils/error_toast.dart';
 part 'simkl.g.dart';
 
 /// Which Simkl library a mangayomi library maps to.

@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:archive/archive_io.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/services/archive_reader/models/models.dart';
-import 'package:mangayomi/src/rust/api/rar.dart';
-import 'package:mangayomi/utils/downloaded_page_file.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/services/archive_reader/models/models.dart';
+import 'package:losat/src/rust/api/rar.dart';
+import 'package:losat/utils/downloaded_page_file.dart';
+import 'package:losat/utils/error_toast.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path/path.dart' as p;
 part 'archive_reader_providers.g.dart';

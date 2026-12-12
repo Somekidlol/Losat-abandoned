@@ -1,1 +1,1 @@
-export 'package:mangayomi/providers/pure_black_dark_mode_state_provider.dart';
+export 'package:losat/providers/pure_black_dark_mode_state_provider.dart';

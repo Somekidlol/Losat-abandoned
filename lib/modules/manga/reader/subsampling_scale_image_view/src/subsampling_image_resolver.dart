@@ -5,11 +5,11 @@ import 'dart:ui' as ui;
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/utils/avif.dart';
-import 'package:mangayomi/utils/downloaded_page_file.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/services/http/custom_extended_image_provider.dart';
+import 'package:losat/utils/avif.dart';
+import 'package:losat/utils/downloaded_page_file.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/utils/log/logger.dart';
+import 'package:losat/services/http/custom_extended_image_provider.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 

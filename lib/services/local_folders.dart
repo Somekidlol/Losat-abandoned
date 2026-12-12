@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/services/local_directory_resolver.dart';
-import 'package:mangayomi/utils/localized_message.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/services/local_directory_resolver.dart';
+import 'package:losat/utils/localized_message.dart';
 import 'package:path/path.dart' as p;
 import 'package:shiori/shiori.dart';
 

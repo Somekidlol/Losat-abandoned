@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/main.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:losat/main.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/repositories/manga_repository.dart';
 
 void main() {
   late Directory directory;

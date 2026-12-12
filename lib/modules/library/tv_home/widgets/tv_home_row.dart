@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
+import 'package:losat/models/manga.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
-import 'package:mangayomi/modules/library/tv_home/tv_home_layout.dart';
-import 'package:mangayomi/modules/library/tv_home/widgets/tv_home_card.dart';
+import 'package:losat/modules/library/tv_home/tv_home_layout.dart';
+import 'package:losat/modules/library/tv_home/widgets/tv_home_card.dart';
 
 /// A titled horizontal row of cover cards, sized by the current density scale.
 class TvHomeRow extends ConsumerWidget {

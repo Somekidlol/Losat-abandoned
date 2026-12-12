@@ -3,27 +3,27 @@
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/track_preference.dart';
-import 'package:mangayomi/modules/library/widgets/search_text_form_field.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/modules/manga/detail/providers/track_state_providers.dart';
-import 'package:mangayomi/modules/tracker_library/tracker_library_section.dart';
-import 'package:mangayomi/modules/tracker_library/tracker_library_title.dart';
-import 'package:mangayomi/modules/tracker_library/tracker_section_screen.dart';
-import 'package:mangayomi/modules/tracker_library/tracker_sections_builder.dart';
-import 'package:mangayomi/modules/tracker_library/tracker_switch_dialog.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/repositories/tracker_library_cache_repository.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/models/track_preference.dart';
+import 'package:losat/modules/library/widgets/search_text_form_field.dart';
+import 'package:losat/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:losat/modules/manga/detail/providers/track_state_providers.dart';
+import 'package:losat/modules/tracker_library/tracker_library_section.dart';
+import 'package:losat/modules/tracker_library/tracker_library_title.dart';
+import 'package:losat/modules/tracker_library/tracker_section_screen.dart';
+import 'package:losat/modules/tracker_library/tracker_sections_builder.dart';
+import 'package:losat/modules/tracker_library/tracker_switch_dialog.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/repositories/track_repository.dart';
+import 'package:losat/repositories/tracker_library_cache_repository.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/item_type_localization.dart';
 import 'package:shiori/shiori.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
-export 'package:mangayomi/models/track.dart' show TrackerProviders;
+export 'package:losat/models/track.dart' show TrackerProviders;
 
 class TrackerLibraryScreen extends ConsumerStatefulWidget {
   final String? presetInput;

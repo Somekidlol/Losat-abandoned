@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:mangayomi/utils/avif.dart';
-import 'package:mangayomi/utils/reg_exp_matcher.dart';
+import 'package:losat/utils/avif.dart';
+import 'package:losat/utils/reg_exp_matcher.dart';
 import 'package:path/path.dart' as p;
 
 /// Every extension a downloaded page might legitimately be saved under.

@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/modules/widgets/floating_nav_bar.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
+import 'package:losat/modules/widgets/floating_nav_bar.dart';
+import 'package:losat/utils/extensions/build_context_extensions.dart';
 
 class MainMobileBottomNavigation extends StatelessWidget {
   const MainMobileBottomNavigation({

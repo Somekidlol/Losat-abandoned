@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/crash_report.dart';
-import 'package:mangayomi/utils/window_geometry.dart';
+import 'package:losat/services/crash_report.dart';
+import 'package:losat/utils/window_geometry.dart';
 
 /// The window as the `window_manager` plugin reports it, and what was asked
 /// of it.

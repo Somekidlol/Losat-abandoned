@@ -7,20 +7,20 @@ import 'dart:math';
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/repositories/settings_repository.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_qjs/quickjs/ffi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riv;
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/custom_button.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/anime/providers/anime_player_controller_provider.dart';
-import 'package:mangayomi/modules/anime/utils/mpv_subtitle_options.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/repositories/custom_button_repository.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/custom_button.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/anime/providers/anime_player_controller_provider.dart';
+import 'package:losat/modules/anime/utils/mpv_subtitle_options.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/repositories/custom_button_repository.dart';
 import 'package:media_kit/generated/libmpv/bindings.dart' as generated;
 import 'package:media_kit/media_kit.dart';
 import 'package:numberpicker/numberpicker.dart';
@@ -28,7 +28,7 @@ import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:shiori/shiori.dart';
 
-/// Encapsulates libmpv property observation, Aniyomi/Mangayomi Lua script IPC,
+/// Encapsulates libmpv property observation, Aniyomi/Losat Lua script IPC,
 /// custom button script generation, and subtitle property synchronization.
 mixin AnimeMpvBridgeMixin<T extends riv.ConsumerStatefulWidget>
     on riv.ConsumerState<T> {

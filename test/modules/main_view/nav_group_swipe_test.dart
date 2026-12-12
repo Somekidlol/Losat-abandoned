@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/modules/main_view/nav_groups.dart';
-import 'package:mangayomi/modules/main_view/widgets/nav_group_swipe.dart';
+import 'package:losat/modules/main_view/nav_groups.dart';
+import 'package:losat/modules/main_view/widgets/nav_group_swipe.dart';
 
 class _Grouping extends NavGroupingState {
   @override

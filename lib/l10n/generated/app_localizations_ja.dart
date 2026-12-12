@@ -3385,7 +3385,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboarding_language_body =>
-      'Mangayomi はこの言語で表示されます。あとで「外観」から変更できます。';
+      'Losat はこの言語で表示されます。あとで「外観」から変更できます。';
 
   @override
   String get onboarding_nav_grouped_body =>
@@ -3712,7 +3712,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get genre_rows => 'ジャンルの行';
 
   @override
-  String get share_backup_file => 'Mangayomi のバックアップを共有';
+  String get share_backup_file => 'Losat のバックアップを共有';
 
   @override
   String get close => '閉じる';

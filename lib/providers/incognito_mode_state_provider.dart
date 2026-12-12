@@ -1,4 +1,4 @@
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:losat/repositories/settings_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'incognito_mode_state_provider.g.dart';
 

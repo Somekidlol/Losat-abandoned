@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/manga/reader/utils/reader_motion.dart';
+import 'package:losat/modules/manga/reader/utils/reader_motion.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:losat/models/settings.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
 /// Service for handling page navigation in the manga reader.

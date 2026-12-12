@@ -1,20 +1,20 @@
 import 'dart:convert';
 
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/eval/model/filter.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/eval/aidoku/service.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/isolate_service.dart';
-import 'package:mangayomi/services/extension_store_service.dart';
-import 'package:mangayomi/services/extension_update.dart';
+import 'package:losat/eval/model/filter.dart';
+import 'package:losat/eval/model/source_preference.dart';
+import 'package:losat/repositories/source_repository.dart';
+import 'package:losat/eval/aidoku/service.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/services/isolate_service.dart';
+import 'package:losat/services/extension_store_service.dart';
+import 'package:losat/services/extension_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/utils/log/logger.dart';
+import 'package:losat/utils/error_toast.dart';
 
 /// The extensions [repo] lists for [itemType] that this version of the app
 /// can run.

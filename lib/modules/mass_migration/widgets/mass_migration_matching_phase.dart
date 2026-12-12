@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/mass_migration/models/mass_migration_models.dart';
-import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_widgets.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/language.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/mass_migration/models/mass_migration_models.dart';
+import 'package:losat/modules/mass_migration/widgets/mass_migration_widgets.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/language.dart';
 import 'package:shiori/shiori.dart';
 
 /// Progress view during the match discovery phase of mass migration.

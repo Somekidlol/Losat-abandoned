@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 import 'tv_key_utils.dart';

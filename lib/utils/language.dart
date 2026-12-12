@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/providers/l10n_providers.dart';
 
 /// [completeLanguageName] for the interface: a language under its own name
 /// ("Français"), and the sources that cover them all in the app's language,

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/modules/library/tv_home/tv_home_layout.dart';
+import 'package:losat/modules/library/tv_home/tv_home_layout.dart';
 
 /// Shown when the anime library is empty — carries a *focusable* action so the
 /// content always has a focus target (otherwise the empty home traps the d-pad

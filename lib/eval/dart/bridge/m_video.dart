@@ -1,6 +1,6 @@
 import 'package:d4rt/d4rt.dart';
-import 'package:mangayomi/eval/dart/bridge/bridge_cast.dart';
-import 'package:mangayomi/models/video.dart';
+import 'package:losat/eval/dart/bridge/bridge_cast.dart';
+import 'package:losat/models/video.dart';
 
 class MVideoBridge {
   final mVideoBridgedClass = BridgedClass(

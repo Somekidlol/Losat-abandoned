@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/category.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/models/category.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/repositories/db_write_queue.dart';
 
 class CategoryRepository {
   Category? findById(int id) => isar.categorys.getSync(id);

@@ -9,21 +9,21 @@
 // can arrive even when the local copy is already newer) and leaves it to
 // the caller - which already deals in Riverpod state - to decide what to
 // invalidate.
-import 'package:mangayomi/models/category.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
-import 'package:mangayomi/services/sync/sync_wire_types.dart';
+import 'package:losat/models/category.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/history.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/repositories/category_repository.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/history_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/repositories/track_repository.dart';
+import 'package:losat/repositories/update_repository.dart';
+import 'package:losat/services/sync/sync_wire_types.dart';
 
 class SyncEntityApplier {
   const SyncEntityApplier();

@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 /// Says, on desktop, that Mihon extensions need the extension server, and
 /// leads to it; in the offline tone, the one for "something is missing".

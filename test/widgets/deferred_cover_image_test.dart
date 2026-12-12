@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/widgets/deferred_cover_image.dart';
+import 'package:losat/modules/widgets/deferred_cover_image.dart';
 
 void main() {
   testWidgets('a scroll ending during layout rebuilds after the frame', (

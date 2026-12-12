@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/widgets/error_state.dart';
+import 'package:losat/modules/widgets/error_state.dart';
 
 /// An error where a screen has nothing to offer but the cause: the shared
 /// [ErrorState], with a readable line and the technical detail demoted.

@@ -3,9 +3,9 @@ import 'dart:typed_data';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
-import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
-import 'package:mangayomi/modules/widgets/cover_view_widget.dart';
+import 'package:losat/modules/library/widgets/library_entry_utils.dart';
+import 'package:losat/modules/widgets/bottom_text_widget.dart';
+import 'package:losat/modules/widgets/cover_view_widget.dart';
 import 'package:shiori/shiori.dart';
 
 // A 1×1 transparent PNG, so the cover takes its image branch without a

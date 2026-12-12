@@ -1,8 +1,8 @@
-import 'package:mangayomi/models/manga.dart';
+import 'package:losat/models/manga.dart';
 
-/// A destination in Mangayomi's installed-source search.
+/// A destination in Losat's installed-source search.
 ///
-/// Discovery providers may return seasons and episodes, but Mangayomi opens
+/// Discovery providers may return seasons and episodes, but Losat opens
 /// those through their parent title. Keeping that decision with the result
 /// prevents the UI from guessing which library or query to use.
 final class SearchTarget {

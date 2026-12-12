@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/page.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/utils/extensions/others.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/page.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/utils/extensions/others.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/utils/log/logger.dart';
 
 /// Service managing the disk cache for chapter page lists
 ///

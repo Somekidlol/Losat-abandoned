@@ -1,16 +1,16 @@
 import 'dart:convert';
 
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/models/category.dart';
-import 'package:mangayomi/models/changed.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/repositories/sync_preference_repository.dart';
+import 'package:losat/models/category.dart';
+import 'package:losat/models/changed.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/history.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/repositories/db_write_queue.dart';
+import 'package:losat/repositories/sync_preference_repository.dart';
 
 // The sync engine's local outbox: one row per pending change to push on the
 // next sync. [writeTxn] on the write methods below mirrors the original

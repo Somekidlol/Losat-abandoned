@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/novel/novel_reader_controller_provider.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/app_font_family.dart';
-import 'package:mangayomi/modules/novel/utils/novel_reader_fonts.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/modules/novel/widgets/novel_settings_controls.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/novel/novel_reader_controller_provider.dart';
+import 'package:losat/modules/more/settings/appearance/providers/app_font_family.dart';
+import 'package:losat/modules/novel/utils/novel_reader_fonts.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/modules/novel/widgets/novel_settings_controls.dart';
 
 class ReaderSettingsTab extends ConsumerStatefulWidget {
   final NovelReaderController? readerController;

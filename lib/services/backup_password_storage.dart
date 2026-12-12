@@ -1,5 +1,5 @@
-import 'package:mangayomi/services/secure_storage.dart';
-import 'package:mangayomi/repositories/backup_password_repository.dart';
+import 'package:losat/services/secure_storage.dart';
+import 'package:losat/repositories/backup_password_repository.dart';
 
 /// Thrown by [BackupPasswordStorage.save] when the OS-backed secure storage
 /// (Keychain / Keystore / Credential Manager / libsecret) isn't available -

@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
-import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
-import 'package:mangayomi/modules/library/widgets/category_selection_dialog.dart';
-import 'package:mangayomi/modules/widgets/cover_view_widget.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/library/widgets/library_entry_utils.dart';
+import 'package:losat/modules/widgets/bottom_text_widget.dart';
+import 'package:losat/modules/library/widgets/category_selection_dialog.dart';
+import 'package:losat/modules/widgets/cover_view_widget.dart';
 
 /// A cover card: reuses [CoverViewWidget] (focus ring + badges) and scrolls
 /// itself into view when focused (focus drives scroll). Select → detail.

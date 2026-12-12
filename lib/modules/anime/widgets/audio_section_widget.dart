@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/modules/anime/utils/audio_track_label.dart';
-import 'package:mangayomi/modules/anime/utils/video_prefs.dart';
-import 'package:mangayomi/modules/anime/widgets/unified_settings_sheet.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/modules/anime/utils/audio_track_label.dart';
+import 'package:losat/modules/anime/utils/video_prefs.dart';
+import 'package:losat/modules/anime/widgets/unified_settings_sheet.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:media_kit/media_kit.dart';
 
 /// The player settings sheet's "audio" section: the audio delay, then one row

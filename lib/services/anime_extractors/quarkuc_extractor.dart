@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/models/video.dart';
-import 'package:mangayomi/services/http/m_client.dart';
+import 'package:losat/models/video.dart';
+import 'package:losat/services/http/m_client.dart';
 
 enum CloudDriveType { quark, uc }
 

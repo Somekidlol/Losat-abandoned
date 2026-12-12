@@ -3,15 +3,15 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/modules/updates/widgets/update_chapter_list_tile_widget.dart';
-import 'package:mangayomi/modules/widgets/deferred_cover_image.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/headers.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/modules/updates/widgets/update_chapter_list_tile_widget.dart';
+import 'package:losat/modules/widgets/deferred_cover_image.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/cached_network.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/headers.dart';
 import 'package:shiori/shiori.dart';
 
 /// One series' new chapters on one day.

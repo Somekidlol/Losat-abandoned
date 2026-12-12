@@ -1,5 +1,5 @@
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/repositories/manga_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'calendar_provider.g.dart';
 

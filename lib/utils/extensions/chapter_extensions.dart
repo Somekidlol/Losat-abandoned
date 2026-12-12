@@ -2,21 +2,21 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/providers/track_state_providers.dart';
-import 'package:mangayomi/services/local_folders.dart';
-import 'package:mangayomi/router/push_router.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
-import 'package:mangayomi/providers/track_providers.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
-import 'package:mangayomi/services/download_manager/m_downloader.dart';
-import 'package:mangayomi/utils/chapter_recognition.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:losat/repositories/download_repository.dart';
+import 'package:losat/repositories/track_repository.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/providers/track_state_providers.dart';
+import 'package:losat/services/local_folders.dart';
+import 'package:losat/router/push_router.dart';
+import 'package:losat/utils/extensions/manga_extensions.dart';
+import 'package:losat/providers/track_providers.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/services/download_manager/download_isolate_pool.dart';
+import 'package:losat/services/download_manager/m_downloader.dart';
+import 'package:losat/utils/chapter_recognition.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
 import 'package:path/path.dart' as p;
 
 extension ChapterExtension on Chapter {

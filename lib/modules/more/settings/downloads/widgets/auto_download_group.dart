@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/category.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/more/settings/downloads/providers/downloads_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
+import 'package:losat/models/category.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/more/settings/downloads/providers/downloads_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/category_repository.dart';
 import 'package:shiori/shiori.dart';
 
 /// Downloads that start on their own: the new chapters a library update

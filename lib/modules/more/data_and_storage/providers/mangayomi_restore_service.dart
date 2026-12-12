@@ -1,33 +1,33 @@
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/models/category.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/custom_button.dart';
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/track_preference.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/backup_format.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/restore_invalidation.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/custom_button_repository.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/restore_repository.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/repositories/source_preference_repository.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
+import 'package:losat/eval/model/source_preference.dart';
+import 'package:losat/models/category.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/custom_button.dart';
+import 'package:losat/models/download.dart';
+import 'package:losat/models/history.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/models/track_preference.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/modules/more/data_and_storage/providers/backup_format.dart';
+import 'package:losat/modules/more/data_and_storage/providers/restore_invalidation.dart';
+import 'package:losat/repositories/category_repository.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/custom_button_repository.dart';
+import 'package:losat/repositories/download_repository.dart';
+import 'package:losat/repositories/history_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/repositories/restore_repository.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/repositories/source_preference_repository.dart';
+import 'package:losat/repositories/source_repository.dart';
+import 'package:losat/repositories/track_repository.dart';
+import 'package:losat/repositories/update_repository.dart';
 
-/// Service responsible for restoring Mangayomi native JSON backups.
+/// Service responsible for restoring Losat native JSON backups.
 class MangayomiRestoreService {
   const MangayomiRestoreService._();
 

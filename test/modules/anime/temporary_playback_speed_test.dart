@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/anime/utils/temporary_playback_speed.dart';
+import 'package:losat/modules/anime/utils/temporary_playback_speed.dart';
 
 void main() {
   test('moving up selects faster temporary playback speeds', () {

@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/repositories/changed_part_repository.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/changed.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:losat/eval/model/source_preference.dart';
+import 'package:losat/repositories/changed_part_repository.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/models/changed.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/repositories/db_write_queue.dart';
 
 class SourceRepository {
   Source? getById(int id) => isar.sources.getSync(id);

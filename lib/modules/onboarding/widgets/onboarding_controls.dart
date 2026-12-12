@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/modules/widgets/tv_pill.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/modules/widgets/tv_pill.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 /// A row of choices that works under a thumb and under a d-pad.
 ///

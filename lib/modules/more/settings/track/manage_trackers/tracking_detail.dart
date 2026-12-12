@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/track_preference.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/tracker_widget.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/models/track_preference.dart';
+import 'package:losat/modules/manga/detail/widgets/tracker_widget.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/track_repository.dart';
+import 'package:losat/utils/constant.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
 class TrackingDetail extends StatefulWidget {

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/anime/widgets/mobile_player_controls_layout.dart';
-import 'package:mangayomi/modules/anime/widgets/mobile_seek_indicator.dart';
+import 'package:losat/modules/anime/widgets/mobile_player_controls_layout.dart';
+import 'package:losat/modules/anime/widgets/mobile_seek_indicator.dart';
 
 void main() {
   const surfaceSize = Size(320, 568);

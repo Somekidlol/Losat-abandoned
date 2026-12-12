@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/services/extension_update.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/fetch_item_sources.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/repositories/source_repository.dart';
+import 'package:losat/services/extension_update.dart';
+import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/fetch_item_sources.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/services/external_browser.dart';
 
 /// How many sources each repository offers, by its index URL; follows the
 /// sources as a refresh adds or drops some.

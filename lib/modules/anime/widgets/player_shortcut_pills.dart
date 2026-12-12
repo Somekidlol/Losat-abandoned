@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/anime/utils/temporary_playback_speed.dart';
-import 'package:mangayomi/models/video.dart' as vid;
-import 'package:mangayomi/modules/anime/providers/anime_player_controller_provider.dart';
-import 'package:mangayomi/modules/anime/utils/audio_track_label.dart';
-import 'package:mangayomi/modules/anime/utils/player_labels.dart';
-import 'package:mangayomi/modules/anime/utils/video_prefs.dart';
-import 'package:mangayomi/modules/anime/widgets/unified_settings_sheet.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/modules/anime/utils/temporary_playback_speed.dart';
+import 'package:losat/models/video.dart' as vid;
+import 'package:losat/modules/anime/providers/anime_player_controller_provider.dart';
+import 'package:losat/modules/anime/utils/audio_track_label.dart';
+import 'package:losat/modules/anime/utils/player_labels.dart';
+import 'package:losat/modules/anime/utils/video_prefs.dart';
+import 'package:losat/modules/anime/widgets/unified_settings_sheet.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:media_kit/media_kit.dart';
 
 /// The pills [PlayerShortcutPills] can show.

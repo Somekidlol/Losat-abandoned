@@ -7,13 +7,13 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/main.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/anime/utils/video_filters.dart';
-import 'package:mangayomi/modules/anime/widgets/video_filters_section.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/l10n_delegates.dart';
+import 'package:losat/main.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/anime/utils/video_filters.dart';
+import 'package:losat/modules/anime/widgets/video_filters_section.dart';
 import 'package:shiori/shiori.dart';
 
 void main() {

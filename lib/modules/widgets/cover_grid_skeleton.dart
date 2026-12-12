@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/widgets/gridview_widget.dart';
+import 'package:losat/modules/widgets/gridview_widget.dart';
 import 'package:shiori/shiori.dart';
 
 /// Placeholder grid shown while a page of covers is loading.

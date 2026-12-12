@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/anime/utils/player_shortcuts.dart';
-import 'package:mangayomi/modules/reader_common/mixins/reader_gestures.dart';
-import 'package:mangayomi/modules/reader_common/key_bindings.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_state_provider.dart';
-import 'package:mangayomi/modules/widgets/keyboard_shortcuts_dialog.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/modules/anime/utils/player_shortcuts.dart';
+import 'package:losat/modules/reader_common/mixins/reader_gestures.dart';
+import 'package:losat/modules/reader_common/key_bindings.dart';
+import 'package:losat/modules/more/settings/player/providers/player_state_provider.dart';
+import 'package:losat/modules/widgets/keyboard_shortcuts_dialog.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:shiori/shiori.dart';
 
 /// The reader's and the player's keys, each rebound in place: tap a row,

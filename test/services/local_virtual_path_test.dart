@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/services/local_folders.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/services/local_folders.dart';
 
 void main() {
   const documents =

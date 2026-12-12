@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/onboarding/widgets/onboarding_controls.dart';
-import 'package:mangayomi/modules/onboarding/widgets/onboarding_local_folder_section.dart';
-import 'package:mangayomi/modules/onboarding/widgets/onboarding_nav_preview.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/onboarding/widgets/onboarding_controls.dart';
+import 'package:losat/modules/onboarding/widgets/onboarding_local_folder_section.dart';
+import 'package:losat/modules/onboarding/widgets/onboarding_nav_preview.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:shiori/shiori.dart';
 
 /// Formats the display name for a library [ItemType].

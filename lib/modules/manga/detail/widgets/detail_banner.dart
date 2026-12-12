@@ -3,11 +3,11 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
-import 'package:mangayomi/utils/headers.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/utils/cached_network.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/extensions/build_context_extensions.dart';
+import 'package:losat/utils/headers.dart';
 
 /// The collapsing header banner behind the detail page's app bar: the
 /// manga's cover, scrimmed to fade into the scaffold background, hidden

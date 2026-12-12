@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/modules/reader_common/mixins/chapter_controller_mixin.dart';
-import 'package:mangayomi/modules/reader_common/providers/chapter_display.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/utils/chapter_gaps.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/modules/reader_common/mixins/chapter_controller_mixin.dart';
+import 'package:losat/modules/reader_common/providers/chapter_display.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/utils/chapter_gaps.dart';
 import 'package:shiori/shiori.dart';
 
 /// Before [reader] goes on to [next]: when that skips chapter numbers no

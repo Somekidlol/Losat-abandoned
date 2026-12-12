@@ -5,8 +5,8 @@ import 'dart:isolate';
 
 import 'package:archive/archive.dart';
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/modules/more/settings/browse/extension_server/extension_server_release.dart';
-import 'package:mangayomi/modules/more/settings/browse/extension_server/extension_server_utils.dart';
+import 'package:losat/modules/more/settings/browse/extension_server/extension_server_release.dart';
+import 'package:losat/modules/more/settings/browse/extension_server/extension_server_utils.dart';
 import 'package:path/path.dart' as path;
 
 /// Service for checking and downloading M-Extension-Server releases from GitHub.

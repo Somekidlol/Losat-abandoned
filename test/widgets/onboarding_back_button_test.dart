@@ -2,16 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/library/providers/file_scanner.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/onboarding/onboarding_screen.dart';
-import 'package:mangayomi/modules/main_view/nav_groups.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/l10n_delegates.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/library/providers/file_scanner.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/onboarding/onboarding_screen.dart';
+import 'package:losat/modules/main_view/nav_groups.dart';
+import 'package:losat/providers/l10n_providers.dart';
 
 /// Mounted the way main.dart mounts it: from the builder of a routed app, so
 /// there is a real Router and a real back button dispatcher above it. A plain
@@ -62,7 +62,7 @@ void main() {
     // Past the language, onto the libraries.
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to Mangayomi'), findsOneWidget);
+    expect(find.text('Welcome to Losat'), findsOneWidget);
 
     await systemBack(tester);
     expect(find.text('Choose your language'), findsOneWidget);

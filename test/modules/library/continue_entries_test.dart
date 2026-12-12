@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/library/widgets/continue_shelf.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/history.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/library/widgets/continue_shelf.dart';
 
 Manga _manga(int id, {bool favorite = true}) => Manga(
   source: 's',

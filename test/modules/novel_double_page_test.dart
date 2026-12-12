@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/novel/utils/novel_paginator.dart';
+import 'package:losat/modules/novel/utils/novel_paginator.dart';
 
 void main() {
   group('NovelPaginator Tests', () {

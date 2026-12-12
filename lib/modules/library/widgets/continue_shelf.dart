@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/history/providers/isar_providers.dart';
-import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/history.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/history/providers/isar_providers.dart';
+import 'package:losat/modules/library/widgets/library_entry_utils.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/utils/extensions/chapter_extensions.dart';
 import 'package:shiori/shiori.dart';
 
 /// Whether libraries open on the "Continue" row.

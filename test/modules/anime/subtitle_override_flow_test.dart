@@ -3,11 +3,11 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/main.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/anime/providers/state_provider.dart';
-import 'package:mangayomi/modules/anime/utils/mpv_subtitle_options.dart';
+import 'package:losat/main.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/anime/providers/state_provider.dart';
+import 'package:losat/modules/anime/utils/mpv_subtitle_options.dart';
 
 void main() {
   late Directory directory;

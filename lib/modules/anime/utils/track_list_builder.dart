@@ -1,6 +1,6 @@
-import 'package:mangayomi/models/video.dart' as vid;
-import 'package:mangayomi/modules/anime/utils/audio_track_label.dart';
-import 'package:mangayomi/modules/anime/utils/video_prefs.dart';
+import 'package:losat/models/video.dart' as vid;
+import 'package:losat/modules/anime/utils/audio_track_label.dart';
+import 'package:losat/modules/anime/utils/video_prefs.dart';
 import 'package:media_kit/media_kit.dart';
 
 /// Pure builders for the player's track-selection lists (video quality,

@@ -1,6 +1,6 @@
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/repositories/source_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'extensions_provider.g.dart';
 

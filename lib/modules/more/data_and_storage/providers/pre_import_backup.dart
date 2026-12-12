@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:mangayomi/modules/more/data_and_storage/providers/backup.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:losat/modules/more/data_and_storage/providers/backup.dart';
+import 'package:losat/providers/storage_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path/path.dart' as p;
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/utils/error_toast.dart';
 part 'pre_import_backup.g.dart';
 
 Future<String> createLibrarySafetyBackup() async {

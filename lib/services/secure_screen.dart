@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/utils/error_toast.dart';
 
 /// Secure screen settings: never, only in incognito mode, always.
 enum SecureScreenMode { never, incognito, always }
@@ -19,7 +19,7 @@ bool isScreenSecure(SecureScreenMode mode, {required bool incognito}) =>
 /// app switcher's preview, on Android.
 abstract final class SecureScreen {
   static const _channel = MethodChannel(
-    'com.kodjodevf.mangayomi.secure_screen',
+    'com.somekidlol.losat.secure_screen',
   );
 
   static bool _secure = false;

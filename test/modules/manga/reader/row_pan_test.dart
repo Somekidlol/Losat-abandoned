@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/src/row_pan.dart';
+import 'package:losat/modules/manga/reader/subsampling_scale_image_view/src/row_pan.dart';
 
 /// A zoomed page taller than the screen is read row by row before the page
 /// turns, from the keyboard (#120) and the tap zones (#578).

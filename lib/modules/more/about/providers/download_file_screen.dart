@@ -9,15 +9,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:mangayomi/modules/more/about/providers/check_for_update.dart';
-import 'package:mangayomi/modules/more/about/providers/release_notes.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/modules/more/about/providers/check_for_update.dart';
+import 'package:losat/modules/more/about/providers/release_notes.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:mangayomi/services/external_browser.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/services/external_browser.dart';
+import 'package:losat/utils/error_toast.dart';
 
 /// Offers [update]. A tap beside the dialog does not close it: that would
 /// stop a download running in it.
@@ -524,7 +524,7 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
     Directory? dir = Directory('/storage/emulated/0/Download');
     if (!await dir.exists()) dir = await getExternalStorageDirectory();
     final file = File(
-      '${dir!.path}/${url.split("/").lastOrNull ?? "Mangayomi.apk"}',
+      '${dir!.path}/${url.split("/").lastOrNull ?? "Losat.apk"}',
     );
 
     // If a file already exists, verify its integrity by comparing its size
@@ -633,7 +633,7 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
 }
 
 class ApkInstaller {
-  static const _platform = MethodChannel('com.kodjodevf.mangayomi.apk_install');
+  static const _platform = MethodChannel('com.somekidlol.losat.apk_install');
   static Future<void> installApk(String filePath) async {
     await _platform.invokeMethod('installApk', {'filePath': filePath});
   }

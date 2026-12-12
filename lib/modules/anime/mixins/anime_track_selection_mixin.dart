@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riv;
-import 'package:mangayomi/models/video.dart' as vid;
-import 'package:mangayomi/modules/anime/utils/audio_track_fallback.dart';
-import 'package:mangayomi/modules/anime/utils/audio_track_label.dart';
-import 'package:mangayomi/modules/anime/utils/player_labels.dart';
-import 'package:mangayomi/modules/anime/utils/track_list_builder.dart';
-import 'package:mangayomi/modules/anime/utils/video_prefs.dart';
-import 'package:mangayomi/modules/anime/widgets/tv_player_pills.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:losat/models/video.dart' as vid;
+import 'package:losat/modules/anime/utils/audio_track_fallback.dart';
+import 'package:losat/modules/anime/utils/audio_track_label.dart';
+import 'package:losat/modules/anime/utils/player_labels.dart';
+import 'package:losat/modules/anime/utils/track_list_builder.dart';
+import 'package:losat/modules/anime/utils/video_prefs.dart';
+import 'package:losat/modules/anime/widgets/tv_player_pills.dart';
+import 'package:losat/utils/log/logger.dart';
 import 'package:media_kit/media_kit.dart';
 
 /// Manages audio and subtitle track resolution, language preference matching,

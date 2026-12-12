@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
-import 'package:mangayomi/modules/widgets/tv_pill.dart';
+import 'package:losat/modules/widgets/tv_pill.dart';
 
 /// Tracks which [TvListRow] currently holds focus, so every other row can fade
 /// back while one is active. Provide it above a list of rows. Rows with no

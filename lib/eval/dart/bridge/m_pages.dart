@@ -1,6 +1,6 @@
 import 'package:d4rt/d4rt.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/eval/model/m_pages.dart';
+import 'package:losat/eval/model/m_manga.dart';
+import 'package:losat/eval/model/m_pages.dart';
 
 class MPagesBridge {
   final mPageBridgedClass = BridgedClass(

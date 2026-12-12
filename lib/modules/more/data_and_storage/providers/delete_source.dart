@@ -1,13 +1,13 @@
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
-import 'package:mangayomi/utils/utils.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/history_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/repositories/track_repository.dart';
+import 'package:losat/repositories/update_repository.dart';
+import 'package:losat/utils/extensions/chapter_extensions.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
+import 'package:losat/utils/utils.dart';
 
 class LibrarySourceGroup {
   LibrarySourceGroup({

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/anime/utils/video_filters.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/anime/utils/video_filters.dart';
+import 'package:losat/repositories/settings_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'state_provider.g.dart';
 

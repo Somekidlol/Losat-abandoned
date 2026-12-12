@@ -1,16 +1,16 @@
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/manga/archive_reader/models/models.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/modules/manga/archive_reader/providers/archive_reader_providers.dart';
-import 'package:mangayomi/src/rust/api/epub.dart';
-import 'package:mangayomi/utils/manga_cover_actions.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/manga/archive_reader/models/models.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/modules/manga/archive_reader/providers/archive_reader_providers.dart';
+import 'package:losat/src/rust/api/epub.dart';
+import 'package:losat/utils/manga_cover_actions.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-export 'package:mangayomi/utils/manga_cover_actions.dart'
+export 'package:losat/utils/manga_cover_actions.dart'
     show Uint8ListExtensions;
 part 'local_archive.g.dart';
 

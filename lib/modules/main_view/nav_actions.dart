@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/history/providers/isar_providers.dart';
-import 'package:mangayomi/modules/main_view/nav_groups.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/router/push_router.dart';
-import 'package:mangayomi/utils/item_type_filters.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/history/providers/isar_providers.dart';
+import 'package:losat/modules/main_view/nav_groups.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/history_repository.dart';
+import 'package:losat/router/push_router.dart';
+import 'package:losat/utils/item_type_filters.dart';
 
 final libLocationRegex = RegExp(r"^/(Manga|Anime|Novel)Library$");
 

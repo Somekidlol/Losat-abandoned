@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/chapter_gaps.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/chapter_gaps.dart';
+import 'package:losat/utils/extensions/manga_extensions.dart';
 import 'package:shiori/shiori.dart';
 
 /// "12 chapters missing" under the series' chapter count, which opens the

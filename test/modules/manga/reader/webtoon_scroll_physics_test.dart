@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/manga/reader/utils/webtoon_scroll_physics.dart';
+import 'package:losat/modules/manga/reader/utils/webtoon_scroll_physics.dart';
 
 void main() {
   final strip = FixedScrollMetrics(

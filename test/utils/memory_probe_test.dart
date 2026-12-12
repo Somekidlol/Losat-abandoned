@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/utils/memory_probe.dart';
+import 'package:losat/utils/memory_probe.dart';
 
 MemorySample sample({
   int rss = 0,

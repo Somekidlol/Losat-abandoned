@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/utils/log/log.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/utils/log/log.dart';
 
 /// What failed when a source's code was run, kept so a developer sees it on
 /// the page ([SourceCodeErrorBanner]) instead of leaving to read the logs.

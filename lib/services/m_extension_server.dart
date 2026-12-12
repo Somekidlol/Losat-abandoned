@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:m_extension_server/m_extension_server.dart';
-import 'package:mangayomi/providers/browse_state_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/providers/browse_state_provider.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 class MExtensionServerPlatform {
   static Future<void>? _iosStartOperation;

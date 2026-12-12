@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:mangayomi_sync/mangayomi_sync.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:shiori/shiori.dart';

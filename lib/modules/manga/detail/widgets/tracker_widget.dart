@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/modules/widgets/tracker_logo.dart';
+import 'package:losat/modules/widgets/tracker_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/modules/manga/detail/providers/track_state_providers.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/tracker_search_widget.dart';
-import 'package:mangayomi/modules/more/settings/track/providers/track_providers.dart';
-import 'package:mangayomi/modules/more/widgets/dialog_actions.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/external_browser.dart';
-import 'package:mangayomi/services/trackers/track_progress.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/date.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/modules/manga/detail/providers/track_state_providers.dart';
+import 'package:losat/modules/manga/detail/widgets/tracker_search_widget.dart';
+import 'package:losat/modules/more/settings/track/providers/track_providers.dart';
+import 'package:losat/modules/more/widgets/dialog_actions.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/external_browser.dart';
+import 'package:losat/services/trackers/track_progress.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/date.dart';
+import 'package:losat/utils/error_toast.dart';
 import 'package:numberpicker/numberpicker.dart';
 
 /// One series on one tracker: what it is matched to, then its status,

@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/library/widgets/active_filter_chips.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/library/widgets/active_filter_chips.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _Off extends ActiveFilterChipsState {

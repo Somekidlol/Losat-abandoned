@@ -2,13 +2,13 @@ import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/modules/browse/widgets/source_code_error_banner.dart';
-import 'package:mangayomi/services/get_filter_list.dart';
-import 'package:mangayomi/services/source_code_errors.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/l10n_delegates.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:losat/modules/browse/widgets/source_code_error_banner.dart';
+import 'package:losat/services/get_filter_list.dart';
+import 'package:losat/services/source_code_errors.dart';
 import 'package:shiori/shiori.dart';
 
 class _Developer extends DeveloperModeState {

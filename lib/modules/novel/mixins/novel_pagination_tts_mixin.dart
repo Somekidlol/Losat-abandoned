@@ -3,13 +3,13 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/novel/novel_reader_controller_provider.dart';
-import 'package:mangayomi/modules/novel/tts/novel_tts_service.dart';
-import 'package:mangayomi/modules/novel/utils/novel_paginator.dart';
-import 'package:mangayomi/modules/novel/widgets/novel_html_content.dart';
-import 'package:mangayomi/src/rust/api/epub.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/novel/novel_reader_controller_provider.dart';
+import 'package:losat/modules/novel/tts/novel_tts_service.dart';
+import 'package:losat/modules/novel/utils/novel_paginator.dart';
+import 'package:losat/modules/novel/widgets/novel_html_content.dart';
+import 'package:losat/src/rust/api/epub.dart';
 import 'package:shiori/shiori.dart';
 
 /// Encapsulates discrete-page/double-page spread pagination caching,

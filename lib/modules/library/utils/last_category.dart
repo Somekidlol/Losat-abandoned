@@ -1,5 +1,5 @@
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
 
 /// The category tab [itemType]'s library was last left on, as a category id;
 /// null for the first tab (Default when there is one).

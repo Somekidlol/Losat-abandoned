@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/browse/browse_screen.dart';
+import 'package:losat/modules/browse/browse_screen.dart';
 
 /// A tab for [BrowseScreen] to open on, set by whoever sends the user there.
 ///

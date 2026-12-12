@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/browse/global_search/global_search_screen.dart';
+import 'package:losat/modules/browse/global_search/global_search_screen.dart';
 
 /// A global search with no sources used to render a search field over a blank
 /// page, which reads as "nothing matched" when the truth is that nothing was

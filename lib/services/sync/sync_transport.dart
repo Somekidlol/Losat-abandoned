@@ -4,9 +4,9 @@
 // sync itself does not care which.
 import 'dart:convert';
 
-import 'package:mangayomi/services/sync/sync_api_client.dart';
+import 'package:losat/services/sync/sync_api_client.dart';
 import 'package:mangayomi_sync/mangayomi_sync.dart';
-import 'package:mangayomi/src/rust/api/sync_host.dart';
+import 'package:losat/src/rust/api/sync_host.dart';
 
 abstract interface class SyncTransport {
   /// Whether the other end speaks this build's protocol.

@@ -5,11 +5,11 @@ import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/main.dart' as app;
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/chapter_swipe.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:losat/main.dart' as app;
+import 'package:losat/models/chapter.dart';
+import 'package:losat/modules/manga/detail/widgets/chapter_swipe.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/repositories/db_write_queue.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 

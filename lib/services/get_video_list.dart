@@ -1,26 +1,26 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:mangayomi/repositories/download_repository.dart';
+import 'package:losat/repositories/download_repository.dart';
 
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/video.dart';
-import 'package:mangayomi/services/local_folders.dart';
-import 'package:mangayomi/providers/browse_state_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/services/downloaded_chapter.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/isolate_service.dart';
-import 'package:mangayomi/services/torrent_server.dart';
-import 'package:mangayomi/utils/utils.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/video.dart';
+import 'package:losat/services/local_folders.dart';
+import 'package:losat/providers/browse_state_provider.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/services/downloaded_chapter.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/services/isolate_service.dart';
+import 'package:losat/services/torrent_server.dart';
+import 'package:losat/utils/utils.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path/path.dart' as p;
 
 import '../models/source.dart';
 
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/utils/error_toast.dart';
 part 'get_video_list.g.dart';
 
 @riverpod

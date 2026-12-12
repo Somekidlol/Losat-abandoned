@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/reader_common/mixins/chapter_controller_mixin.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/reader_common/mixins/chapter_controller_mixin.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/settings_repository.dart';
 
 /// Shared reader-specific settings and actions for a [Chapter].
 ///

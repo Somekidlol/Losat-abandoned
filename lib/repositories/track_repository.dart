@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/repositories/changed_part_repository.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/changed.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/track_preference.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:losat/repositories/changed_part_repository.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/models/changed.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/models/track_preference.dart';
+import 'package:losat/repositories/db_write_queue.dart';
 
 class TrackRepository {
   TrackPreference? getPreferenceById(int id) =>

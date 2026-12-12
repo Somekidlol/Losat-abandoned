@@ -13,71 +13,71 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/custom_button.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/repositories/custom_button_repository.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-export 'package:mangayomi/repositories/db.dart';
-export 'package:mangayomi/services/http/m_client.dart'
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/custom_button.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/repositories/custom_button_repository.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/repositories/track_repository.dart';
+export 'package:losat/repositories/db.dart';
+export 'package:losat/services/http/m_client.dart'
     show webViewEnvironment, customDns;
-import 'package:mangayomi/models/track.dart' as track;
-import 'package:mangayomi/modules/manga/detail/providers/track_state_providers.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/storage_usage.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/general/providers/general_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/modules/onboarding/onboarding_screen.dart';
-import 'package:mangayomi/modules/onboarding/providers/onboarding_state_provider.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/router/router.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/theme_mode_state_provider.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/utils/legacy_material.dart';
-import 'package:mangayomi/services/library_updater.dart';
-import 'package:mangayomi/services/sync_server.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/m_extension_server.dart';
-import 'package:mangayomi/services/download_manager/m_downloader.dart';
-import 'package:mangayomi/src/rust/frb_generated.dart';
-import 'package:mangayomi/utils/discord_rpc.dart';
-import 'package:mangayomi/services/crash_native.dart';
-import 'package:mangayomi/services/crash_report.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/utils/client_id.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:mangayomi/utils/url_protocol/api.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/theme_provider.dart';
-import 'package:mangayomi/modules/library/providers/file_scanner.dart';
-import 'package:mangayomi/utils/app_lock.dart';
-import 'package:mangayomi/services/secure_screen.dart';
-import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
+import 'package:losat/models/track.dart' as track;
+import 'package:losat/modules/manga/detail/providers/track_state_providers.dart';
+import 'package:losat/modules/more/data_and_storage/providers/storage_usage.dart';
+import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:losat/modules/more/settings/general/providers/general_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/modules/onboarding/onboarding_screen.dart';
+import 'package:losat/modules/onboarding/providers/onboarding_state_provider.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/router/router.dart';
+import 'package:losat/modules/more/settings/appearance/providers/theme_mode_state_provider.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/l10n_delegates.dart';
+import 'package:losat/utils/legacy_material.dart';
+import 'package:losat/services/library_updater.dart';
+import 'package:losat/services/sync_server.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/services/m_extension_server.dart';
+import 'package:losat/services/download_manager/m_downloader.dart';
+import 'package:losat/src/rust/frb_generated.dart';
+import 'package:losat/utils/discord_rpc.dart';
+import 'package:losat/services/crash_native.dart';
+import 'package:losat/services/crash_report.dart';
+import 'package:losat/utils/log/logger.dart';
+import 'package:losat/utils/client_id.dart';
+import 'package:losat/utils/platform_utils.dart';
+import 'package:losat/utils/url_protocol/api.dart';
+import 'package:losat/modules/more/settings/appearance/providers/theme_provider.dart';
+import 'package:losat/modules/library/providers/file_scanner.dart';
+import 'package:losat/utils/app_lock.dart';
+import 'package:losat/services/secure_screen.dart';
+import 'package:losat/modules/manga/download/providers/download_provider.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
-import 'package:mangayomi/services/background_work/background_work.dart';
-import 'package:mangayomi/services/background_work/download_work.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/services/download_manager/download_gate.dart';
-import 'package:mangayomi/modules/more/settings/security/providers/security_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/security/app_lock_screen.dart';
+import 'package:losat/services/background_work/background_work.dart';
+import 'package:losat/services/background_work/download_work.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/utils/extensions/chapter_extensions.dart';
+import 'package:losat/services/download_manager/download_gate.dart';
+import 'package:losat/modules/more/settings/security/providers/security_state_provider.dart';
+import 'package:losat/modules/more/settings/security/app_lock_screen.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:path/path.dart' as p;
 import 'package:flutter/services.dart' show rootBundle, LogicalKeyboardKey;
-import 'package:mangayomi/utils/window_geometry.dart';
-import 'package:mangayomi/modules/more/settings/general/providers/memory_probe_provider.dart';
-import 'package:mangayomi/modules/widgets/memory_overlay.dart';
-import 'package:mangayomi/core/app_layers.dart';
-import 'package:mangayomi/modules/widgets/app_ui_scale.dart';
-import 'package:mangayomi/modules/more/settings/appearance/providers/app_ui_scale_state_provider.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/startup_error_hint.dart';
-export 'package:mangayomi/services/discord_rpc.dart' show discordRpc;
+import 'package:losat/utils/window_geometry.dart';
+import 'package:losat/modules/more/settings/general/providers/memory_probe_provider.dart';
+import 'package:losat/modules/widgets/memory_overlay.dart';
+import 'package:losat/core/app_layers.dart';
+import 'package:losat/modules/widgets/app_ui_scale.dart';
+import 'package:losat/modules/more/settings/appearance/providers/app_ui_scale_state_provider.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/utils/startup_error_hint.dart';
+export 'package:losat/services/discord_rpc.dart' show discordRpc;
 
 void main(List<String> args) async {
   // Zone-level catch-all for anything that slips through both layers
@@ -207,7 +207,7 @@ class _StartupErrorApp extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'Failed to start Mangayomi',
+                  'Failed to start Losat',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 if (startupErrorHint(error) case final hint?) ...[
@@ -240,7 +240,7 @@ Future<void> _deleteLegacyHiveCache() async {
         ? docs.path
         : p.join(
             docs.path,
-            isApple ? "databases" : p.join("Mangayomi", "databases"),
+            isApple ? "databases" : p.join("Losat", "databases"),
           );
     for (final name in ["tracker_library.hive", "tracker_library.lock"]) {
       final file = File(p.join(dir, name));
@@ -508,7 +508,7 @@ class _MyAppState extends ConsumerState<MyApp>
       routeInformationParser: router.routeInformationParser,
       routerDelegate: router.routerDelegate,
       routeInformationProvider: router.routeInformationProvider,
-      title: 'MangaYomi',
+      title: 'Losat',
       scrollBehavior: AllowScrollBehavior(),
     );
   }

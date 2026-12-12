@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/anime/utils/player_lifecycle.dart';
+import 'package:losat/modules/anime/utils/player_lifecycle.dart';
 
 void main() {
   test('episode replacement preserves desktop fullscreen', () {

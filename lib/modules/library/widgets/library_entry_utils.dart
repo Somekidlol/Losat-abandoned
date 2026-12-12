@@ -1,24 +1,24 @@
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/utils/haptics.dart';
+import 'package:losat/utils/haptics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/library/providers/library_filter_provider.dart';
-import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
-import 'package:mangayomi/modules/manga/widgets/manga_image_card_widget.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/headers.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/library/providers/library_filter_provider.dart';
+import 'package:losat/modules/library/providers/library_state_provider.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/manga/detail/providers/state_providers.dart';
+import 'package:losat/modules/manga/widgets/manga_image_card_widget.dart';
+import 'package:losat/utils/cached_network.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/headers.dart';
+import 'package:losat/utils/extensions/manga_extensions.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
-import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
+import 'package:losat/modules/widgets/entry_badge_chip.dart';
 
-export 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
+export 'package:losat/modules/widgets/entry_badge_chip.dart';
 
 /// Resolves the correct [ImageProvider] for a manga entry, preferring a custom
 /// local cover over the remote URL. Remote covers are wrapped in

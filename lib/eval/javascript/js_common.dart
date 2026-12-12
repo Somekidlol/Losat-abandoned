@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_qjs/flutter_qjs.dart';
-import 'package:mangayomi/utils/log/log.dart';
+import 'package:losat/utils/log/log.dart';
 
-/// What every extension runtime gets, Mangayomi and LNReader alike: console
+/// What every extension runtime gets, Losat and LNReader alike: console
 /// output routed to the app log, and the Kotlin-style substring helpers.
 void registerJsCommon(JavascriptRuntime runtime) {
   runtime.onMessage('log', (dynamic args) {

@@ -1,1 +1,1 @@
-export 'package:mangayomi/services/discord_rpc.dart';
+export 'package:losat/services/discord_rpc.dart';

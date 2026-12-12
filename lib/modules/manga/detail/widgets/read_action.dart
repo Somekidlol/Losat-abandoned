@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
-import 'package:mangayomi/modules/more/providers/incognito_mode_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/manga/detail/providers/state_providers.dart';
+import 'package:losat/modules/more/providers/incognito_mode_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/history_repository.dart';
+import 'package:losat/utils/extensions/chapter_extensions.dart';
+import 'package:losat/utils/extensions/manga_extensions.dart';
 import 'package:shiori/shiori.dart';
 
 /// The chapter the reader last opened in [manga], or null when there is

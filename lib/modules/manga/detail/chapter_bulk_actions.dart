@@ -1,4 +1,4 @@
-import 'package:mangayomi/models/chapter.dart';
+import 'package:losat/models/chapter.dart';
 
 /// Chooses one uniform state for the bulk read/unread action.
 ///

@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/library/widgets/continue_reader_button.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
-import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
-import 'package:mangayomi/modules/widgets/cover_hero.dart';
-import 'package:mangayomi/modules/widgets/cover_view_widget.dart';
-import 'package:mangayomi/modules/widgets/gridview_widget.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/library/providers/library_state_provider.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/library/widgets/continue_reader_button.dart';
+import 'package:losat/modules/manga/detail/providers/state_providers.dart';
+import 'package:losat/utils/platform_utils.dart';
+import 'package:losat/modules/library/widgets/library_entry_utils.dart';
+import 'package:losat/modules/widgets/bottom_text_widget.dart';
+import 'package:losat/modules/widgets/cover_hero.dart';
+import 'package:losat/modules/widgets/cover_view_widget.dart';
+import 'package:losat/modules/widgets/gridview_widget.dart';
 import 'package:shiori/shiori.dart';
 
 class LibraryGridViewWidget extends StatefulWidget {

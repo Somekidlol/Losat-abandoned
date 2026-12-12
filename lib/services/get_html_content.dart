@@ -1,15 +1,15 @@
 import 'dart:io';
 
-import 'package:mangayomi/src/rust/api/epub.dart';
+import 'package:losat/src/rust/api/epub.dart';
 import 'package:html/parser.dart';
-import 'package:mangayomi/eval/lib.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/services/local_folders.dart';
-import 'package:mangayomi/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/utils/utils.dart';
+import 'package:losat/eval/lib.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/services/local_folders.dart';
+import 'package:losat/providers/browse_state_provider.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/utils/utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:losat/utils/log/logger.dart';
 part 'get_html_content.g.dart';
 
 @riverpod

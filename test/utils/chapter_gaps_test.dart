@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/utils/chapter_gaps.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/utils/chapter_gaps.dart';
 
 Chapter _chapter(String name) => Chapter(name: name, mangaId: 1, url: name);
 

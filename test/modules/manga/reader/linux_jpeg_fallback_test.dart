@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/src/subsampling_image_resolver.dart';
+import 'package:losat/modules/manga/reader/subsampling_scale_image_view/src/subsampling_image_resolver.dart';
 
 /// A 6 by 4 JPEG.
 final _jpeg = base64Decode(

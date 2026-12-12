@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/library/widgets/continue_reader_button.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
-import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
-import 'package:mangayomi/modules/widgets/listview_widget.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/library/widgets/continue_reader_button.dart';
+import 'package:losat/modules/manga/detail/providers/state_providers.dart';
+import 'package:losat/modules/library/widgets/library_entry_utils.dart';
+import 'package:losat/modules/widgets/listview_widget.dart';
 import 'package:shiori/shiori.dart';
 
 class LibraryListViewWidget extends StatelessWidget {

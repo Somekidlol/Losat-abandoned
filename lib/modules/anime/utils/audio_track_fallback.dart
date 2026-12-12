@@ -1,4 +1,4 @@
-import 'package:mangayomi/modules/anime/utils/audio_track_label.dart';
+import 'package:losat/modules/anime/utils/audio_track_label.dart';
 import 'package:media_kit/media_kit.dart';
 
 final _audioDecoderErrorPattern = RegExp(

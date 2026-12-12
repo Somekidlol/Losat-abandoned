@@ -5,9 +5,9 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:mangayomi_sync/mangayomi_sync.dart';
-import 'package:mangayomi/services/sync_host/sync_secrets.dart';
-import 'package:mangayomi/src/rust/api/sync_host.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/services/sync_host/sync_secrets.dart';
+import 'package:losat/src/rust/api/sync_host.dart';
+import 'package:losat/utils/error_toast.dart';
 
 enum PeerPairingOutcome {
   paired,

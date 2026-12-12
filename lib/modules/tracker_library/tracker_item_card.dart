@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:losat/services/external_browser.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track_search.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/readmore.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track_search.dart';
+import 'package:losat/modules/manga/detail/widgets/readmore.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/cached_network.dart';
+import 'package:losat/utils/constant.dart';
 
 /// Opens a tracker entry from the tracker library in a sheet.
 Future<void> showTrackerItemSheet(

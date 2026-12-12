@@ -1,1 +1,1 @@
-export 'package:mangayomi/providers/general_state_provider.dart';
+export 'package:losat/providers/general_state_provider.dart';

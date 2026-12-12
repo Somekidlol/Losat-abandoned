@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/chapter_filter_list_tile_widget.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/chapter_sort_list_tile_widget.dart';
-import 'package:mangayomi/modules/reader_common/providers/chapter_display.dart';
-import 'package:mangayomi/modules/widgets/custom_draggable_tabbar.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/manga/detail/providers/state_providers.dart';
+import 'package:losat/modules/manga/detail/widgets/chapter_filter_list_tile_widget.dart';
+import 'package:losat/modules/manga/detail/widgets/chapter_sort_list_tile_widget.dart';
+import 'package:losat/modules/reader_common/providers/chapter_display.dart';
+import 'package:losat/modules/widgets/custom_draggable_tabbar.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 void showChapterFilterSortBottomSheet({

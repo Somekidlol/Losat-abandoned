@@ -1,19 +1,19 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:mangayomi/modules/manga/reader/image_view_vertical.dart';
+import 'package:losat/modules/manga/reader/image_view_vertical.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/manga/reader/utils/reader_motion.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
-import 'package:mangayomi/modules/manga/reader/widgets/transition_view_paged.dart';
-import 'package:mangayomi/modules/manga/reader/widgets/transition_view_vertical.dart';
-import 'package:mangayomi/modules/manga/reader/widgets/reader_page_states.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
-import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart';
-import 'package:mangayomi/modules/more/settings/reader/reader_screen.dart';
+import 'package:losat/modules/manga/reader/utils/reader_motion.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/modules/manga/reader/u_chap_data_preload.dart';
+import 'package:losat/modules/manga/reader/widgets/transition_view_paged.dart';
+import 'package:losat/modules/manga/reader/widgets/transition_view_vertical.dart';
+import 'package:losat/modules/manga/reader/widgets/reader_page_states.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/extensions/build_context_extensions.dart';
+import 'package:losat/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart';
+import 'package:losat/modules/more/settings/reader/reader_screen.dart';
 import 'package:photo_view/photo_view.dart';
 
 /// Unified double page view for both paged and continuous reading modes.

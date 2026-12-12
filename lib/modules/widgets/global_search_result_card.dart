@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/widgets/in_library_badge.dart';
+import 'package:losat/modules/widgets/in_library_badge.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/widgets/bottom_text_widget.dart';
-import 'package:mangayomi/modules/widgets/tv_pill.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/headers.dart';
+import 'package:losat/eval/model/m_manga.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/widgets/bottom_text_widget.dart';
+import 'package:losat/modules/widgets/tv_pill.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/utils/cached_network.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/headers.dart';
 
 /// A search-result cover card: focusable/TV-navigable, watches the library
 /// for a live favorite/custom-cover match against [manga], and calls

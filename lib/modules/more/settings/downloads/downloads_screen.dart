@@ -2,15 +2,15 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/library/providers/file_scanner.dart';
-import 'package:mangayomi/modules/more/settings/downloads/providers/downloads_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/downloads/widgets/auto_download_group.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
-import 'package:mangayomi/utils/local_directory_access.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/library/providers/file_scanner.dart';
+import 'package:losat/modules/more/settings/downloads/providers/downloads_state_provider.dart';
+import 'package:losat/modules/more/settings/downloads/widgets/auto_download_group.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/extensions/build_context_extensions.dart';
+import 'package:losat/utils/local_directory_access.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:path/path.dart' as p;
 
 class DownloadsScreen extends ConsumerStatefulWidget {

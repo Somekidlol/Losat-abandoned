@@ -1,7 +1,7 @@
-import 'package:mangayomi/eval/model/filter.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/eval/model/m_pages.dart';
-import 'package:mangayomi/models/video.dart';
+import 'package:losat/eval/model/filter.dart';
+import 'package:losat/eval/model/m_manga.dart';
+import 'package:losat/eval/model/m_pages.dart';
+import 'package:losat/models/video.dart';
 
 abstract class MProvider {
   MProvider();

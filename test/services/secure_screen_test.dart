@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/secure_screen.dart';
+import 'package:losat/services/secure_screen.dart';
 
 void main() {
   test('secure only when the setting says so', () {

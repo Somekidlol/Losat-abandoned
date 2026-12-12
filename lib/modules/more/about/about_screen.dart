@@ -1,26 +1,26 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/widgets/error_state.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/modules/widgets/error_state.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/modules/more/about/providers/check_for_update.dart';
-import 'package:mangayomi/modules/more/about/providers/download_file_screen.dart';
-import 'package:mangayomi/modules/more/about/providers/get_package_info.dart';
-import 'package:mangayomi/modules/more/about/providers/logs_state.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/modules/more/about/providers/check_for_update.dart';
+import 'package:losat/modules/more/about/providers/download_file_screen.dart';
+import 'package:losat/modules/more/about/providers/get_package_info.dart';
+import 'package:losat/modules/more/about/providers/logs_state.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/crash_report.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/utils/share.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/crash_report.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/log/logger.dart';
+import 'package:losat/utils/share.dart';
 import 'package:path/path.dart' as path;
 import 'package:share_plus/share_plus.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:losat/services/external_browser.dart';
 
 class AboutScreen extends ConsumerWidget {
   const AboutScreen({super.key});
@@ -121,7 +121,7 @@ class AboutScreen extends ConsumerWidget {
                     IconButton(
                       tooltip: 'GitHub',
                       onPressed: () => _launchInBrowser(
-                        Uri.parse('https://github.com/kodjodevf/mangayomi'),
+                        Uri.parse('https://github.com/Somekidlol/Losat'),
                       ),
                       icon: const FaIcon(FontAwesomeIcons.github),
                     ),

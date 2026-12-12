@@ -1,4 +1,4 @@
-import 'package:mangayomi/src/rust/api/aidoku_wasm.dart' as rust;
+import 'package:losat/src/rust/api/aidoku_wasm.dart' as rust;
 
 import '../util/logger.dart';
 

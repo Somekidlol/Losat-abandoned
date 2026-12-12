@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/anime/utils/mpv_subtitle_options.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/anime/utils/mpv_subtitle_options.dart';
 
 void main() {
   test('colours are written as #AARRGGBB', () {

@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/novel/novel_reader_controller_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/modules/novel/widgets/novel_settings_controls.dart';
-import 'package:mangayomi/modules/more/settings/reader/reader_switches.dart';
-import 'package:mangayomi/services/volume_keys.dart';
-import 'package:mangayomi/modules/reader_common/utils/reader_orientation.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/novel/novel_reader_controller_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/modules/novel/widgets/novel_settings_controls.dart';
+import 'package:losat/modules/more/settings/reader/reader_switches.dart';
+import 'package:losat/services/volume_keys.dart';
+import 'package:losat/modules/reader_common/utils/reader_orientation.dart';
 
 class GeneralSettingsTab extends ConsumerWidget {
   final ValueNotifier<bool>? autoScrollPage;

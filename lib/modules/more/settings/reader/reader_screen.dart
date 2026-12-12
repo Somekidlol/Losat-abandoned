@@ -1,15 +1,15 @@
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/more/settings/reader/reader_switches.dart';
-import 'package:mangayomi/modules/manga/reader/widgets/reader_mode_glyph.dart';
+import 'package:losat/modules/more/settings/reader/reader_switches.dart';
+import 'package:losat/modules/manga/reader/widgets/reader_mode_glyph.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/modules/reader_common/utils/reader_orientation.dart';
-import 'package:mangayomi/services/volume_keys.dart';
+import 'package:losat/modules/reader_common/utils/reader_orientation.dart';
+import 'package:losat/services/volume_keys.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/reader_state_provider.dart';
 
 /// The groups the reader settings are split into, each its own screen.
 enum ReaderSettingsSection {

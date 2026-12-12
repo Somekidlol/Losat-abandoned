@@ -10,8 +10,8 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/services/sync/sync_transport.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/services/sync/sync_transport.dart';
+import 'package:losat/utils/error_toast.dart';
 
 class SyncApiClient {
   SyncApiClient(this._http);

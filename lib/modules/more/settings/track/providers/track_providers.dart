@@ -1,1 +1,1 @@
-export 'package:mangayomi/providers/track_providers.dart';
+export 'package:losat/providers/track_providers.dart';

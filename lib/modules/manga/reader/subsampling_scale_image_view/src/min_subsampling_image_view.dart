@@ -5,13 +5,13 @@ import 'dart:ui' as ui;
 import 'package:ffi/ffi.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
-import 'package:mangayomi/modules/manga/reader/widgets/reader_page_states.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/reader/reader_screen.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
-import 'package:mangayomi/utils/extensions/others.dart';
-import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart';
+import 'package:losat/modules/manga/reader/u_chap_data_preload.dart';
+import 'package:losat/modules/manga/reader/widgets/reader_page_states.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/more/settings/reader/reader_screen.dart';
+import 'package:losat/utils/extensions/build_context_extensions.dart';
+import 'package:losat/utils/extensions/others.dart';
+import 'package:losat/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart';
 
 class MinSubsamplingImage extends ConsumerStatefulWidget {
   final UChapDataPreload data;

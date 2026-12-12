@@ -9,14 +9,14 @@ import 'package:crypto/crypto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:mangayomi/services/reader/u_chap_data_preload.dart';
-import 'package:mangayomi/services/http/custom_extended_image_provider.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/downloaded_page_file.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/utils/headers.dart';
-import 'package:mangayomi/utils/reg_exp_matcher.dart';
+import 'package:losat/services/reader/u_chap_data_preload.dart';
+import 'package:losat/services/http/custom_extended_image_provider.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/downloaded_page_file.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/utils/log/logger.dart';
+import 'package:losat/utils/headers.dart';
+import 'package:losat/utils/reg_exp_matcher.dart';
 import 'package:path/path.dart' as p;
 
 extension FileFormatter on num {

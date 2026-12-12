@@ -3,10 +3,10 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/services/fetch_sources_list.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/services/fetch_sources_list.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'check_for_update.g.dart';
@@ -152,7 +152,7 @@ Future<UpdateInfo?> _fetchLatestRelease() async {
     final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
     final res = await http.get(
       Uri.parse(
-        'https://api.github.com/repos/kodjodevf/Mangayomi/releases/latest',
+        'https://api.github.com/repos/kodjodevf/Losat/releases/latest',
       ),
       headers: {'Accept': 'application/vnd.github.v3+json'},
     );

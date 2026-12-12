@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/sync_preference.dart';
-import 'package:mangayomi/modules/more/settings/sync/device_sync/join_host.dart';
-import 'package:mangayomi/modules/more/settings/sync/device_sync/pairing_invite_dialog.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/sync_providers.dart';
-import 'package:mangayomi/services/sync_host/sync_host_controller.dart';
+import 'package:losat/models/sync_preference.dart';
+import 'package:losat/modules/more/settings/sync/device_sync/join_host.dart';
+import 'package:losat/modules/more/settings/sync/device_sync/pairing_invite_dialog.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/sync_providers.dart';
+import 'package:losat/services/sync_host/sync_host_controller.dart';
 import 'package:mangayomi_sync/mangayomi_sync.dart';
-import 'package:mangayomi/utils/date.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/utils/date.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:shiori/shiori.dart';
 
 /// Sync without a server: host it on this device, or join the device that

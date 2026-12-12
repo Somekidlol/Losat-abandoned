@@ -1,9 +1,9 @@
-import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
-import 'package:mangayomi/models/sync_preference.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/sync/sync_transport.dart';
-import 'package:mangayomi/services/sync_host/sync_secrets.dart';
-import 'package:mangayomi/src/rust/api/sync_host.dart';
+import 'package:losat/modules/more/settings/sync/providers/sync_providers.dart';
+import 'package:losat/models/sync_preference.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/services/sync/sync_transport.dart';
+import 'package:losat/services/sync_host/sync_secrets.dart';
+import 'package:losat/src/rust/api/sync_host.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'sync_connection_status_provider.g.dart';

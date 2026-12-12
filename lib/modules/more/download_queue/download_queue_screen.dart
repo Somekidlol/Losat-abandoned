@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
-import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
-import 'package:mangayomi/modules/manga/download/providers/download_gate.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/download_manager/download_queue_order.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/modules/widgets/tv_menu.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/download_repository.dart';
+import 'package:losat/models/download.dart';
+import 'package:losat/modules/widgets/entry_badge_chip.dart';
+import 'package:losat/modules/manga/download/providers/download_provider.dart';
+import 'package:losat/modules/manga/download/providers/download_gate.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/download_manager/download_queue_order.dart';
+import 'package:losat/utils/extensions/chapter_extensions.dart';
+import 'package:losat/modules/widgets/tv_menu.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 class DownloadQueueScreen extends ConsumerStatefulWidget {
   const DownloadQueueScreen({super.key});

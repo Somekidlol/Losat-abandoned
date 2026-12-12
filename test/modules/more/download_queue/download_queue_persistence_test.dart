@@ -4,15 +4,15 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/main.dart' as app;
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
+import 'package:losat/main.dart' as app;
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/download.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/manga/download/providers/download_provider.dart';
+import 'package:losat/repositories/db_write_queue.dart';
+import 'package:losat/repositories/download_repository.dart';
 
 void main() {
   late Directory databaseDirectory;

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/manga/home/providers/saved_searches_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/manga/home/providers/saved_searches_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 Future<void> showSavedSearchesSheet({

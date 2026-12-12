@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/browse/extension/providers/extension_preferences_providers.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/eval/model/source_preference.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/browse/extension/providers/extension_preferences_providers.dart';
+import 'package:losat/providers/l10n_providers.dart';
 
 /// An extension's own settings, as it declares them: text, a box to tick, a
 /// switch, one value of a list, or several.

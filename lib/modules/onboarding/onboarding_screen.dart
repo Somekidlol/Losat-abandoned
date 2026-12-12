@@ -2,25 +2,25 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/browse/browse_screen.dart';
-import 'package:mangayomi/modules/browse/providers/browse_initial_tab_provider.dart';
-import 'package:mangayomi/modules/main_view/nav_groups.dart';
-import 'package:mangayomi/modules/more/data_and_storage/widgets/unified_restore.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/onboarding/providers/onboarding_state_provider.dart';
-import 'package:mangayomi/modules/onboarding/widgets/language_list.dart';
-import 'package:mangayomi/modules/onboarding/widgets/onboarding_controls.dart';
-import 'package:mangayomi/modules/onboarding/widgets/onboarding_steps.dart';
-import 'package:mangayomi/modules/widgets/tv_pill.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/router/router.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/browse/browse_screen.dart';
+import 'package:losat/modules/browse/providers/browse_initial_tab_provider.dart';
+import 'package:losat/modules/main_view/nav_groups.dart';
+import 'package:losat/modules/more/data_and_storage/widgets/unified_restore.dart';
+import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/onboarding/providers/onboarding_state_provider.dart';
+import 'package:losat/modules/onboarding/widgets/language_list.dart';
+import 'package:losat/modules/onboarding/widgets/onboarding_controls.dart';
+import 'package:losat/modules/onboarding/widgets/onboarding_steps.dart';
+import 'package:losat/modules/widgets/tv_pill.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/router/router.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/platform_utils.dart';
+import 'package:losat/utils/error_toast.dart';
 import 'package:shiori/shiori.dart';
 
 /// The nav destination for each library, so a library the user does not read
@@ -35,7 +35,7 @@ const _libraryRoutes = {
 ///
 /// A new install opens on an empty library, an empty Browse, and a nav bar
 /// carrying three libraries the user may well not want. Nothing says that
-/// Mangayomi ships with no sources of its own and that supplying them is the
+/// Losat ships with no sources of its own and that supplying them is the
 /// first job. This asks the three things worth asking, applies them, and leaves
 /// the user on Browse with a repository already added, which is where the
 /// extensions it holds are waiting to be installed.
@@ -245,7 +245,7 @@ class _OnboardingScreenState extends ConsumerState<_OnboardingBody>
   ///
   /// A backup carries repositories, library and settings, which answers every
   /// question this screen asks. Anyone who has one should not have to walk the
-  /// steps first and find Settings afterwards. Mangayomi's own backups and
+  /// steps first and find Settings afterwards. Losat's own backups and
   /// Mihon, Aniyomi and Neko ones all go through the same picker.
   Future<void> _restore() async {
     final restored = await performRestore(context, ref);
@@ -255,9 +255,9 @@ class _OnboardingScreenState extends ConsumerState<_OnboardingBody>
     // opposite of what cancelling should do.
     if (!restored) return;
     // Whether the backup brought sources with it depends on what it was. A
-    // Mangayomi backup carries the repositories, but only when its settings
+    // Losat backup carries the repositories, but only when its settings
     // were included in it, and a Mihon, Aniyomi or Neko backup references its
-    // own ecosystem's extensions and never carries Mangayomi repositories.
+    // own ecosystem's extensions and never carries Losat repositories.
     //
     // So ask rather than assume. Repositories present means the rest of this
     // screen has been answered already; none means the one question still

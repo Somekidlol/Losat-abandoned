@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart'
+import 'package:losat/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart'
     as ssiv;
-import 'package:mangayomi/modules/manga/reader/utils/double_page_zoom_pan.dart';
+import 'package:losat/modules/manga/reader/utils/double_page_zoom_pan.dart';
 import 'package:photo_view/photo_view.dart';
 
 /// Manages single-page and double-page zoom state, keyboard zoom steps,

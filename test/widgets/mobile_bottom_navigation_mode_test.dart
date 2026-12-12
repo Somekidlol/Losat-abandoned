@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/modules/main_view/widgets/mobile_bottom_navigation.dart';
-import 'package:mangayomi/modules/widgets/floating_nav_bar.dart';
+import 'package:losat/modules/main_view/widgets/mobile_bottom_navigation.dart';
+import 'package:losat/modules/widgets/floating_nav_bar.dart';
 
 void main() {
   late GoRouter router;

@@ -1,6 +1,6 @@
-import 'package:mangayomi/models/category.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
+import 'package:losat/models/category.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/repositories/category_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'isar_providers.g.dart';
 

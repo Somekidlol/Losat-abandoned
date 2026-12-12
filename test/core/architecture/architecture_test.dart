@@ -16,14 +16,14 @@ List<File> _dartFilesIn(String relativeDir) {
 
 /// [uri] as imported from [file], with a relative import under lib/ turned
 /// into the package: form the rules are written in, so `../main.dart` is
-/// caught like `package:mangayomi/main.dart`.
+/// caught like `package:losat/main.dart`.
 String _packageUri(File file, String uri) {
   if (uri.contains(':')) return uri;
   final target = p.posix.normalize(
     p.posix.join(p.posix.dirname(p.split(file.path).join('/')), uri),
   );
   return target.startsWith('lib/')
-      ? 'package:mangayomi/${target.substring('lib/'.length)}'
+      ? 'package:losat/${target.substring('lib/'.length)}'
       : uri;
 }
 
@@ -67,7 +67,7 @@ List<String> _findSymbolViolations(String directory, RegExp symbolPattern) {
 }
 
 void main() {
-  group('Mangayomi Architecture Guard-Rails (docs/architecture/ARCHITECTURE.md)', () {
+  group('Losat Architecture Guard-Rails (docs/architecture/ARCHITECTURE.md)', () {
     test('Architecture reference document exists', () {
       final doc = File('docs/architecture/ARCHITECTURE.md');
       expect(
@@ -81,24 +81,24 @@ void main() {
     test('Relative imports are checked like package imports', () {
       expect(
         _packageUri(File('lib/models/chapter.dart'), '../main.dart'),
-        'package:mangayomi/main.dart',
+        'package:losat/main.dart',
       );
       expect(
         _packageUri(File('lib/modules/manga/a.dart'), '../anime/b.dart'),
-        'package:mangayomi/modules/anime/b.dart',
+        'package:losat/modules/anime/b.dart',
       );
       expect(
         _packageUri(File('lib/models/chapter.dart'), 'manga.dart'),
-        'package:mangayomi/models/manga.dart',
+        'package:losat/models/manga.dart',
       );
     });
 
     test('Layer 1 (lib/models) never imports higher layers or main.dart', () {
       final violations = _findImportViolations('lib/models', const [
-        'package:mangayomi/modules/',
-        'package:mangayomi/services/',
-        'package:mangayomi/providers/',
-        'package:mangayomi/main.dart',
+        'package:losat/modules/',
+        'package:losat/services/',
+        'package:losat/providers/',
+        'package:losat/main.dart',
       ]);
       expect(
         violations,
@@ -111,14 +111,14 @@ void main() {
 
     test('Layer 1B (lib/utils & lib/core) never imports lib/modules/, lib/router/router.dart, or lib/main.dart', () {
       final utilsViolations = _findImportViolations('lib/utils', const [
-        'package:mangayomi/modules/',
-        'package:mangayomi/router/router.dart',
-        'package:mangayomi/main.dart',
+        'package:losat/modules/',
+        'package:losat/router/router.dart',
+        'package:losat/main.dart',
       ]);
       final coreViolations = _findImportViolations('lib/core', const [
-        'package:mangayomi/modules/',
-        'package:mangayomi/router/router.dart',
-        'package:mangayomi/main.dart',
+        'package:losat/modules/',
+        'package:losat/router/router.dart',
+        'package:losat/main.dart',
       ]);
       expect(
         [...utilsViolations, ...coreViolations],
@@ -131,10 +131,10 @@ void main() {
 
     test('Layer 2A (lib/repositories) is 100% decoupled from UI, Riverpod, Services, and main.dart', () {
       final importViolations = _findImportViolations('lib/repositories', const [
-        'package:mangayomi/modules/',
-        'package:mangayomi/services/',
-        'package:mangayomi/providers/',
-        'package:mangayomi/main.dart',
+        'package:losat/modules/',
+        'package:losat/services/',
+        'package:losat/providers/',
+        'package:losat/main.dart',
         'package:flutter_riverpod/',
       ]);
       expect(
@@ -161,11 +161,11 @@ void main() {
     test('Layer 2B (lib/services & lib/eval) never imports lib/modules/ or lib/main.dart and never uses WidgetRef', () {
       final serviceImportViolations = _findImportViolations(
         'lib/services',
-        const ['package:mangayomi/modules/', 'package:mangayomi/main.dart'],
+        const ['package:losat/modules/', 'package:losat/main.dart'],
       );
       final evalImportViolations = _findImportViolations('lib/eval', const [
-        'package:mangayomi/modules/',
-        'package:mangayomi/main.dart',
+        'package:losat/modules/',
+        'package:losat/main.dart',
       ]);
       expect(
         [...serviceImportViolations, ...evalImportViolations],
@@ -192,8 +192,8 @@ void main() {
       'Layer 3 (lib/providers) never imports lib/modules/ or lib/main.dart',
       () {
         final violations = _findImportViolations('lib/providers', const [
-          'package:mangayomi/modules/',
-          'package:mangayomi/main.dart',
+          'package:losat/modules/',
+          'package:losat/main.dart',
         ]);
         expect(
           violations,
@@ -207,12 +207,12 @@ void main() {
 
     test('Layer 4 (lib/modules & lib/router) never imports lib/main.dart or direct Isar singleton (lib/repositories/db.dart)', () {
       final moduleViolations = _findImportViolations('lib/modules', const [
-        'package:mangayomi/main.dart',
-        'package:mangayomi/repositories/db.dart',
+        'package:losat/main.dart',
+        'package:losat/repositories/db.dart',
       ]);
       final routerViolations = _findImportViolations('lib/router', const [
-        'package:mangayomi/main.dart',
-        'package:mangayomi/repositories/db.dart',
+        'package:losat/main.dart',
+        'package:losat/repositories/db.dart',
       ]);
       expect(
         [...moduleViolations, ...routerViolations],
@@ -226,22 +226,22 @@ void main() {
     test('Direct Isar singleton (lib/repositories/db.dart) is strictly confined to lib/repositories/ and bootstrap', () {
       final violations = [
         ..._findImportViolations('lib/models', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:losat/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/utils', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:losat/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/core', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:losat/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/providers', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:losat/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/eval', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:losat/repositories/db.dart',
         ]),
         ..._findImportViolations('lib/services', const [
-          'package:mangayomi/repositories/db.dart',
+          'package:losat/repositories/db.dart',
         ]).where((v) => !v.startsWith('lib/services/isolate_service.dart ->')),
       ];
       expect(
@@ -261,7 +261,7 @@ void main() {
             .whereType<Directory>()
             .map((d) => p.basename(d.path))
             .where((name) => name != 'widgets')
-            .map((name) => 'package:mangayomi/modules/$name/')
+            .map((name) => 'package:losat/modules/$name/')
             .toList();
         final violations = _findImportViolations(
           'lib/modules/widgets',
@@ -281,10 +281,10 @@ void main() {
       final violations = _findImportViolations(
         'lib/modules/reader_common',
         const [
-          'package:mangayomi/modules/manga/',
-          'package:mangayomi/modules/novel/',
-          'package:mangayomi/modules/anime/',
-          'package:mangayomi/modules/more/',
+          'package:losat/modules/manga/',
+          'package:losat/modules/novel/',
+          'package:losat/modules/anime/',
+          'package:losat/modules/more/',
         ],
       );
       expect(
@@ -299,17 +299,17 @@ void main() {
     test('Sibling media modules (manga, anime, novel) are 100% isolated and never import each other', () {
       final violations = [
         ..._findImportViolations('lib/modules/manga', const [
-          'package:mangayomi/modules/anime/',
-          'package:mangayomi/modules/novel/',
+          'package:losat/modules/anime/',
+          'package:losat/modules/novel/',
         ]),
         ..._findImportViolations('lib/modules/anime', const [
-          'package:mangayomi/modules/manga/',
-          'package:mangayomi/modules/novel/',
-          'package:mangayomi/modules/library/',
+          'package:losat/modules/manga/',
+          'package:losat/modules/novel/',
+          'package:losat/modules/library/',
         ]),
         ..._findImportViolations('lib/modules/novel', const [
-          'package:mangayomi/modules/manga/',
-          'package:mangayomi/modules/anime/',
+          'package:losat/modules/manga/',
+          'package:losat/modules/anime/',
         ]),
       ];
       expect(

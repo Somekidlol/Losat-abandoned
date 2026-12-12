@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/services/http/doh/doh_custom_store.dart';
-import 'package:mangayomi/services/http/doh/doh_providers.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/services/http/doh/doh_custom_store.dart';
+import 'package:losat/services/http/doh/doh_providers.dart';
 
 class DoHProviderState {
   final bool enabled;

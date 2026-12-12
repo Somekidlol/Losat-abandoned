@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/eval/javascript/service.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/main.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:losat/eval/javascript/service.dart';
+import 'package:losat/eval/model/source_preference.dart';
+import 'package:losat/main.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/repositories/db_write_queue.dart';
 
 /// #1064: Asura Scans and MangaDex could not be installed. The spinner ran,
 /// stopped, and nothing was installed or said.

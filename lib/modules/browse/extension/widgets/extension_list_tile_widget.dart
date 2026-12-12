@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/browse/sources/widgets/source_list_tile.dart';
-import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
+import 'package:losat/modules/browse/sources/widgets/source_list_tile.dart';
+import 'package:losat/modules/widgets/entry_badge_chip.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/widgets/tv_row_button.dart';
-import 'package:mangayomi/services/fetch_item_sources.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/extension_update.dart';
-import 'package:mangayomi/services/fetch_sources_list.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/language.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/repositories/source_repository.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/widgets/tv_row_button.dart';
+import 'package:losat/services/fetch_item_sources.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/extension_update.dart';
+import 'package:losat/services/fetch_sources_list.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/utils/language.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 class ExtensionListTileWidget extends ConsumerStatefulWidget {
   final Source source;

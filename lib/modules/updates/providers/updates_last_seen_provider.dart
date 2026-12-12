@@ -1,5 +1,5 @@
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/repositories/settings_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'updates_last_seen_provider.g.dart';

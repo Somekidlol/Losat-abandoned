@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/oauth.dart';
-import 'package:mangayomi/providers/track_providers.dart';
-import 'package:mangayomi/utils/localized_message.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/oauth.dart';
+import 'package:losat/providers/track_providers.dart';
+import 'package:losat/utils/localized_message.dart';
 
 /// Access token handling for trackers whose OAuth tokens expire and are
 /// renewed with a refresh token (MyAnimeList, Trakt).

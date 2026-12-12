@@ -1,6 +1,6 @@
-import 'package:mangayomi/models/page.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/models/video.dart';
+import 'package:losat/models/page.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/models/video.dart';
 
 import 'model/filter.dart';
 import 'model/m_manga.dart';

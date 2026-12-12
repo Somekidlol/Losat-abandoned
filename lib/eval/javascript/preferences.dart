@@ -1,6 +1,6 @@
 import 'package:flutter_qjs/flutter_qjs.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/services/extension_preferences_service.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/services/extension_preferences_service.dart';
 
 class JsPreferences {
   late JavascriptRuntime runtime;

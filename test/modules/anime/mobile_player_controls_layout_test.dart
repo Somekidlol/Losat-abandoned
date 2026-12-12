@@ -3,9 +3,9 @@ import 'dart:ui' show SemanticsAction;
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/anime/widgets/mobile_player_controls_layout.dart';
-import 'package:mangayomi/modules/anime/widgets/tv_player_pills.dart';
-import 'package:mangayomi/modules/anime/widgets/unified_settings_sheet.dart';
+import 'package:losat/modules/anime/widgets/mobile_player_controls_layout.dart';
+import 'package:losat/modules/anime/widgets/tv_player_pills.dart';
+import 'package:losat/modules/anime/widgets/unified_settings_sheet.dart';
 
 void main() {
   testWidgets('keeps the mobile top bar below the safe inset', (tester) async {

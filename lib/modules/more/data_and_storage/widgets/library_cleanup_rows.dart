@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/manga_repository.dart';
 
 /// The actions that remove series from the database: what is not in the
 /// library, the library by kind, and the local library. They lived under

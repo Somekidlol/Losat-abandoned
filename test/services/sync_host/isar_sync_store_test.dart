@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/services/sync_host/host_row.dart';
-import 'package:mangayomi/services/sync_host/isar_sync_store.dart';
+import 'package:losat/services/sync_host/host_row.dart';
+import 'package:losat/services/sync_host/isar_sync_store.dart';
 import 'package:mangayomi_sync/testing.dart';
 
 void main() {

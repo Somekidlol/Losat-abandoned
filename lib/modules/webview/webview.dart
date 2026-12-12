@@ -8,16 +8,16 @@ import 'package:shiori/shiori.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/modules/more/settings/general/providers/general_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/external_browser.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/modules/more/settings/general/providers/general_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/external_browser.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/error_toast.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:mangayomi/utils/share.dart';
+import 'package:losat/utils/platform_utils.dart';
+import 'package:losat/utils/share.dart';
 
 class MangaWebView extends ConsumerStatefulWidget {
   final String url;

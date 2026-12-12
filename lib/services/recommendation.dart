@@ -1,11 +1,11 @@
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/services/anilist_discovery.dart';
-import 'package:mangayomi/services/discovery/media_catalog_resolver.dart';
-import 'package:mangayomi/services/discovery/media_lookup_context.dart';
-import 'package:mangayomi/services/discovery/search_target.dart';
-import 'package:mangayomi/services/discovery/trakt_discovery.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/services/anilist_discovery.dart';
+import 'package:losat/services/discovery/media_catalog_resolver.dart';
+import 'package:losat/services/discovery/media_lookup_context.dart';
+import 'package:losat/services/discovery/search_target.dart';
+import 'package:losat/services/discovery/trakt_discovery.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
 
 /// Recommendations for the title represented by [media].
 ///

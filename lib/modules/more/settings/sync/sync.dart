@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/repositories/sync_preference_repository.dart';
-import 'package:mangayomi/modules/more/settings/sync/providers/sync_connection_status_provider.dart';
-import 'package:mangayomi/modules/more/settings/sync/providers/sync_progress_provider.dart';
-import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
-import 'package:mangayomi/utils/date.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/repositories/sync_preference_repository.dart';
+import 'package:losat/modules/more/settings/sync/providers/sync_connection_status_provider.dart';
+import 'package:losat/modules/more/settings/sync/providers/sync_progress_provider.dart';
+import 'package:losat/modules/more/settings/sync/providers/sync_providers.dart';
+import 'package:losat/utils/date.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/sync_preference.dart';
-import 'package:mangayomi/modules/more/settings/sync/device_sync/join_host.dart';
-import 'package:mangayomi/modules/more/settings/sync/widgets/sync_listile.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/sync_server.dart';
-import 'package:mangayomi/utils/log/logger.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:losat/models/sync_preference.dart';
+import 'package:losat/modules/more/settings/sync/device_sync/join_host.dart';
+import 'package:losat/modules/more/settings/sync/widgets/sync_listile.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/sync_server.dart';
+import 'package:losat/utils/log/logger.dart';
+import 'package:losat/services/external_browser.dart';
 
 class SyncScreen extends ConsumerWidget {
   /// The latest sync server, a release the server's workflow makes again

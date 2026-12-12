@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/src/page_pan_forwarding.dart';
+import 'package:losat/modules/manga/reader/subsampling_scale_image_view/src/page_pan_forwarding.dart';
 
 void main() {
   group('a pan past the image edge scrolls the PageView with the finger', () {

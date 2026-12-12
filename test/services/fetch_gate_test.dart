@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/fetch_gate.dart';
+import 'package:losat/services/fetch_gate.dart';
 
 void main() {
   test('lets only so many fetch at once, then the rest in turn', () async {

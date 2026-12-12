@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/repositories/db_write_queue.dart';
+import 'package:losat/utils/error_toast.dart';
 
 class SettingsRepository {
   Settings get current => isar.settings.getSync(227)!;

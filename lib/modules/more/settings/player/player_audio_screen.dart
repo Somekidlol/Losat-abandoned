@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_audio_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/more/settings/player/providers/player_audio_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 class PlayerAudioScreen extends ConsumerStatefulWidget {
   const PlayerAudioScreen({super.key});

@@ -1,17 +1,17 @@
 import 'package:archive/archive.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/category.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/kotatsu_backup.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/restore_invalidation.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/repositories/history_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/restore_repository.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
+import 'package:losat/models/category.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/more/data_and_storage/providers/kotatsu_backup.dart';
+import 'package:losat/modules/more/data_and_storage/providers/restore_invalidation.dart';
+import 'package:losat/repositories/category_repository.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/download_repository.dart';
+import 'package:losat/repositories/history_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/repositories/restore_repository.dart';
+import 'package:losat/repositories/track_repository.dart';
+import 'package:losat/repositories/update_repository.dart';
 
 /// Service responsible for restoring backups created by Kotatsu.
 class KotatsuRestoreService {

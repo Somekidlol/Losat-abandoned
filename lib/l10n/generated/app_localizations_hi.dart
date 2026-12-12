@@ -498,7 +498,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get open_source_licenses_subtitle =>
-      'वे पैकेज जिनसे Mangayomi बना है, और उनके लाइसेंस';
+      'वे पैकेज जिनसे Losat बना है, और उनके लाइसेंस';
 
   @override
   String get open_source_licenses_empty =>
@@ -3175,7 +3175,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get something_went_wrong => 'कुछ गलत हो गया';
 
   @override
-  String get startup_failed => 'Mangayomi प्रारंभ नहीं हो सका';
+  String get startup_failed => 'Losat प्रारंभ नहीं हो सका';
 
   @override
   String sources_with_no_results(int count) {
@@ -3424,7 +3424,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get error_reports_report => 'GitHub पर रिपोर्ट करें';
 
   @override
-  String get error_reports_banner => 'Mangayomi में त्रुटि आई';
+  String get error_reports_banner => 'Losat में त्रुटि आई';
 
   @override
   String get error_reports_banner_action => 'देखें';
@@ -3440,7 +3440,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get error_reports_extension_failure =>
-      'यह त्रुटि किसी एक्सटेंशन से आई है, Mangayomi से नहीं। एक्सटेंशन उस रिपॉजिटरी के प्रबंधकों द्वारा लिखे और बनाए रखे जाते हैं जहाँ से आपने यह स्रोत स्थापित किया है, इसलिए सुधार वहीं होना चाहिए।';
+      'यह त्रुटि किसी एक्सटेंशन से आई है, Losat से नहीं। एक्सटेंशन उस रिपॉजिटरी के प्रबंधकों द्वारा लिखे और बनाए रखे जाते हैं जहाँ से आपने यह स्रोत स्थापित किया है, इसलिए सुधार वहीं होना चाहिए।';
 
   @override
   String get error_reports_already_reported =>
@@ -3455,14 +3455,14 @@ class AppLocalizationsHi extends AppLocalizations {
       'साझाकरण उपलब्ध नहीं है, क्लिपबोर्ड पर कॉपी किया गया।';
 
   @override
-  String get onboarding_title => 'Mangayomi में आपका स्वागत है';
+  String get onboarding_title => 'Losat में आपका स्वागत है';
 
   @override
   String get onboarding_language_title => 'अपनी भाषा चुनें';
 
   @override
   String get onboarding_language_body =>
-      'Mangayomi इसी भाषा में दिखेगा। आप इसे बाद में रूप-रंग में बदल सकते हैं।';
+      'Losat इसी भाषा में दिखेगा। आप इसे बाद में रूप-रंग में बदल सकते हैं।';
 
   @override
   String get onboarding_nav_grouped_body =>
@@ -3799,7 +3799,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get genre_rows => 'शैली पंक्तियाँ';
 
   @override
-  String get share_backup_file => 'Mangayomi बैकअप साझा करें';
+  String get share_backup_file => 'Losat बैकअप साझा करें';
 
   @override
   String get close => 'बंद करें';
@@ -4878,7 +4878,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String sync_refused(String what) {
-    return '$what के कारण सिंक अस्वीकार कर दिया गया। Mangayomi और सिंक सर्वर को अपडेट करें, फिर से कोशिश करें।';
+    return '$what के कारण सिंक अस्वीकार कर दिया गया। Losat और सिंक सर्वर को अपडेट करें, फिर से कोशिश करें।';
   }
 
   @override

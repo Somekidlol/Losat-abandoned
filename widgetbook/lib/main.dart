@@ -24,7 +24,7 @@ class _Look {
   }
 
   ThemeData get theme {
-    // Mangayomi's default palette.
+    // Losat's default palette.
     final scheme = FlexColor.schemesList[2];
     return buildShioriTheme(
       brightness: brightness,
@@ -636,7 +636,7 @@ Widget _settings(BuildContext context) {
           children: [
             ShioriSettingRow(
               title: 'Storage location',
-              subtitle: '/storage/emulated/0/Mangayomi',
+              subtitle: '/storage/emulated/0/Losat',
               icon: Symbols.folder_rounded,
               onTap: () {},
             ),

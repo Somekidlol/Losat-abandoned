@@ -2,15 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
-import 'package:mangayomi/modules/widgets/tv_row_button.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
-import 'package:mangayomi/utils/language.dart';
+import 'package:losat/repositories/source_repository.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/widgets/entry_badge_chip.dart';
+import 'package:losat/modules/widgets/tv_row_button.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/cached_network.dart';
+import 'package:losat/utils/item_type_localization.dart';
+import 'package:losat/utils/language.dart';
 
 class SourceListTile extends StatelessWidget {
   final ItemType itemType;

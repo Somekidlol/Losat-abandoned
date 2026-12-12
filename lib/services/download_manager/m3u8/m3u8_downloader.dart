@@ -8,17 +8,17 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/video.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
-import 'package:mangayomi/services/download_manager/download_retry.dart';
-import 'package:mangayomi/services/download_manager/m3u8/models/download.dart';
-import 'package:mangayomi/services/download_manager/m3u8/models/ts_info.dart';
-import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
-import 'package:mangayomi/services/download_manager/m_downloader.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/video.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/services/http/rhttp/src/model/settings.dart';
+import 'package:losat/services/download_manager/download_retry.dart';
+import 'package:losat/services/download_manager/m3u8/models/download.dart';
+import 'package:losat/services/download_manager/m3u8/models/ts_info.dart';
+import 'package:losat/services/download_manager/download_isolate_pool.dart';
+import 'package:losat/services/download_manager/m_downloader.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
+import 'package:losat/utils/log/logger.dart';
 import 'package:path/path.dart' as path;
 import 'package:convert/convert.dart';
 

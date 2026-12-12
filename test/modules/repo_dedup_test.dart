@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:losat/models/settings.dart';
 
 void main() {
   group('Repo deduplication logic', () {
@@ -90,10 +90,10 @@ void main() {
 
         expect(
           resolveDisplayName(
-            'Mangayomi extensions (m2k3a)',
+            'Losat extensions (m2k3a)',
             'https://m2k3a.github.io/mangayomi-extensions/index.json',
           ),
-          'Mangayomi extensions (m2k3a)',
+          'Losat extensions (m2k3a)',
         );
         expect(
           resolveDisplayName(

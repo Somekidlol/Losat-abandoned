@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/updates/providers/updates_last_seen_provider.dart';
-import 'package:mangayomi/providers/show_updates_badge_state_provider.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/services/fetch_sources_list.dart';
+import 'package:losat/modules/updates/providers/updates_last_seen_provider.dart';
+import 'package:losat/providers/show_updates_badge_state_provider.dart';
+import 'package:losat/repositories/source_repository.dart';
+import 'package:losat/repositories/update_repository.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/services/fetch_sources_list.dart';
 
 class ExtensionBadgeWidget extends ConsumerWidget {
   const ExtensionBadgeWidget({

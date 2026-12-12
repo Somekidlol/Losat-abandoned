@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/manga/widgets/manga_image_card_widget.dart';
+import 'package:losat/eval/model/m_manga.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/manga/widgets/manga_image_card_widget.dart';
 
 class MangaHomeImageCard extends ConsumerStatefulWidget {
   final MManga manga;

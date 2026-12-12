@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/browse/extension/widgets/extension_templates.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/browse/extension/widgets/extension_templates.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/source_repository.dart';
 import 'package:shiori/shiori.dart';
 
 class CreateExtension extends StatefulWidget {

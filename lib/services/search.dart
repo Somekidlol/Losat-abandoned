@@ -1,9 +1,9 @@
-import 'package:mangayomi/eval/model/m_pages.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/providers/browse_state_provider.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/services/isolate_service.dart';
-import 'package:mangayomi/services/local_source_page.dart';
+import 'package:losat/eval/model/m_pages.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/providers/browse_state_provider.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/services/isolate_service.dart';
+import 'package:losat/services/local_source_page.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'search.g.dart';
 

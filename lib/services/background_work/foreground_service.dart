@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/utils/log/logger.dart';
 
 const _channelId = 'mangayomi_background_work';
 const _serviceId = 1207;

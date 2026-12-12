@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/reader_common/reader_chapter_navigation.dart';
+import 'package:losat/modules/reader_common/reader_chapter_navigation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/reader_common/providers/chapter_display.dart';
-import 'package:mangayomi/router/push_router.dart';
-import 'package:mangayomi/modules/manga/reader/widgets/reader_interactive_region.dart';
-import 'package:mangayomi/utils/chapter_gaps.dart';
+import 'package:losat/modules/reader_common/providers/chapter_display.dart';
+import 'package:losat/router/push_router.dart';
+import 'package:losat/modules/manga/reader/widgets/reader_interactive_region.dart';
+import 'package:losat/utils/chapter_gaps.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/download_repository.dart';
 
 /// Between two chapters: the one just read, the next one (or the end of the
 /// series), and what to do about it.

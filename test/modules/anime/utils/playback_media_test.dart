@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/anime/utils/playback_media.dart';
+import 'package:losat/modules/anime/utils/playback_media.dart';
 
 void main() {
   group('localFileUri', () {

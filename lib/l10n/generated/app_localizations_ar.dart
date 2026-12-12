@@ -510,7 +510,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get open_source_licenses_subtitle =>
-      'الحزم التي بُنيت بها Mangayomi وتراخيصها';
+      'الحزم التي بُنيت بها Losat وتراخيصها';
 
   @override
   String get open_source_licenses_empty => 'لا تتوفر معلومات عن التراخيص.';
@@ -2611,10 +2611,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tracked => 'تتبع';
 
   @override
-  String get auth_unlock_msg => 'المصادقة لفتح قفل Mangayomi';
+  String get auth_unlock_msg => 'المصادقة لفتح قفل Losat';
 
   @override
-  String get app_locked => 'Mangayomi مقفول';
+  String get app_locked => 'Losat مقفول';
 
   @override
   String get auth_to_continue => 'المصادقة للمتابعة';
@@ -3174,7 +3174,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get something_went_wrong => 'حدث خطأ ما';
 
   @override
-  String get startup_failed => 'تعذر على Mangayomi إكمال بدء التشغيل';
+  String get startup_failed => 'تعذر على Losat إكمال بدء التشغيل';
 
   @override
   String sources_with_no_results(int count) {
@@ -3422,7 +3422,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get error_reports_report => 'إبلاغ على GitHub';
 
   @override
-  String get error_reports_banner => 'واجه Mangayomi خطأ';
+  String get error_reports_banner => 'واجه Losat خطأ';
 
   @override
   String get error_reports_banner_action => 'عرض';
@@ -3438,7 +3438,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get error_reports_extension_failure =>
-      'هذا الخطأ ناتج عن إضافة وليس من تطبيق Mangayomi. تتم كتابة الإضافات وصيانتها بواسطة مسؤولي المستودع الذي قمت بتثبيت هذا المصدر منه، لذا يجب إصلاحه هناك. اسم المصدر وما كنت تفتحه هي تفاصيل مفيدة لتقديمها لهم.';
+      'هذا الخطأ ناتج عن إضافة وليس من تطبيق Losat. تتم كتابة الإضافات وصيانتها بواسطة مسؤولي المستودع الذي قمت بتثبيت هذا المصدر منه، لذا يجب إصلاحه هناك. اسم المصدر وما كنت تفتحه هي تفاصيل مفيدة لتقديمها لهم.';
 
   @override
   String get error_reports_already_reported => 'تم الإبلاغ مسبقاً';
@@ -3452,14 +3452,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'المشاركة غير متاحة، تم النسخ إلى الحافظة.';
 
   @override
-  String get onboarding_title => 'مرحباً بك في Mangayomi';
+  String get onboarding_title => 'مرحباً بك في Losat';
 
   @override
   String get onboarding_language_title => 'اختر لغتك';
 
   @override
   String get onboarding_language_body =>
-      'يُعرض Mangayomi بهذه اللغة. يمكنك تغييرها لاحقًا من المظهر.';
+      'يُعرض Losat بهذه اللغة. يمكنك تغييرها لاحقًا من المظهر.';
 
   @override
   String get onboarding_nav_grouped_body =>
@@ -3796,7 +3796,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get genre_rows => 'صفوف التصنيفات';
 
   @override
-  String get share_backup_file => 'مشاركة نسخة Mangayomi الاحتياطية';
+  String get share_backup_file => 'مشاركة نسخة Losat الاحتياطية';
 
   @override
   String get close => 'إغلاق';
@@ -4866,7 +4866,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sync_refused(String what) {
-    return 'رُفضت المزامنة بسبب $what. حدّث Mangayomi وخادم المزامنة، ثم حاول مرة أخرى.';
+    return 'رُفضت المزامنة بسبب $what. حدّث Losat وخادم المزامنة، ثم حاول مرة أخرى.';
   }
 
   @override

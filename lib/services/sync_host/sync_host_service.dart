@@ -7,9 +7,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:mangayomi_sync/mangayomi_sync.dart';
-import 'package:mangayomi/services/sync_host/sync_secrets.dart';
-import 'package:mangayomi/src/rust/api/sync_host.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/services/sync_host/sync_secrets.dart';
+import 'package:losat/src/rust/api/sync_host.dart';
+import 'package:losat/utils/error_toast.dart';
 
 /// A device that sent the right pairing code, waiting for the user to let
 /// it in.

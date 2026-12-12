@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
+import 'package:losat/eval/model/m_bridge.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

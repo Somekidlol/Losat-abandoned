@@ -1,6 +1,6 @@
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
 part 'history.g.dart';
 
 @collection

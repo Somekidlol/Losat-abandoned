@@ -3,15 +3,15 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/sync_preference.dart';
-import 'package:mangayomi/providers/sync_progress_provider.dart';
-import 'package:mangayomi/providers/sync_providers.dart';
+import 'package:losat/models/sync_preference.dart';
+import 'package:losat/providers/sync_progress_provider.dart';
+import 'package:losat/providers/sync_providers.dart';
 import 'package:mangayomi_sync/mangayomi_sync.dart';
-import 'package:mangayomi/services/sync_server.dart';
-import 'package:mangayomi/services/sync_host/sync_host_providers.dart';
-import 'package:mangayomi/services/sync_host/sync_host_service.dart';
-import 'package:mangayomi/services/sync_host/sync_secrets.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/services/sync_server.dart';
+import 'package:losat/services/sync_host/sync_host_providers.dart';
+import 'package:losat/services/sync_host/sync_host_service.dart';
+import 'package:losat/services/sync_host/sync_secrets.dart';
+import 'package:losat/utils/error_toast.dart';
 
 /// A device that sent the right code, until the user answers.
 class PendingPairing {

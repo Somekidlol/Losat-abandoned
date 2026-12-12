@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:mangayomi/repositories/changed_part_repository.dart';
+import 'package:losat/repositories/changed_part_repository.dart';
 
 /// Generates a `clientId`: a value made once when a synced row is created,
 /// then only ever compared, never regenerated for that row again (see

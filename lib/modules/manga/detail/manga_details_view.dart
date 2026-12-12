@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/detail_header_action.dart';
+import 'package:losat/modules/manga/detail/widgets/detail_header_action.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/mass_migration/services/mass_migration_service.dart';
-import 'package:mangayomi/modules/library/widgets/category_selection_dialog.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/services/get_detail.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/modules/manga/detail/manga_detail_view.dart';
+import 'package:losat/eval/model/m_manga.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/mass_migration/services/mass_migration_service.dart';
+import 'package:losat/modules/library/widgets/category_selection_dialog.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/category_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/repositories/source_repository.dart';
+import 'package:losat/services/get_detail.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/modules/manga/detail/manga_detail_view.dart';
 
 enum _DuplicateLibraryAction { addAnyway, migrate }
 

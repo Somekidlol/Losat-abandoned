@@ -1,5 +1,5 @@
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
 
 /// [track] one chapter or episode further, as reading one would move it: a
 /// planned entry becomes in progress, the last one completes it, and the

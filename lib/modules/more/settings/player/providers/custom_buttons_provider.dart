@@ -1,5 +1,5 @@
-import 'package:mangayomi/models/custom_button.dart';
-import 'package:mangayomi/repositories/custom_button_repository.dart';
+import 'package:losat/models/custom_button.dart';
+import 'package:losat/repositories/custom_button_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'custom_buttons_provider.g.dart';
 

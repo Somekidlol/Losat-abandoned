@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit_video/media_kit_video.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/modules/anime/providers/anime_player_controller_provider.dart';
-import 'package:mangayomi/modules/anime/widgets/play_or_pause_button.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/router/push_router.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/modules/anime/providers/anime_player_controller_provider.dart';
+import 'package:losat/modules/anime/widgets/play_or_pause_button.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/router/push_router.dart';
 import 'package:shiori/shiori.dart';
 
 /// The controls in the middle of the picture: the previous and the next

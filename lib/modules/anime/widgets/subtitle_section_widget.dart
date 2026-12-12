@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/video.dart' as vid;
-import 'package:mangayomi/modules/anime/utils/audio_track_label.dart';
-import 'package:mangayomi/modules/anime/utils/track_list_builder.dart';
-import 'package:mangayomi/modules/anime/widgets/search_subtitles.dart';
-import 'package:mangayomi/modules/anime/widgets/unified_settings_sheet.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/video.dart' as vid;
+import 'package:losat/modules/anime/utils/audio_track_label.dart';
+import 'package:losat/modules/anime/utils/track_list_builder.dart';
+import 'package:losat/modules/anime/widgets/search_subtitles.dart';
+import 'package:losat/modules/anime/widgets/unified_settings_sheet.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:media_kit/media_kit.dart';
 
 /// The player settings sheet's "subtitle" section: delay/speed steppers plus

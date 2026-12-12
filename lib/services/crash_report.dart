@@ -190,7 +190,7 @@ bool isExtensionFailure(Object error, {String? source, String? stack}) {
   final text = error.toString();
   final stackText = stack ?? '';
   return source == 'updateMangaDetail' ||
-      stackText.contains('package:mangayomi/eval/') ||
+      stackText.contains('package:losat/eval/') ||
       stackText.contains('package:d4rt/') ||
       stackText.contains('package:flutter_qjs/') ||
       // d4rt, the Dart interpreter
@@ -232,10 +232,10 @@ CrashReportScope crashReportScope(CrashReport report) {
   return CrashReportScope.app;
 }
 
-/// Whether this report belongs in Mangayomi's issue tracker.
+/// Whether this report belongs in Losat's issue tracker.
 ///
 /// Network/image failures need retry or source-specific help, while extension
-/// failures belong to the extension. Offering either a Mangayomi bug button
+/// failures belong to the extension. Offering either a Losat bug button
 /// creates reports that cannot lead to an app fix.
 bool isReportableFailure(CrashReport report) =>
     crashReportScope(report) == CrashReportScope.app;

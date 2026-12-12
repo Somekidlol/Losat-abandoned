@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/repositories/settings_repository.dart';
 import 'package:path/path.dart' as path;
 
 class AppLogger {

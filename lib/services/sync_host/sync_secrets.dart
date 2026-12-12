@@ -5,8 +5,8 @@
 import 'dart:convert';
 
 import 'package:mangayomi_sync/mangayomi_sync.dart';
-import 'package:mangayomi/services/secure_storage.dart';
-import 'package:mangayomi/src/rust/api/sync_host.dart';
+import 'package:losat/services/secure_storage.dart';
+import 'package:losat/src/rust/api/sync_host.dart';
 
 /// Where the secrets go: the OS secure storage, or a map in tests.
 abstract interface class SecretStore {

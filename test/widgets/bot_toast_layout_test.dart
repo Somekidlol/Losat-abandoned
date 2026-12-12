@@ -1,8 +1,8 @@
 import 'package:bot_toast/bot_toast.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/router/router.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/router/router.dart';
 
 void main() {
   testWidgets('real Cloudflare toast keeps its message and action readable', (

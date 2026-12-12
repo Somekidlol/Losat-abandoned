@@ -2,15 +2,15 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/manga/reader/mixins/reader_double_page_mixin.dart';
-import 'package:mangayomi/modules/manga/reader/mixins/reader_memory_management.dart';
-import 'package:mangayomi/modules/manga/reader/mixins/reader_zoom_control.dart';
-import 'package:mangayomi/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart';
-import 'package:mangayomi/modules/manga/reader/services/page_navigation_service.dart';
-import 'package:mangayomi/modules/manga/reader/utils/reader_motion.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/services/volume_keys.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/manga/reader/mixins/reader_double_page_mixin.dart';
+import 'package:losat/modules/manga/reader/mixins/reader_memory_management.dart';
+import 'package:losat/modules/manga/reader/mixins/reader_zoom_control.dart';
+import 'package:losat/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart';
+import 'package:losat/modules/manga/reader/services/page_navigation_service.dart';
+import 'package:losat/modules/manga/reader/utils/reader_motion.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/services/volume_keys.dart';
 
 /// Handles hardware volume keys, desktop wheel navigation, e-ink page-turn
 /// flashing, and zoomed/paged/webtoon page navigation for the manga reader.

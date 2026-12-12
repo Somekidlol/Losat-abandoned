@@ -3,17 +3,17 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/services/local_folders.dart';
-import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
-import 'package:mangayomi/modules/widgets/error_state.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/services/fetch_subtitles.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/services/local_folders.dart';
+import 'package:losat/modules/widgets/custom_extended_image_provider.dart';
+import 'package:losat/modules/widgets/error_state.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/services/fetch_subtitles.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/services/http/rhttp/src/model/settings.dart';
+import 'package:losat/utils/log/logger.dart';
 import 'package:path/path.dart' as path;
 
 class SubtitlesWidgetSearch extends ConsumerStatefulWidget {

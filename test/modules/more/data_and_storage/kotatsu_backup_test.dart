@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/kotatsu_backup.dart';
+import 'package:losat/modules/more/data_and_storage/providers/kotatsu_backup.dart';
 
 void main() {
   Archive backupArchive({

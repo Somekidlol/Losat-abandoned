@@ -1,6 +1,6 @@
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
 
 /// Which library entries a library update leaves alone.
 ///

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/browse/extension/widgets/extension_code_selection_toolbar.dart';
+import 'package:losat/modules/browse/extension/widgets/extension_code_selection_toolbar.dart';
 import 'package:re_editor/re_editor.dart';
 
 void main() {

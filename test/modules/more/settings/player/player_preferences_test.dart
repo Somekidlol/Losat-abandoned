@@ -4,12 +4,12 @@ import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/main.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_decoder_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/player/providers/player_state_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:losat/main.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/more/settings/player/providers/player_decoder_state_provider.dart';
+import 'package:losat/modules/more/settings/player/providers/player_state_provider.dart';
+import 'package:losat/repositories/settings_repository.dart';
 
 /// The player's fit outlives the episode (#996), subtitles can start off
 /// (#615), and the Linux decoders stay chosen on Linux (#627).

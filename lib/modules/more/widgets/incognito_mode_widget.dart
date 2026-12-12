@@ -1,11 +1,11 @@
 import 'package:shiori/shiori.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/services/discord_rpc.dart';
-import 'package:mangayomi/modules/more/providers/incognito_mode_state_provider.dart';
-import 'package:mangayomi/modules/more/settings/general/providers/general_state_provider.dart';
-import 'package:mangayomi/modules/more/widgets/list_tile_widget.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/services/discord_rpc.dart';
+import 'package:losat/modules/more/providers/incognito_mode_state_provider.dart';
+import 'package:losat/modules/more/settings/general/providers/general_state_provider.dart';
+import 'package:losat/modules/more/widgets/list_tile_widget.dart';
+import 'package:losat/providers/l10n_providers.dart';
 
 class IncognitoModeWidget extends ConsumerWidget {
   const IncognitoModeWidget({super.key});

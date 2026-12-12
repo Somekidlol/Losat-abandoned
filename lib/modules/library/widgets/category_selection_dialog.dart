@@ -2,15 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
-import 'package:mangayomi/modules/library/widgets/list_tile_manga_category.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/chapter_filter_list_tile_widget.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/extensions/build_context_extensions.dart';
+import 'package:losat/repositories/category_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/library/providers/library_state_provider.dart';
+import 'package:losat/modules/library/widgets/list_tile_manga_category.dart';
+import 'package:losat/modules/manga/detail/providers/state_providers.dart';
+import 'package:losat/modules/manga/detail/widgets/chapter_filter_list_tile_widget.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/extensions/build_context_extensions.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
 void showCategorySelectionDialog({

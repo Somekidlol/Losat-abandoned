@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/widgets/custom_sliver_grouped_list_view.dart';
+import 'package:losat/modules/widgets/custom_sliver_grouped_list_view.dart';
 
 /// When the grouped list re-sorts, and when it leaves well alone.
 ///

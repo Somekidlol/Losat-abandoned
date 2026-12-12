@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/anime/utils/audio_track_fallback.dart';
+import 'package:losat/modules/anime/utils/audio_track_fallback.dart';
 import 'package:media_kit/media_kit.dart';
 
 void main() {

@@ -1,7 +1,7 @@
-import 'package:mangayomi/eval/lib.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/services/source_code_errors.dart';
+import 'package:losat/eval/lib.dart';
+import 'package:losat/eval/model/source_preference.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/services/source_code_errors.dart';
 
 /// The source's own settings, or none when its code will not run.
 List<SourcePreference> getSourcePreference({required Source source}) {

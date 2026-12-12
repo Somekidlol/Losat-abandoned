@@ -1,23 +1,23 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/widgets/error_state.dart';
+import 'package:losat/modules/widgets/error_state.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/modules/calendar/models/upcoming_ui_model.dart';
-import 'package:mangayomi/modules/calendar/providers/calendar_provider.dart';
-import 'package:mangayomi/modules/calendar/widgets/upcoming_calendar.dart';
-import 'package:mangayomi/modules/calendar/widgets/upcoming_item.dart'
+import 'package:losat/models/manga.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/modules/calendar/models/upcoming_ui_model.dart';
+import 'package:losat/modules/calendar/providers/calendar_provider.dart';
+import 'package:losat/modules/calendar/widgets/upcoming_calendar.dart';
+import 'package:losat/modules/calendar/widgets/upcoming_item.dart'
     as widgets;
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/widgets/progress_center.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/date.dart';
-import 'package:mangayomi/utils/fetch_interval.dart';
-import 'package:mangayomi/utils/item_type_filters.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/widgets/progress_center.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/date.dart';
+import 'package:losat/utils/fetch_interval.dart';
+import 'package:losat/utils/item_type_filters.dart';
+import 'package:losat/utils/item_type_localization.dart';
+import 'package:losat/modules/main_view/providers/tv_mode_provider.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
   final ItemType? itemType;

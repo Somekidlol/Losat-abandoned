@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/error_toast.dart';
 
 Future<List<ImdbTitle>> fetchImdbTitles(String query) async {
   final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});

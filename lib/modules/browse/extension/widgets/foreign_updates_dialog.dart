@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/extension_update.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/extension_update.dart';
 import 'package:shiori/shiori.dart';
 
 /// What to do with the updates that come from another repository when

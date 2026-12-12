@@ -1,19 +1,19 @@
-import 'package:mangayomi/utils/chapter_recognition.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/update_repository.dart';
-import 'package:mangayomi/services/chapter_cache.dart';
-import 'package:mangayomi/services/downloaded_chapter.dart';
-import 'package:mangayomi/services/get_detail.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
-import 'package:mangayomi/utils/fetch_interval.dart';
-import 'package:mangayomi/utils/utils.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/utils/chapter_recognition.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/repositories/update_repository.dart';
+import 'package:losat/services/chapter_cache.dart';
+import 'package:losat/services/downloaded_chapter.dart';
+import 'package:losat/services/get_detail.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
+import 'package:losat/utils/fetch_interval.dart';
+import 'package:losat/utils/utils.dart';
+import 'package:losat/utils/error_toast.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:mangayomi/services/download_manager/download_gate.dart';
+import 'package:losat/services/download_manager/download_gate.dart';
 part 'update_manga_detail_providers.g.dart';
 
 @riverpod

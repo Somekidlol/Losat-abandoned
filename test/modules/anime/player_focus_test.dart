@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/anime/utils/player_focus.dart';
+import 'package:losat/modules/anime/utils/player_focus.dart';
 
 void main() {
   testWidgets('restores player focus before a focused control is removed', (

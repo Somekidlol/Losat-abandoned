@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/read_action.dart';
-import 'package:mangayomi/modules/more/providers/incognito_mode_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/manga/detail/widgets/read_action.dart';
+import 'package:losat/modules/more/providers/incognito_mode_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/extensions/chapter_extensions.dart';
+import 'package:losat/utils/extensions/manga_extensions.dart';
 import 'package:shiori/shiori.dart';
 
 class ContinueReaderButton extends ConsumerWidget {

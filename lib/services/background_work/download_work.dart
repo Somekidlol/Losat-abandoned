@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/services/background_work/background_work.dart';
-import 'package:mangayomi/services/download_manager/download_gate.dart';
+import 'package:losat/models/download.dart';
+import 'package:losat/repositories/download_repository.dart';
+import 'package:losat/services/background_work/background_work.dart';
+import 'package:losat/services/download_manager/download_gate.dart';
 
 /// Keeps the background work notification in step with the downloads of this
 /// session: begun with the first, ended with the last, counting the chapters

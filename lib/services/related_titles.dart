@@ -1,6 +1,6 @@
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/services/anilist_discovery.dart';
-import 'package:mangayomi/services/discovery/kitsu_discovery.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/services/anilist_discovery.dart';
+import 'package:losat/services/discovery/kitsu_discovery.dart';
 
 /// A title related to the one being read, ready to put on screen.
 ///

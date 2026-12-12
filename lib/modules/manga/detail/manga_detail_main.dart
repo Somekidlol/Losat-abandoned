@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/manga/detail/manga_details_view.dart';
-import 'package:mangayomi/modules/manga/detail/providers/update_manga_detail_providers.dart';
-import 'package:mangayomi/modules/manga/detail/providers/isar_providers.dart';
-import 'package:mangayomi/modules/widgets/error_text.dart';
-import 'package:mangayomi/modules/widgets/progress_center.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/manga/detail/manga_details_view.dart';
+import 'package:losat/modules/manga/detail/providers/update_manga_detail_providers.dart';
+import 'package:losat/modules/manga/detail/providers/isar_providers.dart';
+import 'package:losat/modules/widgets/error_text.dart';
+import 'package:losat/modules/widgets/progress_center.dart';
+import 'package:losat/repositories/source_repository.dart';
 
 class MangaReaderDetail extends ConsumerStatefulWidget {
   final int mangaId;

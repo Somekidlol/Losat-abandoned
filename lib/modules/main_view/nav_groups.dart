@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/repositories/settings_repository.dart';
 
 /// Destinations the navigation folds into one, each switched from its own
 /// screen: the three libraries into Library, Updates and History into

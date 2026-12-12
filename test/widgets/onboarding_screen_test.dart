@@ -3,18 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/library/providers/file_scanner.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/onboarding/onboarding_screen.dart';
-import 'package:mangayomi/modules/main_view/nav_groups.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/modules/widgets/tv_pill.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/l10n_delegates.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/library/providers/file_scanner.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/onboarding/onboarding_screen.dart';
+import 'package:losat/modules/main_view/nav_groups.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/modules/widgets/tv_pill.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 const _goodUrl = 'https://example.invalid/index.json';
 
@@ -159,7 +159,7 @@ void main() {
       tester,
     ) async {
       await pump(tester);
-      expect(find.text('Welcome to Mangayomi'), findsOneWidget);
+      expect(find.text('Welcome to Losat'), findsOneWidget);
       for (final label in ['Manga', 'Anime', 'Novel']) {
         expect(find.widgetWithText(FilterChip, label), findsOneWidget);
       }
@@ -420,7 +420,7 @@ void main() {
         find.widgetWithIcon(IconButton, Symbols.arrow_back_rounded),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Welcome to Mangayomi'), findsOneWidget);
+      expect(find.text('Welcome to Losat'), findsOneWidget);
 
       await tester.tap(
         find.widgetWithIcon(IconButton, Symbols.arrow_back_rounded),
@@ -450,7 +450,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Your libraries'), findsNothing);
-      expect(find.text('Welcome to Mangayomi'), findsOneWidget);
+      expect(find.text('Welcome to Losat'), findsOneWidget);
     });
   });
 

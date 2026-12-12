@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/mass_migration/models/mass_migration_models.dart';
-import 'package:mangayomi/modules/mass_migration/services/mass_migration_service.dart';
-import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_applying_phase.dart';
-import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_matching_phase.dart';
-import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_resolved_item_card.dart';
-import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_summary_phase.dart';
-import 'package:mangayomi/modules/mass_migration/widgets/mass_migration_widgets.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/get_detail.dart';
+import 'package:losat/eval/model/m_manga.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/mass_migration/models/mass_migration_models.dart';
+import 'package:losat/modules/mass_migration/services/mass_migration_service.dart';
+import 'package:losat/modules/mass_migration/widgets/mass_migration_applying_phase.dart';
+import 'package:losat/modules/mass_migration/widgets/mass_migration_matching_phase.dart';
+import 'package:losat/modules/mass_migration/widgets/mass_migration_resolved_item_card.dart';
+import 'package:losat/modules/mass_migration/widgets/mass_migration_summary_phase.dart';
+import 'package:losat/modules/mass_migration/widgets/mass_migration_widgets.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/get_detail.dart';
 import 'package:shiori/shiori.dart';
 
 enum _MassMigrationPhase { matching, review, applying, summary }

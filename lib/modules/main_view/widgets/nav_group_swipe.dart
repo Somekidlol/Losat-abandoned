@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/modules/main_view/nav_groups.dart';
-import 'package:mangayomi/modules/main_view/widgets/nav_group_switcher.dart';
-import 'package:mangayomi/modules/widgets/side_swipe_detector.dart';
+import 'package:losat/modules/main_view/nav_groups.dart';
+import 'package:losat/modules/main_view/widgets/nav_group_switcher.dart';
+import 'package:losat/modules/widgets/side_swipe_detector.dart';
 
 /// A sideways swipe over [child] opens the next or the previous member of
 /// [route]'s group, as a tap on the group's switcher would: Manga, Anime and

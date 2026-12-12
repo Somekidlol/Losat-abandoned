@@ -1,6 +1,6 @@
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/services/fetch_sources_list.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/services/fetch_sources_list.dart';
 
 /// One repository's listing of an extension.
 class ExtensionOffer {

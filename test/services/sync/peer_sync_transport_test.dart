@@ -3,9 +3,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/sync_preference.dart';
-import 'package:mangayomi/services/sync/sync_transport.dart';
-import 'package:mangayomi/src/rust/api/sync_host.dart';
+import 'package:losat/models/sync_preference.dart';
+import 'package:losat/services/sync/sync_transport.dart';
+import 'package:losat/src/rust/api/sync_host.dart';
 
 /// A host at one address: answering, refusing, or not there at all.
 class _FakeClient implements SyncPeerClient {

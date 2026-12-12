@@ -1,18 +1,18 @@
 import 'dart:io';
 
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/modules/browse/widgets/extension_server_warning_banner.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/repositories/source_repository.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:losat/modules/browse/widgets/extension_server_warning_banner.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/reader_state_provider.dart';
 
 class BrowseSScreen extends ConsumerWidget {
   const BrowseSScreen({super.key});

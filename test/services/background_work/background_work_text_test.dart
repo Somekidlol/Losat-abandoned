@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/l10n/generated/app_localizations_en.dart';
-import 'package:mangayomi/services/background_work/background_work.dart';
+import 'package:losat/l10n/generated/app_localizations_en.dart';
+import 'package:losat/services/background_work/background_work.dart';
 
 void main() {
   final l10n = AppLocalizationsEn();

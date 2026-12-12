@@ -3,16 +3,16 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/library/providers/file_scanner.dart';
-import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
-import 'package:mangayomi/modules/library/providers/local_archive.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/library/providers/file_scanner.dart';
+import 'package:losat/modules/library/providers/library_state_provider.dart';
+import 'package:losat/modules/library/providers/local_archive.dart';
+import 'package:losat/modules/manga/detail/providers/state_providers.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/repositories/download_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/utils/extensions/chapter_extensions.dart';
 import 'package:path/path.dart' as p;
 
 /// Shows a dialog for deleting selected manga from library and/or device.

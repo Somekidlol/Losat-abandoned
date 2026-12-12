@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/anime/widgets/tv_player_focusable.dart';
+import 'package:losat/modules/anime/widgets/tv_player_focusable.dart';
 
 void main() {
   testWidgets('a focused button reads its icon on the accent', (tester) async {

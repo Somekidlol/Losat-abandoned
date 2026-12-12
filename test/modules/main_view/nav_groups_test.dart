@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/main_view/nav_groups.dart';
+import 'package:losat/modules/main_view/nav_groups.dart';
 
 void main() {
   const all = [

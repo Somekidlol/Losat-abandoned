@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/download_manager/download_gate.dart';
+import 'package:losat/services/download_manager/download_gate.dart';
 
 void main() {
   test('scheduled downloads notify as they come and go', () {

@@ -4,8 +4,8 @@ import 'dart:io';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/src/rust/api/sync_host.dart';
-import 'package:mangayomi/src/rust/frb_generated.dart';
+import 'package:losat/src/rust/api/sync_host.dart';
+import 'package:losat/src/rust/frb_generated.dart';
 
 /// The sync host and its client through the real bridge: pairing, then a
 /// sync, between two identities on this machine.

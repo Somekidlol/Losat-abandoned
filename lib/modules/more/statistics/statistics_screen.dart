@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/widgets/error_state.dart';
+import 'package:losat/modules/widgets/error_state.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/more/statistics/statistics_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/item_type_filters.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/more/statistics/statistics_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/item_type_filters.dart';
+import 'package:losat/utils/item_type_localization.dart';
+import 'package:losat/modules/main_view/providers/tv_mode_provider.dart';
 
 class StatisticsScreen extends ConsumerStatefulWidget {
   const StatisticsScreen({super.key});

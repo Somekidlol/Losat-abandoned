@@ -10,23 +10,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/main.dart' as app;
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/page.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/modules/library/providers/file_scanner.dart';
-import 'package:mangayomi/modules/manga/download/providers/convert_to_cbz.dart';
-import 'package:mangayomi/modules/manga/download/providers/download_provider.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/services/chapter_cache.dart';
-import 'package:mangayomi/services/download_manager/download_isolate_pool.dart';
-import 'package:mangayomi/services/get_chapter_pages.dart';
-import 'package:mangayomi/utils/headers.dart';
-import 'package:mangayomi/utils/reg_exp_matcher.dart';
+import 'package:losat/main.dart' as app;
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/download.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/page.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/modules/library/providers/file_scanner.dart';
+import 'package:losat/modules/manga/download/providers/convert_to_cbz.dart';
+import 'package:losat/modules/manga/download/providers/download_provider.dart';
+import 'package:losat/repositories/db_write_queue.dart';
+import 'package:losat/services/chapter_cache.dart';
+import 'package:losat/services/download_manager/download_isolate_pool.dart';
+import 'package:losat/services/get_chapter_pages.dart';
+import 'package:losat/utils/headers.dart';
+import 'package:losat/utils/reg_exp_matcher.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 
@@ -199,7 +199,7 @@ Future<void> _checkDownload(
   final mangaDirectory = Directory(
     p.join(
       directory.path,
-      'Mangayomi',
+      'Losat',
       'downloads',
       'Manga',
       'test (EN)',

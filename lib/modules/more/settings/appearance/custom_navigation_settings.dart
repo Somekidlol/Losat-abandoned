@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/utils/platform_utils.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/main_view/nav_groups.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/modules/more/settings/appearance/appearance_screen.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/modules/main_view/nav_groups.dart';
+import 'package:losat/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:losat/modules/more/settings/appearance/appearance_screen.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
 
 class CustomNavigationSettings extends ConsumerStatefulWidget {
   const CustomNavigationSettings({super.key});

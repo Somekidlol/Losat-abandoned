@@ -1,5 +1,5 @@
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
 
 enum MediaKind { unknown, anime, movie, show }
 

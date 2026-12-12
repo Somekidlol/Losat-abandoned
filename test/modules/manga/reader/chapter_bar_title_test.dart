@@ -2,12 +2,12 @@ import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/reader_common/providers/chapter_display.dart';
-import 'package:mangayomi/modules/reader_common/widgets/chapter_bar_title.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/l10n_delegates.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/reader_common/providers/chapter_display.dart';
+import 'package:losat/modules/reader_common/widgets/chapter_bar_title.dart';
 import 'package:shiori/shiori.dart';
 
 class _ByNumber extends ChapterNumberDisplay {

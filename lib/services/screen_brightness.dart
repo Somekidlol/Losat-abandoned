@@ -13,7 +13,7 @@ class ScreenBrightness {
   ScreenBrightness._();
 
   static const _channel = MethodChannel(
-    'com.kodjodevf.mangayomi.screen_brightness',
+    'com.somekidlol.losat.screen_brightness',
   );
 
   /// Forces [isSupported] in tests, which run on the desktop.

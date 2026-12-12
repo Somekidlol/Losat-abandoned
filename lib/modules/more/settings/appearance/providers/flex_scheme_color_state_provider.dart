@@ -1,1 +1,1 @@
-export 'package:mangayomi/providers/flex_scheme_color_state_provider.dart';
+export 'package:losat/providers/flex_scheme_color_state_provider.dart';

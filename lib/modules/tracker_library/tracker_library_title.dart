@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/more/settings/track/providers/track_providers.dart';
-import 'package:mangayomi/modules/widgets/tracker_account_avatar.dart';
+import 'package:losat/modules/more/settings/track/providers/track_providers.dart';
+import 'package:losat/modules/widgets/tracker_account_avatar.dart';
 import 'package:shiori/shiori.dart';
 
 /// The app bar title for a tracker's library: the service and item type, with

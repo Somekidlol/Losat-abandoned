@@ -3,16 +3,16 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/utils/manga_cover_actions.dart';
-import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
-import 'package:mangayomi/modules/widgets/image_actions_sheet.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/utils/downloaded_page_file.dart';
-import 'package:mangayomi/utils/extensions/others.dart';
-import 'package:mangayomi/utils/share.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/utils/manga_cover_actions.dart';
+import 'package:losat/modules/manga/reader/u_chap_data_preload.dart';
+import 'package:losat/modules/widgets/image_actions_sheet.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/utils/downloaded_page_file.dart';
+import 'package:losat/utils/extensions/others.dart';
+import 'package:losat/utils/share.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path/path.dart' as p;
 

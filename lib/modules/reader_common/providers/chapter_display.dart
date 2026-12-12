@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/utils/chapter_recognition.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/utils/chapter_recognition.dart';
 
 /// The series whose chapters are listed by number ("Chapter 12") rather
 /// than by the title their source gives them, which can be long, carry the

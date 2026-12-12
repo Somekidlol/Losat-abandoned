@@ -5,11 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/anime/providers/auto_play_next_provider.dart';
+import 'package:losat/modules/anime/providers/auto_play_next_provider.dart';
 import 'package:media_kit/media_kit.dart';
-import 'package:mangayomi/modules/anime/widgets/tv_player_focusable.dart';
-import 'package:mangayomi/modules/anime/widgets/tv_player_pills.dart';
-import 'package:mangayomi/modules/anime/widgets/tv_player_seek_bar.dart';
+import 'package:losat/modules/anime/widgets/tv_player_focusable.dart';
+import 'package:losat/modules/anime/widgets/tv_player_pills.dart';
+import 'package:losat/modules/anime/widgets/tv_player_seek_bar.dart';
 
 /// A dedicated, Netflix-style controls overlay for the anime player on TV.
 ///

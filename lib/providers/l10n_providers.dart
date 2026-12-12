@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/repositories/settings_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
 part 'l10n_providers.g.dart';
 
 @riverpod

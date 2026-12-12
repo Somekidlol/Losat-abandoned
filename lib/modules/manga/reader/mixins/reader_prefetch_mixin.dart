@@ -4,18 +4,18 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/services/local_folders.dart';
-import 'package:mangayomi/modules/manga/archive_reader/providers/archive_reader_providers.dart';
-import 'package:mangayomi/modules/manga/reader/mixins/reader_memory_management.dart';
-import 'package:mangayomi/modules/manga/reader/providers/reader_controller_provider.dart';
-import 'package:mangayomi/modules/manga/reader/u_chap_data_preload.dart';
-import 'package:mangayomi/services/reader/tall_image_slices.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/widgets/custom_extended_image_provider.dart';
-import 'package:mangayomi/services/downloaded_chapter.dart';
-import 'package:mangayomi/services/get_chapter_pages.dart';
-import 'package:mangayomi/utils/extensions/others.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/services/local_folders.dart';
+import 'package:losat/modules/manga/archive_reader/providers/archive_reader_providers.dart';
+import 'package:losat/modules/manga/reader/mixins/reader_memory_management.dart';
+import 'package:losat/modules/manga/reader/providers/reader_controller_provider.dart';
+import 'package:losat/modules/manga/reader/u_chap_data_preload.dart';
+import 'package:losat/services/reader/tall_image_slices.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/widgets/custom_extended_image_provider.dart';
+import 'package:losat/services/downloaded_chapter.dart';
+import 'package:losat/services/get_chapter_pages.dart';
+import 'package:losat/utils/extensions/others.dart';
 
 /// Handles background chapter preloading, evicted archive page reloading,
 /// ordered image prefetching, and wide-page splitting for the manga reader.

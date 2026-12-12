@@ -1,1 +1,1 @@
-export 'package:mangayomi/services/archive_reader/models/models.dart';
+export 'package:losat/services/archive_reader/models/models.dart';

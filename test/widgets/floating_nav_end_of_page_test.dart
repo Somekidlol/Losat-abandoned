@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/widgets/floating_nav_bar.dart';
-import 'package:mangayomi/modules/widgets/gridview_widget.dart';
-import 'package:mangayomi/modules/widgets/listview_widget.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/modules/widgets/floating_nav_bar.dart';
+import 'package:losat/modules/widgets/gridview_widget.dart';
+import 'package:losat/modules/widgets/listview_widget.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 const _screen = Size(400, 800);
 const _itemCount = 40;

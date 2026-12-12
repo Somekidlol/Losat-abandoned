@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/track_preference.dart';
-import 'package:mangayomi/modules/more/settings/track/providers/track_providers.dart';
-import 'package:mangayomi/modules/more/widgets/dialog_actions.dart';
-import 'package:mangayomi/modules/widgets/tracker_account_avatar.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/modules/widgets/tracker_logo.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:losat/models/track_preference.dart';
+import 'package:losat/modules/more/settings/track/providers/track_providers.dart';
+import 'package:losat/modules/more/widgets/dialog_actions.dart';
+import 'package:losat/modules/widgets/tracker_account_avatar.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/modules/widgets/tracker_logo.dart';
+import 'package:losat/utils/constant.dart';
 
 class TrackListile extends ConsumerWidget {
   final VoidCallback onTap;

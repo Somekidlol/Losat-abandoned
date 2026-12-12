@@ -3,15 +3,15 @@ import 'dart:io';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/services/sync/sync_transport.dart';
-import 'package:mangayomi/services/sync_host/host_row.dart';
-import 'package:mangayomi/services/sync_host/isar_sync_store.dart';
+import 'package:losat/services/sync/sync_transport.dart';
+import 'package:losat/services/sync_host/host_row.dart';
+import 'package:losat/services/sync_host/isar_sync_store.dart';
 import 'package:mangayomi_sync/mangayomi_sync.dart';
-import 'package:mangayomi/services/sync_host/peer_pairing.dart';
-import 'package:mangayomi/services/sync_host/sync_host_service.dart';
-import 'package:mangayomi/services/sync_host/sync_secrets.dart';
-import 'package:mangayomi/src/rust/api/sync_host.dart';
-import 'package:mangayomi/src/rust/frb_generated.dart';
+import 'package:losat/services/sync_host/peer_pairing.dart';
+import 'package:losat/services/sync_host/sync_host_service.dart';
+import 'package:losat/services/sync_host/sync_secrets.dart';
+import 'package:losat/src/rust/api/sync_host.dart';
+import 'package:losat/src/rust/frb_generated.dart';
 
 class _MemoryStore implements SecretStore {
   final values = <String, String>{};

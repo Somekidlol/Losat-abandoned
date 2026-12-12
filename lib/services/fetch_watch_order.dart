@@ -1,16 +1,16 @@
 import 'dart:convert';
 
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/services/anilist_discovery.dart';
-import 'package:mangayomi/services/discovery/media_catalog_resolver.dart';
-import 'package:mangayomi/services/discovery/media_lookup_context.dart';
-import 'package:mangayomi/services/discovery/search_target.dart';
-import 'package:mangayomi/services/discovery/service_availability.dart';
-import 'package:mangayomi/services/discovery/trakt_discovery.dart';
-import 'package:mangayomi/services/discovery/western_watch_order.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/services/anilist_discovery.dart';
+import 'package:losat/services/discovery/media_catalog_resolver.dart';
+import 'package:losat/services/discovery/media_lookup_context.dart';
+import 'package:losat/services/discovery/search_target.dart';
+import 'package:losat/services/discovery/service_availability.dart';
+import 'package:losat/services/discovery/trakt_discovery.dart';
+import 'package:losat/services/discovery/western_watch_order.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/error_toast.dart';
 
 const _sequelData =
     "&types%5B%5D=1&types%5B%5D=3&types%5B%5D=2&types%5B%5D=4&types%5B%5D=9&score=0&date_from=false&date_to=false&include_ptw=1&exclude_h=1&exclude_planned=1&exclude_dropped=0&exclude_not_aired=0&exclude_short=1&exclude_short_value=3";

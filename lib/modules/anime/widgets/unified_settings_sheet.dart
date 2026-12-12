@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 
-import 'package:mangayomi/modules/widgets/settings/settings_drilldown.dart';
+import 'package:losat/modules/widgets/settings/settings_drilldown.dart';
 
-export 'package:mangayomi/modules/widgets/settings/settings_drilldown.dart';
-export 'package:mangayomi/modules/widgets/settings/settings_rows.dart';
+export 'package:losat/modules/widgets/settings/settings_drilldown.dart';
+export 'package:losat/modules/widgets/settings/settings_rows.dart';
 
 /// The mobile chrome around [SettingsDrilldown]: a modal bottom sheet with a
 /// drag handle and rounded top corners.

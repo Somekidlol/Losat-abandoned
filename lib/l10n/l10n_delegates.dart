@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
 
 /// The app's strings, then Flutter's own from material_ui.
 ///

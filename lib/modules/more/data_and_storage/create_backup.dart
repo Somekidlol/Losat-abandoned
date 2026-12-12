@@ -4,11 +4,11 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/auto_backup.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/backup.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:losat/utils/platform_utils.dart';
+import 'package:losat/modules/more/data_and_storage/providers/auto_backup.dart';
+import 'package:losat/modules/more/data_and_storage/providers/backup.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/providers/storage_provider.dart';
 
 class CreateBackup extends ConsumerStatefulWidget {
   const CreateBackup({super.key});

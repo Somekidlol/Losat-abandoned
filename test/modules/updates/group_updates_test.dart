@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/modules/updates/widgets/series_updates.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/modules/updates/widgets/series_updates.dart';
 
 Update _u(int id, int at) =>
     Update(id: id, mangaId: null, chapterName: '', date: '$at');

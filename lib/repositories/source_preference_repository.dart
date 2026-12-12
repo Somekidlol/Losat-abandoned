@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/eval/model/source_preference.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/repositories/db_write_queue.dart';
+import 'package:losat/utils/error_toast.dart';
 
 class SourcePreferenceRepository {
   SourcePreference? findByKey(int? sourceId, String? key) {

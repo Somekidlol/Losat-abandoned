@@ -1,18 +1,18 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/main_view/widgets/nav_group_switcher.dart';
-import 'package:mangayomi/modules/widgets/collapsing_header.dart';
+import 'package:losat/modules/main_view/widgets/nav_group_switcher.dart';
+import 'package:losat/modules/widgets/collapsing_header.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/modules/library/widgets/search_text_form_field.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/widgets/tv_pill.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:mangayomi/utils/item_type_filters.dart';
-import 'package:mangayomi/utils/item_type_localization.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:losat/modules/library/widgets/search_text_form_field.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/widgets/tv_pill.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/platform_utils.dart';
+import 'package:losat/utils/item_type_filters.dart';
+import 'package:losat/utils/item_type_localization.dart';
 
 abstract class BaseLibraryTabScreenState<T extends ConsumerStatefulWidget>
     extends ConsumerState<T>

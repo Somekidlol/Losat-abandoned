@@ -1,18 +1,18 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/backup_decoder.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/backup_format.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/pre_import_backup.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/restore.dart';
-import 'package:mangayomi/modules/more/data_and_storage/widgets/rollback_last_change_tile.dart';
-import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
-import 'package:mangayomi/modules/more/widgets/dialog_actions.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/more/data_and_storage/providers/backup_decoder.dart';
+import 'package:losat/modules/more/data_and_storage/providers/backup_format.dart';
+import 'package:losat/modules/more/data_and_storage/providers/pre_import_backup.dart';
+import 'package:losat/modules/more/data_and_storage/providers/restore.dart';
+import 'package:losat/modules/more/data_and_storage/widgets/rollback_last_change_tile.dart';
+import 'package:losat/modules/more/settings/sync/providers/sync_providers.dart';
+import 'package:losat/modules/more/widgets/dialog_actions.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/utils/log/logger.dart';
 import 'package:shiori/shiori.dart';
 
 /// Whether there's a sync server configured to ask about (regardless of

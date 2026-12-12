@@ -1,15 +1,15 @@
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/library/widgets/library_entry_utils.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/modules/library/tv_home/tv_home_layout.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/library/widgets/library_entry_utils.dart';
+import 'package:losat/utils/extensions/chapter_extensions.dart';
+import 'package:losat/modules/library/tv_home/tv_home_layout.dart';
 
 /// The top hero: a blurred cover backdrop (clipped so it can't bleed into the
 /// rows), darkened on the left for text and faded into the page background at

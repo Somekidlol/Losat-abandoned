@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/volume_keys.dart';
+import 'package:losat/services/volume_keys.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.kodjodevf.mangayomi.volume_keys');
+  const channel = MethodChannel('com.somekidlol.losat.volume_keys');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 

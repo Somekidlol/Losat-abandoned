@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:mangayomi/eval/http_response_extensions.dart';
-import 'package:mangayomi/eval/lib.dart';
-import 'package:mangayomi/providers/general_state_provider.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/services/source_code_errors.dart';
-import 'package:mangayomi/utils/utils.dart';
+import 'package:losat/eval/http_response_extensions.dart';
+import 'package:losat/eval/lib.dart';
+import 'package:losat/providers/general_state_provider.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/services/source_code_errors.dart';
+import 'package:losat/utils/utils.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'headers.g.dart';

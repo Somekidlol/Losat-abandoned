@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/services/discovery/kitsu_discovery.dart';
-import 'package:mangayomi/services/discovery/service_availability.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/utils/error_toast.dart';
+import 'package:losat/services/discovery/kitsu_discovery.dart';
+import 'package:losat/services/discovery/service_availability.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/utils/error_toast.dart';
 
 /// AniList public GraphQL discovery client. No login required for browsing, so
 /// this is separate from the AniList *tracker* (which is OAuth'd).

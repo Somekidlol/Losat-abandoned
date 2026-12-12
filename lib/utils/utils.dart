@@ -1,5 +1,5 @@
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/repositories/source_repository.dart';
 
 Source? getSource(
   String lang,

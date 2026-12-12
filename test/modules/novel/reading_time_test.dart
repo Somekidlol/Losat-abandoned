@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/novel/utils/reading_time.dart';
+import 'package:losat/modules/novel/utils/reading_time.dart';
 
 void main() {
   final page = '<p>${List.filled(2300, 'word').join(' ')}</p>';

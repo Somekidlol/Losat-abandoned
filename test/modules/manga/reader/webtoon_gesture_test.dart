@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/manga/reader/image_view_webtoon.dart';
+import 'package:losat/modules/manga/reader/image_view_webtoon.dart';
 
 void main() {
   test('WebtoonScaleGestureRecognizer converts accepted to rejected when unzoomed with < 2 pointers', () {

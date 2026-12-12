@@ -1,0 +1,8 @@
+Losat
+A personal spin-off of Mangayomi.
+
+Losat is based on Mangayomi (https://github.com/kodjodevf/mangayomi),
+Copyright 2023 Moustapha Kodjo Amadou and the Mangayomi contributors,
+licensed under the Apache License, Version 2.0. See LICENSE.
+
+Changes in Losat: renamed app, package and application IDs; new interface.

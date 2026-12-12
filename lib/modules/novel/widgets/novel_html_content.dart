@@ -5,11 +5,11 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:html/dom.dart' as dom;
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/modules/novel/utils/novel_paginator.dart';
-import 'package:mangayomi/src/rust/api/epub.dart';
-import 'package:mangayomi/utils/extensions/dom_extensions.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/modules/novel/utils/novel_paginator.dart';
+import 'package:losat/src/rust/api/epub.dart';
+import 'package:losat/utils/extensions/dom_extensions.dart';
 import 'package:shiori/shiori.dart';
 
 Color parseNovelColor(String hex, {Color? fallback}) {

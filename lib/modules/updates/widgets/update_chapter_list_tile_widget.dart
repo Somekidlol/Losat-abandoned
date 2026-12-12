@@ -3,17 +3,17 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/utils/cached_network.dart';
-import 'package:mangayomi/utils/constant.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/chapter_swipe.dart';
-import 'package:mangayomi/modules/manga/download/download_page_widget.dart';
-import 'package:mangayomi/utils/extensions/chapter_extensions.dart';
-import 'package:mangayomi/utils/headers.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/widgets/deferred_cover_image.dart';
-import 'package:mangayomi/modules/widgets/tv_row_button.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/utils/cached_network.dart';
+import 'package:losat/utils/constant.dart';
+import 'package:losat/modules/manga/detail/widgets/chapter_swipe.dart';
+import 'package:losat/modules/manga/download/download_page_widget.dart';
+import 'package:losat/utils/extensions/chapter_extensions.dart';
+import 'package:losat/utils/headers.dart';
+import 'package:losat/utils/platform_utils.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/widgets/deferred_cover_image.dart';
+import 'package:losat/modules/widgets/tv_row_button.dart';
 import 'package:shiori/shiori.dart';
 
 class UpdateChapterListTileWidget extends ConsumerWidget {

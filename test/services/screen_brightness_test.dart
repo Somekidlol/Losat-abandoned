@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/services/screen_brightness.dart';
+import 'package:losat/services/screen_brightness.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.kodjodevf.mangayomi.screen_brightness');
+  const channel = MethodChannel('com.somekidlol.losat.screen_brightness');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 

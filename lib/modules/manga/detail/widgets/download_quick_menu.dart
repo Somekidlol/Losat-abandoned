@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/services/download_manager/next_downloads.dart';
-import 'package:mangayomi/utils/extensions/manga_extensions.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/download_repository.dart';
+import 'package:losat/services/download_manager/next_downloads.dart';
+import 'package:losat/utils/extensions/manga_extensions.dart';
 
 /// The detail page app bar's download shortcut: pick "next N" / "unread" /
 /// "all" and queue those chapters, without opening the full filter/sort

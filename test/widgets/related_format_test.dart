@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/related_screen.dart';
+import 'package:losat/modules/manga/detail/widgets/related_screen.dart';
 
 /// Kitsu and AniList both hand formats over shouting: TV, OVA, ONE_SHOT,
 /// LIGHT_NOVEL. Title case reads better on a card, but naive title case turns

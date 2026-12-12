@@ -4,12 +4,12 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:mangayomi/eval/lib.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/log/log.dart';
+import 'package:losat/eval/lib.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/utils/log/log.dart';
 
 class _IsolateData {
   final SendPort sendPort;

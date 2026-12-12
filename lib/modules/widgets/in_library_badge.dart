@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/widgets/entry_badge_chip.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/modules/widgets/entry_badge_chip.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 /// The veil over a cover whose series is already in the library: light,

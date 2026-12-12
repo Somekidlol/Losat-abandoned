@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/modules/anime/providers/state_provider.dart';
-import 'package:mangayomi/modules/anime/utils/video_filters.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/modules/anime/providers/state_provider.dart';
+import 'package:losat/modules/anime/utils/video_filters.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 /// The player settings sheet's picture adjustments: one slider per

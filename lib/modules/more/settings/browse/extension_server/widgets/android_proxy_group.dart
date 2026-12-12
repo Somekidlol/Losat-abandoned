@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/eval/model/m_bridge.dart';
-import 'package:mangayomi/modules/more/settings/browse/extension_server/android_proxy_server_dialog.dart';
-import 'package:mangayomi/modules/more/settings/browse/extension_server/extension_server_utils.dart';
-import 'package:mangayomi/modules/more/settings/browse/providers/browse_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/services/external_browser.dart';
+import 'package:losat/eval/model/m_bridge.dart';
+import 'package:losat/modules/more/settings/browse/extension_server/android_proxy_server_dialog.dart';
+import 'package:losat/modules/more/settings/browse/extension_server/extension_server_utils.dart';
+import 'package:losat/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/services/external_browser.dart';
 import 'package:shiori/shiori.dart';
 
 /// Shiori settings group for configuring the Android proxy server address and downloading it.

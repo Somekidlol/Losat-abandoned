@@ -4,13 +4,13 @@ import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/models/video.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
-import 'package:mangayomi/ffi/torrent_server_ffi.dart' as libmtorrentserver_ffi;
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/models/video.dart';
+import 'package:losat/providers/storage_provider.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
+import 'package:losat/ffi/torrent_server_ffi.dart' as libmtorrentserver_ffi;
+import 'package:losat/utils/platform_utils.dart';
 
 String _buildQueryString(Map<String, List<String>> parameters) {
   final segments = <String>[];
@@ -194,7 +194,7 @@ class MTorrentServer {
         int port = 0;
         if (isMobile) {
           const channel = MethodChannel(
-            'com.kodjodevf.mangayomi.libmtorrentserver',
+            'com.somekidlol.losat.libmtorrentserver',
           );
           port = await channel.invokeMethod('start', {"config": config});
         } else {

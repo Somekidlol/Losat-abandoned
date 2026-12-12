@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:mangayomi/modules/anime/widgets/player_overlay_surface.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/modules/anime/widgets/player_overlay_surface.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 class MediaIndicatorBuilder extends StatelessWidget {

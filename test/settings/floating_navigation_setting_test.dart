@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/models/settings.dart';
+import 'package:losat/models/settings.dart';
 
 void main() {
   test('floating navigation is opt-in and survives settings JSON', () {

@@ -4,20 +4,20 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/eval/aidoku/aidoku_ext_dart.dart' as aidoku;
-import 'package:mangayomi/eval/interface.dart';
-import 'package:mangayomi/eval/model/filter.dart' as m_filter;
-import 'package:mangayomi/eval/model/m_chapter.dart';
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/eval/model/m_pages.dart';
-import 'package:mangayomi/eval/model/source_preference.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/page.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/models/video.dart';
-import 'package:mangayomi/repositories/source_preference_repository.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/src/rust/api/aidoku_wasm.dart' as rust;
+import 'package:losat/eval/aidoku/aidoku_ext_dart.dart' as aidoku;
+import 'package:losat/eval/interface.dart';
+import 'package:losat/eval/model/filter.dart' as m_filter;
+import 'package:losat/eval/model/m_chapter.dart';
+import 'package:losat/eval/model/m_manga.dart';
+import 'package:losat/eval/model/m_pages.dart';
+import 'package:losat/eval/model/source_preference.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/page.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/models/video.dart';
+import 'package:losat/repositories/source_preference_repository.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/src/rust/api/aidoku_wasm.dart' as rust;
 
 class AidokuExtensionService implements ExtensionService {
   @override

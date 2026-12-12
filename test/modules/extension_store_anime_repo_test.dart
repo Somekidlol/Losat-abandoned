@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:http_interceptor/http_interceptor.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/services/extension_store_service.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/services/extension_store_service.dart';
 
 void main() {
   group('ExtensionStoreService anime repo parsing', () {

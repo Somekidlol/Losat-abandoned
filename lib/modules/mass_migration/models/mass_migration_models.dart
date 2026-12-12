@@ -1,8 +1,8 @@
-import 'package:mangayomi/eval/model/m_manga.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/source_repository.dart';
+import 'package:losat/eval/model/m_manga.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/repositories/source_repository.dart';
 
 class MassMigrationSourceGroup {
   const MassMigrationSourceGroup({

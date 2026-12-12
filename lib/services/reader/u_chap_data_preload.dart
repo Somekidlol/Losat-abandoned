@@ -2,10 +2,10 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/services/reader/decoded_image_budget.dart';
-import 'package:mangayomi/models/page.dart';
-import 'package:mangayomi/services/get_chapter_pages.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/services/reader/decoded_image_budget.dart';
+import 'package:losat/models/page.dart';
+import 'package:losat/services/get_chapter_pages.dart';
 
 class UChapDataPreload {
   Chapter? chapter;

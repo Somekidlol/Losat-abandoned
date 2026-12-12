@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/models/track_preference.dart';
-import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/providers/track_state_providers.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/models/track_preference.dart';
+import 'package:losat/modules/main_view/providers/tv_mode_provider.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/providers/track_state_providers.dart';
+import 'package:losat/utils/constant.dart';
 import 'package:shiori/shiori.dart';
 
 /// Shows a dialog to select and switch the active tracker provider and item type.

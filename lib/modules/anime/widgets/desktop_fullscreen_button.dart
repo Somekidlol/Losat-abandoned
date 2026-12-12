@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/modules/anime/providers/anime_player_controller_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/utils/system_ui.dart';
+import 'package:losat/modules/anime/providers/anime_player_controller_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/utils/system_ui.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:shiori/shiori.dart';
 

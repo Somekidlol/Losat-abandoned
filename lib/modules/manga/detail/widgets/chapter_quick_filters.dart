@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/library/providers/library_filter_provider.dart';
-import 'package:mangayomi/modules/manga/detail/providers/state_providers.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/library/providers/library_filter_provider.dart';
+import 'package:losat/modules/manga/detail/providers/state_providers.dart';
+import 'package:losat/providers/l10n_providers.dart';
 import 'package:shiori/shiori.dart';
 
 /// The chapter filters a reader reaches for, as chips right above the list

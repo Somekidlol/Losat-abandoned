@@ -1,11 +1,11 @@
 import 'package:flutter_discord_rpc_fork/flutter_discord_rpc.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/providers/general_state_provider.dart';
-import 'package:mangayomi/providers/incognito_mode_state_provider.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/utils/error_toast.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/providers/general_state_provider.dart';
+import 'package:losat/providers/incognito_mode_state_provider.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/utils/error_toast.dart';
+import 'package:losat/utils/log/logger.dart';
 
 DiscordRPC? discordRpc;
 
@@ -36,11 +36,11 @@ class DiscordRPC {
 
   /// Instance of the current RPC activity
   final RpcActivity activity = RpcActivity(
-    assets: const RPCAssets(largeImage: "app-icon", largeText: "Mangayomi"),
+    assets: const RPCAssets(largeImage: "app-icon", largeText: "Losat"),
     buttons: [
       const RPCButton(
-        label: "Get Mangayomi",
-        url: "https://github.com/kodjodevf/mangayomi",
+        label: "Get Losat",
+        url: "https://github.com/Somekidlol/Losat",
       ),
       const RPCButton(
         label: "Join us",
@@ -104,7 +104,7 @@ class DiscordRPC {
     await updateActivity(
       details: "Idle",
       state: "-----",
-      assets: const RPCAssets(largeImage: "app-icon", largeText: "Mangayomi"),
+      assets: const RPCAssets(largeImage: "app-icon", largeText: "Losat"),
     );
   }
 
@@ -146,15 +146,15 @@ class DiscordRPC {
               largeImage: imageUrl,
               largeText: rpcShowTitle ? chapter.manga.value!.name : "-----",
               smallImage: "app-icon",
-              smallText: "Mangayomi",
+              smallText: "Losat",
             )
-          : const RPCAssets(largeImage: "app-icon", largeText: "Mangayomi"),
+          : const RPCAssets(largeImage: "app-icon", largeText: "Losat"),
     );
   }
 
   Future<void> showLargeImage() async {
     await updateActivity(
-      assets: const RPCAssets(largeImage: "app-icon", largeText: "Mangayomi"),
+      assets: const RPCAssets(largeImage: "app-icon", largeText: "Losat"),
     );
   }
 
@@ -164,7 +164,7 @@ class DiscordRPC {
         largeImage: largeImage,
         largeText: largeText,
         smallImage: "app-icon",
-        smallText: "Mangayomi",
+        smallText: "Losat",
       ),
     );
   }

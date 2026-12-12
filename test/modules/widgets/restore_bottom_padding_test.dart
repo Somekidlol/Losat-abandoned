@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/widgets/restore_bottom_padding.dart';
+import 'package:losat/modules/widgets/restore_bottom_padding.dart';
 
 /// What the library's body sees: a page under the floating navigation bar
 /// (reported as [navBarHeight] of bottom padding) whose own Scaffold holds a

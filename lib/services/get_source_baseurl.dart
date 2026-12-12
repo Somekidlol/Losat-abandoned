@@ -1,7 +1,7 @@
-import 'package:mangayomi/eval/lib.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/services/source_code_errors.dart';
-import 'package:mangayomi/providers/browse_state_provider.dart';
+import 'package:losat/eval/lib.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/services/source_code_errors.dart';
+import 'package:losat/providers/browse_state_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'get_source_baseurl.g.dart';

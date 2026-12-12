@@ -1,1 +1,1 @@
-export 'package:mangayomi/models/oauth.dart';
+export 'package:losat/models/oauth.dart';

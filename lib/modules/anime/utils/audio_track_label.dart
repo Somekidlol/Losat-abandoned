@@ -1,4 +1,4 @@
-import 'package:mangayomi/utils/language.dart';
+import 'package:losat/utils/language.dart';
 import 'package:media_kit/media_kit.dart';
 
 const _iso6393LanguageNames = {

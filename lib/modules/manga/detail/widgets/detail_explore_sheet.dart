@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/track.dart';
-import 'package:mangayomi/modules/manga/detail/widgets/detail_header_action.dart';
-import 'package:mangayomi/modules/more/providers/algorithm_weights_state_provider.dart';
-import 'package:mangayomi/providers/l10n_providers.dart';
-import 'package:mangayomi/repositories/track_repository.dart';
-import 'package:mangayomi/services/discovery/media_lookup_context.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/track.dart';
+import 'package:losat/modules/manga/detail/widgets/detail_header_action.dart';
+import 'package:losat/modules/more/providers/algorithm_weights_state_provider.dart';
+import 'package:losat/providers/l10n_providers.dart';
+import 'package:losat/repositories/track_repository.dart';
+import 'package:losat/services/discovery/media_lookup_context.dart';
 import 'package:shiori/shiori.dart';
 
 /// A place a title leads to from its detail page.

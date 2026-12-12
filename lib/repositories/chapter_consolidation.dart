@@ -1,14 +1,14 @@
 import 'dart:io';
 
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/models/chapter.dart';
-import 'package:mangayomi/models/download.dart';
-import 'package:mangayomi/models/history.dart';
-import 'package:mangayomi/models/settings.dart';
-import 'package:mangayomi/models/update.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
-import 'package:mangayomi/utils/chapter_recognition.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:losat/models/chapter.dart';
+import 'package:losat/models/download.dart';
+import 'package:losat/models/history.dart';
+import 'package:losat/models/settings.dart';
+import 'package:losat/models/update.dart';
+import 'package:losat/repositories/db_write_queue.dart';
+import 'package:losat/utils/chapter_recognition.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
 import 'package:path/path.dart' as p;
 
 // Published only after commit, while the shared write queue is still held.

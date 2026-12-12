@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
-import 'package:mangayomi/modules/calendar/widgets/calendar_indicator.dart';
+import 'package:losat/modules/calendar/widgets/calendar_indicator.dart';
 
 const _maxEvents = 3;
 

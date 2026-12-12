@@ -6,16 +6,16 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/page.dart';
-import 'package:mangayomi/services/http/m_client.dart';
-import 'package:mangayomi/services/http/rhttp/src/model/settings.dart';
-import 'package:mangayomi/services/download_manager/download_retry.dart';
-import 'package:mangayomi/services/download_manager/m3u8/models/download.dart';
-import 'package:mangayomi/services/download_manager/m3u8/models/ts_info.dart';
-import 'package:mangayomi/src/rust/frb_generated.dart';
-import 'package:mangayomi/utils/downloaded_page_file.dart';
-import 'package:mangayomi/utils/extensions/string_extensions.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/page.dart';
+import 'package:losat/services/http/m_client.dart';
+import 'package:losat/services/http/rhttp/src/model/settings.dart';
+import 'package:losat/services/download_manager/download_retry.dart';
+import 'package:losat/services/download_manager/m3u8/models/download.dart';
+import 'package:losat/services/download_manager/m3u8/models/ts_info.dart';
+import 'package:losat/src/rust/frb_generated.dart';
+import 'package:losat/utils/downloaded_page_file.dart';
+import 'package:losat/utils/extensions/string_extensions.dart';
 import 'package:path/path.dart' as path;
 import 'package:encrypt/encrypt.dart' as encrypt;
 

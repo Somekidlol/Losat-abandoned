@@ -1,3 +1,11 @@
+# Losat
+
+A personal spin-off of [Mangayomi](https://github.com/kodjodevf/mangayomi) by Moustapha Kodjo Amadou and the Mangayomi contributors, based on its final upstream release (0.9.97). All credit for the original app goes to them. Licensed under Apache 2.0; see `LICENSE` and `NOTICE`.
+
+The original Mangayomi README follows.
+
+---
+
 <p align="center">
  <img width=200px height=200px src="assets/app_icons/icon-red.png"/>
 </p>

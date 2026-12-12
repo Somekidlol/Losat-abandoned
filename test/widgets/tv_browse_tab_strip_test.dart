@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mangayomi/modules/browse/widgets/tv_browse_tab_strip.dart';
+import 'package:losat/modules/browse/widgets/tv_browse_tab_strip.dart';
 
 void main() {
   testWidgets('six long TV tabs stay reachable at 960x540', (tester) async {

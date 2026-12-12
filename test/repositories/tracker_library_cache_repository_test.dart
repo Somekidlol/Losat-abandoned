@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/main.dart';
-import 'package:mangayomi/models/track_search.dart';
-import 'package:mangayomi/models/tracker_library_cache.dart';
-import 'package:mangayomi/repositories/tracker_library_cache_repository.dart';
+import 'package:losat/main.dart';
+import 'package:losat/models/track_search.dart';
+import 'package:losat/models/tracker_library_cache.dart';
+import 'package:losat/repositories/tracker_library_cache_repository.dart';
 
 void main() {
   late Directory directory;

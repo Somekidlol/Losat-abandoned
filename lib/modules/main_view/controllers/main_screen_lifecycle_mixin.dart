@@ -1,16 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/modules/more/about/providers/check_for_update.dart';
-import 'package:mangayomi/modules/more/about/providers/download_file_screen.dart';
-import 'package:mangayomi/modules/more/data_and_storage/providers/auto_backup.dart';
-import 'package:mangayomi/modules/more/settings/sync/providers/sync_providers.dart';
-import 'package:mangayomi/services/discord_rpc.dart';
-import 'package:mangayomi/services/fetch_item_sources.dart';
-import 'package:mangayomi/services/sync_host/sync_host_controller.dart';
-import 'package:mangayomi/services/sync_server.dart';
-import 'package:mangayomi/utils/platform_utils.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/modules/more/about/providers/check_for_update.dart';
+import 'package:losat/modules/more/about/providers/download_file_screen.dart';
+import 'package:losat/modules/more/data_and_storage/providers/auto_backup.dart';
+import 'package:losat/modules/more/settings/sync/providers/sync_providers.dart';
+import 'package:losat/services/discord_rpc.dart';
+import 'package:losat/services/fetch_item_sources.dart';
+import 'package:losat/services/sync_host/sync_host_controller.dart';
+import 'package:losat/services/sync_server.dart';
+import 'package:losat/utils/platform_utils.dart';
 
 mixin MainScreenLifecycleMixin<T extends ConsumerStatefulWidget>
     on ConsumerState<T> {

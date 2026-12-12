@@ -6,16 +6,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/l10n/generated/app_localizations.dart';
-import 'package:mangayomi/l10n/l10n_delegates.dart';
-import 'package:mangayomi/main.dart' as app;
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/modules/browse/browse_screen.dart';
-import 'package:mangayomi/modules/browse/extension/extension_screen.dart';
-import 'package:mangayomi/modules/browse/sources/sources_screen.dart';
-import 'package:mangayomi/providers/reader_state_provider.dart';
-import 'package:mangayomi/providers/storage_provider.dart';
+import 'package:losat/l10n/generated/app_localizations.dart';
+import 'package:losat/l10n/l10n_delegates.dart';
+import 'package:losat/main.dart' as app;
+import 'package:losat/models/manga.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/modules/browse/browse_screen.dart';
+import 'package:losat/modules/browse/extension/extension_screen.dart';
+import 'package:losat/modules/browse/sources/sources_screen.dart';
+import 'package:losat/providers/reader_state_provider.dart';
+import 'package:losat/providers/storage_provider.dart';
 import 'package:shiori/shiori.dart';
 
 void main() {

@@ -1,6 +1,6 @@
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/models/source.dart';
-import 'package:mangayomi/utils/constant.dart';
+import 'package:losat/models/source.dart';
+import 'package:losat/utils/constant.dart';
 part 'settings.g.dart';
 
 @collection

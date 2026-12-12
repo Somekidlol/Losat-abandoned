@@ -1,17 +1,17 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mangayomi/models/manga.dart';
-import 'package:mangayomi/providers/security_state_provider.dart';
-import 'package:mangayomi/repositories/category_repository.dart';
-import 'package:mangayomi/repositories/chapter_repository.dart';
-import 'package:mangayomi/repositories/download_repository.dart';
-import 'package:mangayomi/repositories/manga_repository.dart';
-import 'package:mangayomi/repositories/settings_repository.dart';
-import 'package:mangayomi/services/background_work/background_work.dart';
-import 'package:mangayomi/services/library_update_rules.dart';
-import 'package:mangayomi/services/update_errors_provider.dart';
-import 'package:mangayomi/services/update_manga_detail_providers.dart';
-import 'package:mangayomi/utils/log/logger.dart';
+import 'package:losat/models/manga.dart';
+import 'package:losat/providers/security_state_provider.dart';
+import 'package:losat/repositories/category_repository.dart';
+import 'package:losat/repositories/chapter_repository.dart';
+import 'package:losat/repositories/download_repository.dart';
+import 'package:losat/repositories/manga_repository.dart';
+import 'package:losat/repositories/settings_repository.dart';
+import 'package:losat/services/background_work/background_work.dart';
+import 'package:losat/services/library_update_rules.dart';
+import 'package:losat/services/update_errors_provider.dart';
+import 'package:losat/services/update_manga_detail_providers.dart';
+import 'package:losat/utils/log/logger.dart';
 
 /// Tracks whether a library update is running and lets the UI request its
 /// cancellation. The update loop checks [LibraryUpdateState.cancelRequested]

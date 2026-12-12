@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:mangayomi/services/http/m_client.dart';
+import 'package:losat/services/http/m_client.dart';
 
 void main() {
   group('default extension user agent', () {
@@ -15,11 +15,11 @@ void main() {
       applyStoredRequestHeaders(
         request,
         cookieHeaders: const {},
-        userAgent: 'Mangayomi browser',
+        userAgent: 'Losat browser',
         useDefaultUserAgent: true,
       );
 
-      expect(request.headers[HttpHeaders.userAgentHeader], 'Mangayomi browser');
+      expect(request.headers[HttpHeaders.userAgentHeader], 'Losat browser');
     });
 
     test('repairs a user agent previously saved with JSON quotes', () {
@@ -50,7 +50,7 @@ void main() {
       applyStoredRequestHeaders(
         request,
         cookieHeaders: const {},
-        userAgent: 'Mangayomi browser',
+        userAgent: 'Losat browser',
         useDefaultUserAgent: true,
       );
 
@@ -83,7 +83,7 @@ void main() {
       applyStoredRequestHeaders(
         request,
         cookieHeaders: const {},
-        userAgent: 'Mangayomi browser',
+        userAgent: 'Losat browser',
         useDefaultUserAgent: false,
       );
 

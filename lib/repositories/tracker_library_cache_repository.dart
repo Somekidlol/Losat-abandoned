@@ -1,8 +1,8 @@
 import 'package:isar_community/isar.dart';
-import 'package:mangayomi/repositories/db.dart';
-import 'package:mangayomi/models/track_search.dart';
-import 'package:mangayomi/models/tracker_library_cache.dart';
-import 'package:mangayomi/repositories/db_write_queue.dart';
+import 'package:losat/repositories/db.dart';
+import 'package:losat/models/track_search.dart';
+import 'package:losat/models/tracker_library_cache.dart';
+import 'package:losat/repositories/db_write_queue.dart';
 
 class TrackerLibraryCacheRepository {
   Future<List<TrackSearch>?> get(String key) async =>
