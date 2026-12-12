@@ -66,6 +66,7 @@ import 'package:losat/modules/more/settings/security/providers/security_state_pr
 import 'package:losat/modules/more/settings/security/app_lock_screen.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:losat/modules/widgets/losat_window_frame.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:path/path.dart' as p;
 import 'package:flutter/services.dart' show rootBundle, LogicalKeyboardKey;
@@ -129,6 +130,10 @@ void main(List<String> args) async {
       // the first frame.
       if (!isMobile) {
         await windowManager.ensureInitialized();
+        // Losat draws its own dark title bar (LosatWindowFrame) on Windows.
+        if (Platform.isWindows) {
+          await windowManager.setTitleBarStyle(TitleBarStyle.hidden);
+        }
         await WindowGeometryStore.restore();
       }
       if (Platform.isWindows) {
@@ -442,6 +447,7 @@ class _MyAppState extends ConsumerState<MyApp>
               ? const OnboardingScreen()
               : KeyedSubtree(key: const ValueKey('app'), child: content),
         );
+        if (Platform.isWindows) content = LosatWindowFrame(child: content);
         // The theme's ground behind every page: a page transition fades the
         // page it leaves, and the window's black showed through on a light
         // theme.
